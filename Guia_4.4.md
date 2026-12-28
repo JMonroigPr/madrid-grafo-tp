@@ -1,0 +1,31 @@
+# Madrid · Editor ferroviario 4.4
+
+Abre Madrid_v4.4.html en un navegador de escritorio actualizado. Las capas están incluidas en el archivo. Para continuar un proyecto de la 4.3.1, exporta su JSON desde esa versión e impórtalo en la 4.4. Conserva el original para volver a abrirlo con la versión anterior. El guardado del navegador es local y puede depender del navegador y de la ruta del archivo.
+
+## Probar una conexión
+
+1. Duplica el escenario que quieras estudiar. Elige **Geográfico** bajo el selector de escenarios. En móvil usa el botón de la barra superior.
+2. Busca Alonso Martínez. Selecciona la estación existente para aprovechar sus correspondencias. Comprueba en la ficha qué servicios ya paran allí.
+3. Pulsa **Añadir conexión**, elige C3 y el tramo entre Sol y Nuevos Ministerios. Marca también las ramas de C4 que aparezcan en el tramo compartido. Si el escenario ya incluye esa parada, prueba con la red base.
+4. Ajusta la posición con **Mover en mapa** o escribe la latitud y la longitud en grados decimales. **Guardar aquí** aplica el cambio al escenario activo. **Usar posición común** recupera las coordenadas del proyecto. La posición de la estación en el esquema se conserva.
+5. En **Planificar**, compara ambos escenarios con los mismos parámetros. Revisa los servicios excluidos por falta de coordenadas. **Deshacer** revierte la última edición del escenario.
+
+Para crear una estación, pulsa **+ Estación** y después el punto del mapa. La estación queda aislada hasta incorporarla a un servicio. Su primera posición esquemática es orientativa. Si la creas dentro del diálogo de conexión entre dos paradas georreferenciadas, revisa el punto medio estimado antes de simular.
+
+## Lectura y exportación
+
+- Pulsa una línea para consultar su longitud y el desglose por tramo. **Medir** suma las distancias rectas entre clics. Selecciona estaciones para ajustar los extremos.
+- Las líneas discontinuas indican tramos sin trazado de referencia o servicios configurados con ese estilo. Los municipios y los tramos del Manzanares son capas orientativas. La proyección local está centrada en Madrid.
+- **Publicar plano** parte de la vista geográfica actual. Permite generar SVG, PNG y PDF. Utiliza el mismo encuadre para comparar escenarios.
+- **Exportar GeoJSON** incluye estaciones ubicadas y segmentos de los servicios visibles. El campo missing recoge identificadores sin posición. Para conservar escenarios, estilos y capas guarda el proyecto JSON completo.
+- **Importar GeoJSON** acepta coordenadas WGS84 en orden [longitud, latitud]. Un Point con properties.id conocido actualiza la estación. También se busca por nombre exacto con name o nombre. Un nombre nuevo crea una estación sin servicio.
+- Un LineString con propiedades from y to puede definir la geometría de un tramo existente entre dos identificadores. Ordena los vértices desde from hasta to y sitúa los extremos a menos de 100 m de las estaciones. Omite source al importar un trazado propio. Las líneas sin esos campos y los contornos de polígonos forman una capa auxiliar que sustituye a la anterior.
+- La simulación conserva su modelo de tiempos. Las longitudes de la ficha geográfica se calculan sobre trazados simplificados y pueden diferir de las distancias usadas para estimar tiempos.
+
+## Procedencia
+
+Trazados adaptados de los datos abiertos del CRTM (GTFS de Cercanías y Metro Ligero, y [M4_Red](https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Red/FeatureServer/4) de Metro). Límites municipales del [IGN](https://www.ign.es/wfs-inspire/unidades-administrativas) e hidrografía del [SCNE](https://servicios.idee.es/wfs-inspire/hidrografia). Se simplificaron las geometrías y se ajustaron los extremos a las estaciones del editor. La red de partida es la de la versión 4.3.1. Los escenarios de propuesta son hipótesis de estudio.
+
+## Verificación
+
+Las pruebas son opcionales. Ejecuta cada script Pruebas_*.py incluido en el ZIP junto al HTML, con Python 3, Playwright y Chromium disponibles. Usan un navegador aislado con la página servida en memoria.

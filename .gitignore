@@ -1,0 +1,12 @@
+node_modules/
+public/
+.vercel/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Documento de trabajo local; no forma parte del editor publicado.
+Memoria_eje_transversal.pdf

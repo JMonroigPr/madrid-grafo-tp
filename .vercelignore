@@ -1,0 +1,9 @@
+.git/
+.vercel/
+node_modules/
+public/
+__pycache__/
+*.py
+*.pdf
+.env
+.env.*
