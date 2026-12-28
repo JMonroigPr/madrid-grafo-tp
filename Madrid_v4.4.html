@@ -1538,7 +1538,9 @@ function draw(){
  if(!geographic()&&on('zones')&&!combined)for(const z of s.m.zones)out+='<polygon points="'+z.points.map(p=>pt(xy(p))).join(' ')+'" fill="'+z.fill+'" opacity=".65"/>'
  out+='<g fill="none">'+s.lines.sort((a,b)=>Number(b.common)-Number(a.common)||(+!!a.r.proposal)-(+!!b.r.proposal)).map(l=>l.html).join('')+'</g>'
  for(const [a,b] of walkLinks(s.m))if(on('foot42')&&(combined||geographic())&&s.stops.has(a)&&s.stops.has(b))out+='<path d="M'+pt(xy(pos(s.nodes[a])))+' L'+pt(xy(pos(s.nodes[b])))+'" stroke="#436073" stroke-dasharray="4 4" stroke-width="2"/>'
- out+=s.leaders.join('')+s.marks.join('')+s.texts.join('')+'</g>'
+ out+=s.leaders.join('')+s.marks.join('')+s.texts.join('')
+ if(geographic()&&on('water44'))out+=riverLabel44(xy,1.3,boxes,{x:ox,y:oy,w:mw,h:mh},'river-label-export'+i)
+ out+='</g>'
  if(bottom)out+='<path d="M32 '+(h-bottom+5)+'h1536" stroke="#cad9dc" stroke-width="1.5"/>'
  for(const {r,x,y,name} of legend)if(s.used.has(r.group)){
  const y0=h-bottom+y+39
@@ -2918,14 +2920,36 @@ function background44(fn,w,muni,river){
  if(river){
   // Hidrografía de fondo: una banda suave, sin la saturación de los servicios.
   out+='<g class="river44" pointer-events="none"><title>Río Manzanares · Hidrografía</title><path d="'+layers44.river.map(pts=>line44(pts.map(fn))).join('')+'" stroke="#b9dbe3" stroke-opacity=".7" stroke-width="'+w*6+'" stroke-linecap="round"/>'
-  const longest=layers44.river.reduce((a,b)=>a.length>b.length?a:b,[])
-  if(longest.length){
-   const p=fn(longest[Math.floor((longest.length-1)*.25)])
-   out+='<text x="'+(p[0]+w*9)+'" y="'+(p[1]-w*5)+'" fill="#739ba6" stroke="#f8faf8" stroke-width="'+w*3+'" paint-order="stroke" font-size="'+w*11+'" font-family="Arial,sans-serif" font-style="italic">Río Manzanares</text>'
-  }
   out+='</g>'
  }
  return out+'</g>'
+}
+function riverLabel44(fn,w,boxes,v,id='river-label44'){
+ // Buscar espacio después de situar las estaciones; si no cabe, omitir el rótulo.
+ const length=100*w,step=4*w,pad=14*w,candidates=[]
+ for(const raw of layers44.river){
+  const pts=raw.map(fn),samples=[]
+  let carry=0
+  for(let i=1;i<pts.length;i++){
+   const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1])
+   if(!d)continue
+   for(let t=carry;t<d;t+=step)samples.push([a[0]+(b[0]-a[0])*t/d,a[1]+(b[1]-a[1])*t/d])
+   carry=(carry-d)%step;if(carry<0)carry+=step
+  }
+  const n=Math.ceil(length/step)
+  for(let i=0;i+n<samples.length;i+=3){
+   let path=samples.slice(i,i+n+1)
+   if(path.some(([x,y])=>x<v.x+pad||x>v.x+v.w-pad||y<v.y+pad||y>v.y+v.h-pad||boxes.some(b=>x+pad>b[0]&&x-pad<b[2]&&y+pad>b[1]&&y-pad<b[3])))continue
+   const a=path[0],b=path.at(-1),direct=Math.hypot(b[0]-a[0],b[1]-a[1])
+   if(direct<length*.88)continue
+   if(Math.abs(b[0]-a[0])>Math.abs(b[1]-a[1])?b[0]<a[0]:b[1]>a[1])path.reverse()
+   const mid=path[Math.floor(path.length/2)]
+   candidates.push({path,score:direct/length-Math.hypot(mid[0]-v.x-v.w/2,mid[1]-v.y-v.h/2)/(v.w+v.h)*.08})
+  }
+ }
+ const best=candidates.sort((a,b)=>b.score-a.score)[0]
+ if(!best)return ''
+ return '<g class="river-label44" pointer-events="none"><defs><path id="'+id+'" d="'+line44(best.path)+'"/></defs><text fill="#739ba6" stroke="#f8faf8" stroke-width="'+w*3+'" paint-order="stroke" font-size="'+w*11+'" font-family="Arial,sans-serif" font-style="italic" text-anchor="middle" dy="'+(-w*5)+'"><textPath href="#'+id+'" startOffset="50%">Río Manzanares</textPath></text></g>'
 }
 const ctx44=document.createElement('canvas').getContext('2d')
 const layerIDs44=['towns44','river44','shapes44','overlay44']
@@ -3009,6 +3033,7 @@ function draw44(){
  if(box.w>z*80&&n!=='Madrid')label(n.toUpperCase(),box.x+box.w/2,box.y+box.h/2,0,0)
  }
  out+='<g font-family="Arial,sans-serif">'+texts+'</g>'
+ if($('river44').checked)out+=riverLabel44(p=>p,z*.9,boxes,v)
  if(measure44.length)out+='<g stroke="#b13d44" stroke-width="'+z*2+'" pointer-events="none"><path fill="none" d="'+line44(measure44)+'"/>'+measure44.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+4*z+'" fill="white"/>').join('')+'</g>'
  map44.innerHTML=out
  const scale=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(k=>k*10/z<100).at(-1)||.01
