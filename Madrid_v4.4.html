@@ -2915,7 +2915,16 @@ function mode44(enable){
 function background44(fn,w,muni,river){
  let out='<g stroke-linejoin="round" fill="none">'
  if(muni)out+='<path d="'+layers44.towns.map(([n,pts])=>line44(pts.map(fn))+'Z').join('')+'" stroke="#b8c5c6" stroke-width="'+w+'" stroke-dasharray="'+w*5+' '+w*3+'"/>'
- if(river)out+='<path d="'+layers44.river.map(pts=>line44(pts.map(fn))).join('')+'" stroke="#71bddc" stroke-width="'+w*3.4+'" stroke-linecap="round"/>'
+ if(river){
+  // Hidrografía de fondo: una banda suave, sin la saturación de los servicios.
+  out+='<g class="river44" pointer-events="none"><title>Río Manzanares · Hidrografía</title><path d="'+layers44.river.map(pts=>line44(pts.map(fn))).join('')+'" stroke="#b9dbe3" stroke-opacity=".7" stroke-width="'+w*6+'" stroke-linecap="round"/>'
+  const longest=layers44.river.reduce((a,b)=>a.length>b.length?a:b,[])
+  if(longest.length){
+   const p=fn(longest[Math.floor((longest.length-1)*.25)])
+   out+='<text x="'+(p[0]+w*9)+'" y="'+(p[1]-w*5)+'" fill="#739ba6" stroke="#f8faf8" stroke-width="'+w*3+'" paint-order="stroke" font-size="'+w*11+'" font-family="Arial,sans-serif" font-style="italic">Río Manzanares</text>'
+  }
+  out+='</g>'
+ }
  return out+'</g>'
 }
 const ctx44=document.createElement('canvas').getContext('2d')
