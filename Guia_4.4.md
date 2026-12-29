@@ -16,6 +16,8 @@ Para crear una estación, pulsa **+ Estación** y después el punto del mapa. La
 
 En la barra de capas de **Geográfico**, selecciona **Fondo → Ortofoto / satélite · IGN (PNOA)** para ver la fotografía aérea del terreno bajo la red. Ajusta **Opacidad** para mantener legibles los servicios y las estaciones. **Sin fondo** recupera el plano claro. El fondo sigue el encuadre al ampliar y desplazar; necesita conexión a internet y no requiere cuenta ni clave de API. Si el servicio no responde, puedes pulsar **Reintentar fondo** y continuar editando la red. El proveedor y la opacidad se conservan en el proyecto JSON. La atribución PNOA / IGN / CNIG, CC BY 4.0 scne.es, aparece a pie de mapa. Es una capa de referencia de la vista del editor; los planos vectoriales exportados y el GeoJSON no incorporan la fotografía.
 
+El fondo cargado se desplaza y escala simultáneamente con la red durante el arrastre y el zoom. La descarga de una imagen con el nuevo encuadre se realiza después de la interacción; mientras llega, la fotografía anterior permanece alineada.
+
 En **Geográfico**, selecciona una línea y elige **Editar** en el tramo entre dos estaciones del panel de propiedades. También puedes hacer doble clic en el trazado. El mapa se ajusta al tramo.
 
 Pulsa el mapa para añadir puntos intermedios y arrastra los cuadrados para moverlos. Al seleccionar un punto puedes modificar su latitud y longitud o eliminarlo. Los extremos permanecen vinculados a las estaciones. **Guardar recorrido** aplica el cambio al escenario activo; **Cancelar edición** descarta el borrador. Puedes deshacer y rehacer el guardado.

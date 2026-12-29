@@ -2971,6 +2971,10 @@ function positionSatellite44(){
  if(!b||!v)return
  Object.assign(img.style,{left:(b.x-v.x)/v.w*100+'%',top:(b.y-v.y)/v.h*100+'%',width:b.w/v.w*100+'%',height:b.h/v.h*100+'%',opacity:String(+$('satelliteOpacity44').value/100)})
 }
+function applyGeoView44(){
+ map44.setAttribute('viewBox',[view44.x,view44.y,view44.w,view44.h].join(' '))
+ positionSatellite44()
+}
 function updateSatellite44(){
  const enabled=geoMode44&&$('satelliteProvider44').value==='pnoa'
  document.body.classList.toggle('satellite44',enabled)
@@ -3072,6 +3076,7 @@ function zoom44(f,p){
  const v=view44,k=clamp(v.w/f,3,6200)/v.w
  p=p||[v.x+v.w/2,v.y+v.h/2]
  view44={x:p[0]+(v.x-p[0])*k,y:p[1]+(v.y-p[1])*k,w:v.w*k,h:v.h*k}
+ applyGeoView44()
  draw44()
 }
 function inside44([x,y],v,margin=0){return x>=v.x-margin&&x<=v.x+v.w+margin&&y>=v.y-margin&&y<=v.y+v.h+margin}
@@ -3176,7 +3181,7 @@ function draw44(){
  if(!view44)return fit44()
  update44();remember44();updateSatellite44()
  const v=view44,z=v.w/map44.clientWidth
- map44.setAttribute('viewBox',[v.x,v.y,v.w,v.h].join(' '))
+ applyGeoView44()
  const rs=model.routes.filter(r=>visible.has(r.id)),weight=hierarchy(rs),groups=new Map(),ids=visible44(),shapes=$('shapes44').checked
  let out=background44(p=>p,z*.9,$('towns44').checked,$('river44').checked),missing=0
  for(const r of rs)for(const e of segments44(r)){
@@ -3337,7 +3342,7 @@ map44.onpointermove=e=>{
  }else{
  const z=d.v.w/map44.clientWidth
  view44={...d.v,x:d.v.x-dx*z,y:d.v.y-dy*z}
- map44.setAttribute('viewBox',[view44.x,view44.y,view44.w,view44.h].join(' '))
+ applyGeoView44()
  }
 }
 map44.onpointercancel=()=>{drag44=null;draw44()}
