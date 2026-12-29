@@ -38,3 +38,32 @@ assert.equal(model.paths44,undefined,'Cancelar conserva el recorrido anterior');
 `, { assert });
 console.log('OK: borrador, inserción, guardado, sentido inverso, JSON, deshacer y cancelación');
 
+const styleSource=html.slice(html.indexOf('function routeSegments44('),html.indexOf('function validImport('));
+runInNewContext(`
+const keyOf=(a,b)=>[a,b].sort().join('~');
+const original={id:'L11',nodeIds:['a','j','b'],proposal:false,color:'#006633',dash:false};
+const model={nodes:{a:{},j:{junction:true},b:{},c:{},d:{}},routes:[original]};
+const scenarios=[{model}],INITIAL=model;
+${styleSource}
+const extension=JSON.parse(JSON.stringify(original));
+rememberExtension44(extension,model);
+extension.proposal=true;extension.extension44=true;extension.nodeIds.push('c');
+assert.equal(segmentStyle44(extension,'a','b').proposal,false,'Tramo geográfico existente');
+assert.equal(segmentStyle44(extension,'a','j').dash,false,'Tramo esquemático existente');
+assert.equal(segmentStyle44(extension,'b','c').dash,true,'Ampliación discontinua');
+assert.equal(segmentStyle44(extension,'b','c').proposal,true);
+extension.nodeIds.push('d');rememberExtension44(extension,model);
+assert.equal(segmentStyle44(extension,'c','d').proposal,true,'Ampliación sucesiva');
+assert.equal(segmentStyle44(extension,'b','c').proposal,true,'La primera ampliación sigue propuesta');
+const restored=JSON.parse(JSON.stringify(extension));
+assert.equal(segmentStyle44(restored,'a','b').dash,false,'JSON conserva el estilo existente');
+delete restored.baseSegments44;delete restored.baseStyle44;
+assert.equal(segmentStyle44(restored,'a','b').proposal,false,'Compatibilidad con ampliaciones anteriores');
+assert.equal(segmentStyle44(restored,'b','c').proposal,true);
+const dashed={...original,dash:true};rememberExtension44(dashed,model);
+dashed.extension44=true;dashed.proposal=true;
+assert.equal(segmentStyle44(dashed,'a','b').dash,true,'Un estilo previo discontinuo se conserva');
+assert.equal(original.proposal,false,'La red original permanece intacta');
+`,{assert});
+console.log('OK: estilos por tramo, nudos, ampliaciones sucesivas, JSON y compatibilidad');
+
