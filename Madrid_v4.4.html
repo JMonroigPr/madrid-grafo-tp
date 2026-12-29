@@ -424,7 +424,7 @@ function extensionSource44(r,m){
  const candidates=scenarios.flatMap(s=>s.model.routes.filter(t=>t.id===r.id&&!t.extension44&&!t.proposal).map(t=>({r:t,m:s.model})))
  const initial=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal)
  if(initial)candidates.push({r:initial,m:INITIAL})
- return candidates.filter(s=>sequence.includes('|'+s.r.nodeIds.join('|')+'|')).sort((a,b)=>b.r.nodeIds.length-a.r.nodeIds.length)[0]
+ return candidates.filter(s=>{let i=0;for(const id of r.nodeIds)if(id===s.r.nodeIds[i])i++;return i===s.r.nodeIds.length}).sort((a,b)=>b.r.nodeIds.length-a.r.nodeIds.length)[0]
 }
 function rememberExtension44(r,m){
  if(r.baseSegments44)return
@@ -433,6 +433,8 @@ function rememberExtension44(r,m){
  r.baseStyle44={color:source?.r.color||r.color,dash:!!(source?.r.dash??r.dash)}
 }
 function segmentStyle44(r,a,b,m=model){
+ const change=routeChanges44(r,m).find(c=>c.segments.includes(keyOf(a,b)))
+ if(change)return {proposal:change.type==='extension',dash:change.type==='extension'||!!(r.baseStyle44?.dash??r.dash),color:r.color}
  if(!r.extension44)return {proposal:!!r.proposal,dash:!!r.dash,color:r.color}
  const source=r.baseSegments44?null:extensionSource44(r,m)
  const keys=r.baseSegments44||(source?routeSegments44(source.r,source.m):[])
@@ -440,27 +442,50 @@ function segmentStyle44(r,a,b,m=model){
  return {proposal:proposed,dash:proposed||!!base.dash,color:proposed?r.color:base.color}
 }
 function segmentVisible44(r,a,b,m=model){
+ const changes=routeChanges44(r,m)
+ if(changes.length)return !changes.some(c=>c.type==='extension'&&c.segments.includes(keyOf(a,b))&&!changeVisible44(r,c))
  return !r.extension44||r.extensionVisible44!==false||!segmentStyle44(r,a,b,m).proposal
 }
 function routeVisibleNodes44(r,m=model){
  const ids=r.nodeIds.filter(id=>!m.nodes[id]?.junction)
+ const changes=routeChanges44(r,m)
+ if(changes.length)return ids.filter(id=>!changes.some(c=>c.nodes.includes(id)&&!changeVisible44(r,c)))
  if(!r.extension44||r.extensionVisible44!==false)return ids
  const shown=new Set()
  for(let i=1;i<ids.length;i++)if(segmentVisible44(r,ids[i-1],ids[i],m)){shown.add(ids[i-1]);shown.add(ids[i])}
  return ids.filter(id=>shown.has(id))
 }
 function routeVisibleStops44(r,m=model){
+ if(routeChanges44(r,m).length){const shown=new Set(routeVisibleNodes44(r,m));return r.stops.filter(id=>shown.has(id))}
  if(!r.extension44||r.extensionVisible44!==false)return r.stops
  const shown=new Set(routeVisibleNodes44(r,m));return r.stops.filter(id=>shown.has(id))
 }
 function extensionVisibility44(m=model){
- const routes=m.routes.filter(r=>r.extension44),total=routes.length,shown=routes.filter(r=>r.extensionVisible44!==false).length
+ const changes=m.routes.flatMap(r=>{const cs=routeChanges44(r,m);return cs.length?cs.map(c=>changeVisible44(r,c)):r.extension44?[r.extensionVisible44!==false]:[]}),total=changes.length,shown=changes.filter(Boolean).length
  return {total,shown,checked:total>0&&shown===total,mixed:shown>0&&shown<total}
 }
 function setExtensionsVisible44(shown,m=model){
- for(const r of m.routes)if(r.extension44)r.extensionVisible44=!!shown
+ for(const r of m.routes){const cs=routeChanges44(r,m);if(cs.length){r.changeVisibility44||={};for(const c of cs)r.changeVisibility44[c.id]=!!shown}if(r.extension44)r.extensionVisible44=!!shown}
 }
+function routeChanges44(r,m=model){
+ const base=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal)
+ if(!base)return []
+ const known=new Set(base.nodeIds),ids=r.nodeIds,changes=[]
+ const name=id=>m.nodes[id]?.alias||m.nodes[id]?.name||id
+ for(let i=0;i<ids.length;i++){
+ if(known.has(ids[i])||m.nodes[ids[i]]?.junction)continue
+ const start=i;while(i+1<ids.length&&!known.has(ids[i+1]))i++
+ const end=i,nodes=ids.slice(start,end+1),left=ids[start-1],right=ids[end+1],type=left&&right?'station':'extension'
+ const path=ids.slice(Math.max(0,start-1),Math.min(ids.length,end+2))
+ const segments=path.slice(1).map((b,j)=>keyOf(path[j],b))
+ const compass=!left?'inicio':'final',id=type+':'+nodes.join('~')
+ changes.push({id,type,nodes,segments,label:type==='station'?'Estación intermedia · '+nodes.filter(n=>!m.nodes[n]?.junction).map(name).join(', '):'Ampliación'+(r.id==='L11'?(!left?' norte':' sur'):'')+' · '+name(left||nodes[0])+' – '+name(right||nodes.at(-1)),side:compass})
+ }
+ return changes
+}
+function changeVisible44(r,c){return r.changeVisibility44?.[c.id]??(r.extensionVisible44!==false)}
 function validImport(m){
+ if(m?.routes?.some(r=>r.changeVisibility44!=null&&(!r.changeVisibility44||typeof r.changeVisibility44!=='object'||Array.isArray(r.changeVisibility44)||Object.values(r.changeVisibility44).some(v=>typeof v!=='boolean'))))return false
  if(m?.routes?.some(r=>r.extensionVisible44!=null&&typeof r.extensionVisible44!=='boolean'))return false
  if(m?.routes?.some(r=>r.baseSegments44!=null&&(!Array.isArray(r.baseSegments44)||r.baseSegments44.length>10000||!r.baseSegments44.every(k=>typeof k==='string'&&k.length<500))||r.baseStyle44!=null&&(!r.baseStyle44||typeof r.baseStyle44.dash!=='boolean'||!/^#[0-9a-f]{6}$/i.test(r.baseStyle44.color))))return false
  const validLL=p=>Array.isArray(p)&&p.length===2&&p.every(finite)&&p[0]>=38&&p[0]<=43&&p[1]>=-6&&p[1]<=-1
@@ -1067,20 +1092,22 @@ const section=(title,body)=>'<div class="section">'+(title?'<h3>'+xml(title)+'</
 const badge=r=>'<span class="route-pill" style="background:'+r.color+';'+(r.id==='C5'?'color:#493d0c':'')+'">'+xml(r.id)+'</span>';
 const bindChange=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>fn(el.value,el)};const bindClick=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
 function routeList(){
- const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'+(r.extension44?'<label class="extension-toggle44" style="display:flex;align-items:center;gap:7px;margin:0 6px 9px 28px;font-size:11px;color:#49646c;cursor:pointer" title="Solo visualización: conserva el servicio y el recorrido existente"><input type="checkbox" data-extvis44="'+xml(r.id)+'" aria-label="Mostrar tramos nuevos de '+xml(r.id)+'" '+(r.extensionVisible44!==false?'checked ':'')+(!visible.has(r.id)?'disabled':'')+'>Tramos nuevos de '+xml(r.id)+'</label>':'')).join('')
+ const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>').join('')
+ const changes=model.routes.flatMap(r=>routeChanges44(r).map(c=>({r,c})))
+ const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+c.label)+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span>'+xml(c.label)+'</span></label><button data-select-route="'+xml(r.id)+'" style="font-size:10px;margin:6px 0 0 25px;min-height:24px">Ver línea '+xml(r.id)+'</button></div>').join('')
  const extensions=extensionVisibility44()
  const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
- $('baseRoutes').innerHTML=listX(model.routes.filter(r=>!r.proposal&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&!r.proposal));$('proposalRoutes').innerHTML=globalToggle+listX(model.routes.filter(r=>r.proposal))
+ $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML=globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
  const global=$('allExtensions44');global.indeterminate=extensions.mixed;global.setAttribute('aria-checked',extensions.mixed?'mixed':String(extensions.checked))
  global.onchange=()=>{
  if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición del recorrido')}
  setExtensionsVisible44(global.checked);clearSelection();autosave();refresh()
  }
  document.querySelectorAll('[data-vis]').forEach(el=>{el.onchange=()=>{if(el.checked&&rBy(el.dataset.vis).metro)swapLayout(true);el.checked?visible.add(el.dataset.vis):visible.delete(el.dataset.vis);autosave();routeList();renderMap();updateSettings();updateStatus();};el.onclick=e=>e.stopPropagation()})
- document.querySelectorAll('[data-extvis44]').forEach(el=>{el.onchange=()=>{
- const r=rBy(el.dataset.extvis44)
- if(geoEdit44){el.checked=r.extensionVisible44!==false;return showToast('Guarda o cancela primero la edición del recorrido')}
- r.extensionVisible44=el.checked;clearSelection();autosave();refresh()
+ document.querySelectorAll('[data-change-route44]').forEach(el=>{el.onchange=()=>{
+ const r=rBy(el.dataset.changeRoute44)
+ if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición del recorrido')}
+ r.changeVisibility44||={};r.changeVisibility44[el.dataset.changeId44]=el.checked;clearSelection();autosave();refresh()
  };el.onclick=e=>e.stopPropagation()})
  document.querySelectorAll('[data-route]').forEach(el=>{el.onclick=()=>selectRoute(el.dataset.route);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRoute(el.dataset.route)}}})
  document.querySelectorAll('[data-select-route]').forEach(el=>el.onclick=e=>{e.stopPropagation();selectRoute(el.dataset.selectRoute,true)})
