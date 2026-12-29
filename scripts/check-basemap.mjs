@@ -24,3 +24,32 @@ assert.equal(satelliteRequest44({...v,x:Infinity},1200,600),null);
 assert.equal(satelliteRequest44({...v,y:200000},1200,600),null);
 `,{assert,URL,URLSearchParams});
 console.log('OK: WMS del IGN, ejes geográficos, alineación, margen y límites de imagen');
+
+const positioning=html.slice(html.indexOf('function positionSatellite44('),html.indexOf('function updateSatellite44('));
+const moving=html.slice(html.indexOf('map44.onpointermove=e=>{'),html.indexOf('map44.onpointercancel='));
+const zooming=html.slice(html.indexOf('function zoom44('),html.indexOf('function inside44('));
+runInNewContext(`
+const image={style:{},src:'imagen-ya-cargada'},coords={},opacity={value:'65'};
+const $=id=>id==='satelliteImage44'?image:id==='satelliteOpacity44'?opacity:coords;
+const satellite44={box:{x:-12,y:-6,w:124,h:62}};
+let view44={x:0,y:0,w:100,h:50},geoEdit44=null;
+const map44={clientWidth:1000,setAttribute:(k,v)=>map44[k]=v};
+const drag44={v:{...view44},x:0,y:0,pointer:1,move:false,moved:false};
+const loc44=()=>[0,0],ll44=p=>p,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+let draws=0;const draw44=()=>{draws++;assert.equal(image.style.width,'248%','El fondo ya está escalado antes de redibujar la red')};
+${positioning}
+${moving}
+${zooming}
+positionSatellite44();
+map44.onpointermove({clientX:100,clientY:50,pointerId:1});
+assert.equal(map44.viewBox,'-10 -5 100 50');
+assert.equal(image.style.left,'-2%');assert.equal(image.style.top,'-2%');
+assert.equal(image.src,'imagen-ya-cargada','Arrastrar reutiliza la imagen sin esperar a la red');
+assert.equal(draws,0,'Se sincroniza durante el arrastre, antes de soltar');
+zoom44(2);
+assert.equal(map44.viewBox,'15 7.5 50 25');
+assert.equal(image.style.left,'-54%');assert.equal(image.style.top,'-54%');
+assert.equal(image.style.width,'248%');assert.equal(image.style.opacity,'0.65');
+assert.equal(draws,1);assert.equal(image.src,'imagen-ya-cargada');
+`,{assert});
+console.log('OK: arrastre sincronizado antes de soltar y zoom inmediato con la imagen cargada');
