@@ -439,7 +439,22 @@ function segmentStyle44(r,a,b,m=model){
  const proposed=!keys.includes(keyOf(a,b)),base=r.baseStyle44||source?.r||r
  return {proposal:proposed,dash:proposed||!!base.dash,color:proposed?r.color:base.color}
 }
+function segmentVisible44(r,a,b,m=model){
+ return !r.extension44||r.extensionVisible44!==false||!segmentStyle44(r,a,b,m).proposal
+}
+function routeVisibleNodes44(r,m=model){
+ const ids=r.nodeIds.filter(id=>!m.nodes[id]?.junction)
+ if(!r.extension44||r.extensionVisible44!==false)return ids
+ const shown=new Set()
+ for(let i=1;i<ids.length;i++)if(segmentVisible44(r,ids[i-1],ids[i],m)){shown.add(ids[i-1]);shown.add(ids[i])}
+ return ids.filter(id=>shown.has(id))
+}
+function routeVisibleStops44(r,m=model){
+ if(!r.extension44||r.extensionVisible44!==false)return r.stops
+ const shown=new Set(routeVisibleNodes44(r,m));return r.stops.filter(id=>shown.has(id))
+}
 function validImport(m){
+ if(m?.routes?.some(r=>r.extensionVisible44!=null&&typeof r.extensionVisible44!=='boolean'))return false
  if(m?.routes?.some(r=>r.baseSegments44!=null&&(!Array.isArray(r.baseSegments44)||r.baseSegments44.length>10000||!r.baseSegments44.every(k=>typeof k==='string'&&k.length<500))||r.baseStyle44!=null&&(!r.baseStyle44||typeof r.baseStyle44.dash!=='boolean'||!/^#[0-9a-f]{6}$/i.test(r.baseStyle44.color))))return false
  const validLL=p=>Array.isArray(p)&&p.length===2&&p.every(finite)&&p[0]>=38&&p[0]<=43&&p[1]>=-6&&p[1]<=-1
  const validLine=l=>Array.isArray(l)&&l.length>=2&&l.every(validLL)
@@ -968,10 +983,10 @@ function normal(a,b){const l=dist(a,b);return l>.0001?[-(b[1]-a[1])/l,(b[0]-a[0]
 function offsetPts(pts,d){if(!d||pts.length<2)return pts;return pts.map((p,i)=>{const a=i===0?normal(pts[0],pts[1]):normal(pts[i-1],pts[i]),b=i===pts.length-1?a:normal(pts[i],pts[i+1]);const sum=[a[0]+b[0],a[1]+b[1]],l=Math.hypot(...sum);if(l<.001)return [p[0]+a[0]*d,p[1]+a[1]*d];const n=[sum[0]/l,sum[1]/l],dot=Math.max(.3,n[0]*a[0]+n[1]*a[1]);return [p[0]+n[0]*d/dot,p[1]+n[1]*d/dot];});}
 const pt=p=>p.map(num).join(' ');
 function path(pts,r=8){if(!pts.length)return '';let d='M'+pt(pts[0]);for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i],c=pts[i+1],l1=dist(a,b),l2=dist(b,c),t=Math.min(r,l1*.45,l2*.45);if(t<.001){d+=' L'+pt(b);continue;}d+=' L'+pt([b[0]+(a[0]-b[0])*t/l1,b[1]+(a[1]-b[1])*t/l1])+' Q'+pt(b)+' '+pt([b[0]+(c[0]-b[0])*t/l2,b[1]+(c[1]-b[1])*t/l2]);}return d+' L'+pt(pts[pts.length-1]);}
-function groupsFor(e){const map=new Map();for(const id of e.routes){if(!visible.has(id))continue;const r=rBy(id);if(!map.has(r.group))map.set(r.group,r);}return [...map.values()].sort((a,b)=>model.routes.findIndex(x=>x.group===a.group)-model.routes.findIndex(x=>x.group===b.group));}
+function groupsFor(e){const map=new Map();for(const id of e.routes){if(!visible.has(id))continue;const r=rBy(id);if(!segmentVisible44(r,e.a,e.b))continue;if(!map.has(r.group))map.set(r.group,r);}return [...map.values()].sort((a,b)=>model.routes.findIndex(x=>x.group===a.group)-model.routes.findIndex(x=>x.group===b.group));}
 function servicesAt(id){if(!cache)indexGraph();return cache.stops.get(id)||[]}
 function edgesAt(id){if(!cache)indexGraph();return cache.edges.get(id)||[]}
-function shownNode(n,exportMode=false){return (n.junction?(!exportMode&&(model.settings.showJunctions||mode==='edge')):servicesAt(n.id).some(r=>visible.has(r.id)))||(!exportMode&&(selected.has(n.id)||!n.junction&&!edgesAt(n.id).length));}
+function shownNode(n,exportMode=false){return (n.junction?(!exportMode&&(model.settings.showJunctions||mode==='edge')&&edgesAt(n.id).some(e=>groupsFor(e).length)):servicesAt(n.id).some(r=>visible.has(r.id)&&routeVisibleStops44(r).includes(n.id)))||(!exportMode&&(selected.has(n.id)||!n.junction&&!edgesAt(n.id).length));}
 function nodeRadius(n){const k=Math.max(1,...edgesAt(n.id).map(e=>groupsFor(e).length));return model.combined?Math.max(2.3,(k-1)*model.settings.trackGap*.335+2):Math.max(3.55,(k-1)*model.settings.trackGap/2+3.1);}
 function labelMarkup(n,exportMode=false){if(n.junction||!n.name||!model.settings.labels||!shownNode(n,exportMode))return '';const x=n.x+n.dx,y=n.y+n.dy;return '<text class="station-label" '+(!exportMode?'data-label="'+xml(n.id)+'"':'')+' x="'+num(x)+'" y="'+num(y)+'" '+(n.rotation?'transform="rotate('+num(n.rotation)+' '+num(x)+' '+num(y)+')"':'')+' text-anchor="'+(n.side==='left'?'end':'start')+'" fill="'+(n.proposal?'#17484b':'#304a54')+'" font-family="Arial, sans-serif" font-size="'+num(clamp(n.size,7,30))+'" font-weight="'+(n.bold?700:500)+'" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill">'+(n.id==='santa'&&n.name==='Santa María de la Alameda-Peguerinos'?'<tspan x="'+num(x)+'" dy="-5">Santa María de</tspan><tspan x="'+num(x)+'" dy="13">la Alameda-Peguerinos</tspan>':xml(model.combined&&n.alias||n.name))+'</text>';}
 function mapMarkup(exportMode=false){let s='<rect x="-5000" y="-5000" width="15000" height="15000" fill="#e5edef"/><rect x="0" y="80" width="1536" height="1180" rx="8" fill="#fafbf7"/>';
@@ -1044,7 +1059,18 @@ const select=(id,label,value,options)=>'<div class="field"><label for="'+id+'">'
 const section=(title,body)=>'<div class="section">'+(title?'<h3>'+xml(title)+'</h3>':'')+body+'</div>';
 const badge=r=>'<span class="route-pill" style="background:'+r.color+';'+(r.id==='C5'?'color:#493d0c':'')+'">'+xml(r.id)+'</span>';
 const bindChange=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>fn(el.value,el)};const bindClick=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
-function routeList(){const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>').join('');$('baseRoutes').innerHTML=listX(model.routes.filter(r=>!r.proposal&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&!r.proposal));$('proposalRoutes').innerHTML=listX(model.routes.filter(r=>r.proposal));document.querySelectorAll('[data-vis]').forEach(el=>{el.onchange=()=>{if(el.checked&&rBy(el.dataset.vis).metro)swapLayout(true);el.checked?visible.add(el.dataset.vis):visible.delete(el.dataset.vis);autosave();renderMap();updateSettings();updateStatus();};el.onclick=e=>e.stopPropagation();});document.querySelectorAll('[data-route]').forEach(el=>{el.onclick=()=>selectRoute(el.dataset.route);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRoute(el.dataset.route);}}});document.querySelectorAll('[data-select-route]').forEach(el=>el.onclick=e=>{e.stopPropagation();selectRoute(el.dataset.selectRoute,true);});}
+function routeList(){
+ const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'+(r.extension44?'<label class="extension-toggle44" style="display:flex;align-items:center;gap:7px;margin:0 6px 9px 28px;font-size:11px;color:#49646c;cursor:pointer" title="Solo visualización: conserva el servicio y el recorrido existente"><input type="checkbox" data-extvis44="'+xml(r.id)+'" aria-label="Mostrar tramos nuevos de '+xml(r.id)+'" '+(r.extensionVisible44!==false?'checked ':'')+(!visible.has(r.id)?'disabled':'')+'>Tramos nuevos de '+xml(r.id)+'</label>':'')).join('')
+ $('baseRoutes').innerHTML=listX(model.routes.filter(r=>!r.proposal&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&!r.proposal));$('proposalRoutes').innerHTML=listX(model.routes.filter(r=>r.proposal))
+ document.querySelectorAll('[data-vis]').forEach(el=>{el.onchange=()=>{if(el.checked&&rBy(el.dataset.vis).metro)swapLayout(true);el.checked?visible.add(el.dataset.vis):visible.delete(el.dataset.vis);autosave();routeList();renderMap();updateSettings();updateStatus();};el.onclick=e=>e.stopPropagation()})
+ document.querySelectorAll('[data-extvis44]').forEach(el=>{el.onchange=()=>{
+ const r=rBy(el.dataset.extvis44)
+ if(geoEdit44){el.checked=r.extensionVisible44!==false;return showToast('Guarda o cancela primero la edición del recorrido')}
+ r.extensionVisible44=el.checked;clearSelection();autosave();refresh()
+ };el.onclick=e=>e.stopPropagation()})
+ document.querySelectorAll('[data-route]').forEach(el=>{el.onclick=()=>selectRoute(el.dataset.route);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRoute(el.dataset.route)}}})
+ document.querySelectorAll('[data-select-route]').forEach(el=>el.onclick=e=>{e.stopPropagation();selectRoute(el.dataset.selectRoute,true)})
+}
 function alignNodes(kind){const ids=[...selected],ns=ids.map(id=>model.nodes[id]);if(ns.length<2)return;let points=ns.map(pos);if(kind==='x'||kind==='y'){const a=kind==='x'?0:1,avg=points.reduce((s,p)=>s+p[a],0)/points.length;points.forEach(p=>p[a]=actualShift(avg));}else if(kind==='h'||kind==='v'){const a=kind==='h'?0:1;const list=points.map((p,i)=>({p,i})).sort((a1,b1)=>a1.p[a]-b1.p[a]);const min=list[0].p[a],max=list.at(-1).p[a];list.forEach((v,i)=>{points[v.i][a]=min+(max-min)*i/(list.length-1);});}else if(kind==='line'){let a=0,b=1,far=-1;for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){const d=dist(points[i],points[j]);if(d>far){far=d;a=i;b=j;}}const lo=points[a].slice(),hi=points[b].slice(),dx=hi[0]-lo[0],dy=hi[1]-lo[1];const list=points.map((p,i)=>({i,t:(p[0]-lo[0])*dx+(p[1]-lo[1])*dy})).sort((a,b)=>a.t-b.t);list.forEach((v,i)=>{points[v.i]=[lo[0]+dx*i/(list.length-1),lo[1]+dy*i/(list.length-1)];});}commit(()=>moveSet(ids,points));}
 function inspector(){if(geoMode44&&!routeId)return geoInspector44();const host=$('inspector');const rs=selected.size;
 if(edgeId&&model.edges[edgeId]){const e=model.edges[edgeId],a=model.nodes[e.a],b=model.nodes[e.b],routes=e.routes.map(rBy);$('selectionSubtitle').textContent='Tramo entre dos nudos de la red';host.innerHTML=section('', '<div class="tag grey">Tramo editable</div><h3 class="inspector-title" style="margin-top:7px;letter-spacing:0;text-transform:none;color:var(--ink)">'+xml(a.name||'Nudo de trazado')+' — '+xml(b.name||'Nudo de trazado')+'</h3><div class="service-badges">'+routes.map(badge).join('')+'</div><p class="hint">Los extremos permanecen vinculados a las estaciones. Editar este tramo modifica juntos los servicios que lo comparten.</p>')+section('Geometría',select('edgeMode','Ángulos',e.mode,[['octi','Octilineal (45° / 90°)'],['ortho','Ortogonal (90°)'],['free','Libre']])+'<div style="height:8px"></div>'+select('edgeCorner','Orden de los giros',e.corner,[['auto','Automático'],['diag','Diagonal primero'],['horizontal','Horizontal primero'],['vertical','Vertical primero']])+'<div style="height:8px"></div>'+input('edgeRadius','Radio de esquina',e.radius,'number','min="0" max="60" step="1"')+'<p class="hint">Los ángulos se recalculan respecto de los puntos de control.</p>')+section('Vértices','<div class="row spread"><span class="chip">'+e.handles.length+' puntos de control</span><button id="addHandle">＋ Añadir</button></div>'+(handleIdx!==null&&e.handles[handleIdx]?'<div class="two-col" style="margin-top:9px">'+input('handleX','X',num(e.handles[handleIdx][0]))+input('handleY','Y',num(e.handles[handleIdx][1]))+'</div><button id="delHandle" class="wide danger" style="margin-top:7px">Eliminar vértice seleccionado</button>':'<p class="hint">Doble clic sobre el tramo para crear un vértice. Arrástralo; doble clic en el cuadrado para quitarlo.</p>')+'<button id="clearHandles" class="wide" style="margin-top:9px" '+(!e.handles.length?'disabled':'')+'>Simplificar · quitar vértices</button><button id="resetEdge" class="wide" style="margin-top:6px">Restaurar trazado de este tramo</button>');
@@ -1078,7 +1104,7 @@ function updateStatus(){
 
  const {isolated,parts,unserved}=problems(),ok=topologyOK(),mismatch=zoneMismatches()
  const rs=model.routes.filter(r=>visible.has(r.id))
- $('networkCount').textContent=new Set(rs.flatMap(r=>r.stops)).size+' estaciones · '+rs.length+' servicios visibles'
+ $('networkCount').textContent=new Set(rs.flatMap(r=>routeVisibleStops44(r))).size+' estaciones · '+rs.length+' servicios visibles'
  $('statusText').textContent=(!ok?'⚠ Error':isolated.length?'⚠ Aisladas · '+isolated.length:parts.length!==1?'⚠ Grupos · '+parts.length:unserved.length?'⚠ Sin parada · '+unserved.length:'✓ Red conectada')+' · '+Object.keys(model.edges).length+' tramos'
  $('statusText').className=ok&&!unserved.length&&parts.length===1?'status-ok':'status-warn'
  $('zoneStatus').textContent=geoMode44?'Geográfico · WGS84':model.combined?'Esquema · '+stationCount()+' estaciones':mismatch.length+' discrepancias de zona'
@@ -1384,7 +1410,7 @@ $('pubControls').oninput=e=>{
 function source(idx){
  const s=scenarios[idx],m=s.model,net=val('net')
  const show=Array.isArray(savedView?.visible)?savedView.visible:s.visible
- const rs=m.routes.filter(r=>net==='visible'?show.includes(r.id):net==='both'||(net==='metro'?r.metro:!r.metro))
+ const rs=m.routes.filter(r=>net==='visible'?show.includes(r.id):net==='both'||(net==='metro'?r.metro:!r.metro)).map(r=>({...r,stops:routeVisibleStops44(r,m)}))
  const nodes=Object.fromEntries(Object.entries(m.nodes).map(([id,n])=>[id,combined===m.combined||!n.rail?n:{...n,...n.rail}]))
  const edges=Object.fromEntries(Object.entries(m.edges).map(([id,e])=>[id,combined===m.combined?e:{...e,handles:e.railHandles}]))
  if(geographic()){
@@ -1453,7 +1479,7 @@ function draw(){
  }
  for(const e of Object.values(s.edges)){
  const groups=new Map()
- for(const id of e.routes){const r=routes.get(id);if(r)groups.set(r.group,r)}
+ for(const id of e.routes){const r=routes.get(id);if(r&&segmentVisible44(r,e.a,e.b,s.m))groups.set(r.group,r)}
  if(!groups.size)continue
  const pts=geographic()?(on('routes44')?seg44(s.m,[...groups.values()][0],e.a,e.b).path:[pos(s.nodes[e.a]),pos(s.nodes[e.b])]):geometry(e,[pos(s.nodes[e.a]),...e.handles,pos(s.nodes[e.b])])
  if(pts.length<2)continue
@@ -2536,7 +2562,7 @@ function map4(){
  const ids=r.nodeIds.filter(i=>!g.m.nodes[i].junction)
  for(let j=1;j<ids.length;j++){
  const a=ids[j-1],b=ids[j],u=coord44(a,g.m),v=coord44(b,g.m)
- if(!validPoint(u)||!validPoint(v))continue
+ if(!validPoint(u)||!validPoint(v)||!segmentVisible44(r,a,b,g.m))continue
  const style=segmentStyle44(r,a,b,g.m),d='M'+xy(u).join(' ')+'L'+xy(v).join(' ')
  lineData.push('<path d="'+d+'" stroke="'+style.color+'" fill="none" stroke-width="'+((style.proposal?3.5:2)*weight(r))+'" vector-effect="non-scaling-stroke" opacity="'+(style.proposal?1:.6)+'" '+((style.proposal||style.dash)?'stroke-dasharray="7 4"':'')+'/>')
  }
@@ -2918,7 +2944,7 @@ function savePath44(){
  showToast('Recorrido guardado en este escenario · puedes deshacerlo')
 }
 function visible44(){
- const ids=new Set(model.routes.filter(r=>visible.has(r.id)).flatMap(r=>r.stops))
+ const ids=new Set(model.routes.filter(r=>visible.has(r.id)).flatMap(r=>routeVisibleStops44(r)))
  for(const n of Object.values(model.nodes))if(!n.junction&&!servicesAt(n.id).length)ids.add(n.id)
  return [...ids].filter(i=>model.nodes[i]&&!model.nodes[i].junction)
 }
@@ -3051,6 +3077,7 @@ function draw44(){
  let out=background44(p=>p,z*.9,$('towns44').checked,$('river44').checked),missing=0
  for(const r of rs)for(const e of segments44(r)){
  if(!e){missing++;continue}
+ if(!segmentVisible44(r,e.a,e.b))continue
  if(!groups.has(e.key))groups.set(e.key,new Map())
  if(groups.get(e.key).get(r.group)?.r.id!==routeId)groups.get(e.key).set(r.group,e)
  }
@@ -3076,7 +3103,7 @@ function draw44(){
  const labels=[],boxes=[]
  for(const id of ids){
  const p=point44(id);if(!p||!inside44(p,v,z*10))continue
- const n=model.nodes[id],list=servicesAt(id).filter(r=>visible.has(r.id)),hub=isHub41(list,id),sel=selected.has(id),term=list.some(r=>r.stops[0]===id||r.stops.at(-1)===id)
+ const n=model.nodes[id],list=servicesAt(id).filter(r=>visible.has(r.id)&&routeVisibleStops44(r).includes(id)),hub=isHub41(list,id),sel=selected.has(id),term=list.some(r=>{const stops=routeVisibleStops44(r);return stops[0]===id||stops.at(-1)===id})
  const [x,y]=p,rank=sel?6:list.some(r=>r.id===routeId)?5:hub&&list.some(r=>r.proposal)?4:hub?3:term?2:1
  const rad=sel?6:clamp(115/v.w,.5,1)*(hub?5:3.3),col=hub?'#173a4b':list[0]?.color||'#637787'
  if(sel)out+='<circle cx="'+x+'" cy="'+y+'" r="'+11*z+'" fill="#0c93882c" stroke="#008982" stroke-width="'+z*2+'"/>'
@@ -3171,7 +3198,7 @@ function geoInspector44(){
  bindClick('reset44',()=>{tool44='select';commit(()=>{delete n.ll44;delete n.source44})})
  bindClick('step44',()=>{measure44.pop();refresh()})
  bindClick('done44',()=>setTool44('select'))
- bindClick('fitLine44',()=>fit44(ids44(rBy(routeId)).map(i=>point44(i)).filter(Boolean)))
+ bindClick('fitLine44',()=>fit44(routeVisibleNodes44(rBy(routeId)).map(i=>point44(i)).filter(Boolean)))
  bindClick('south44',()=>{view44=normalized44({x:-191,y:70,w:296,h:180});draw44()})
  bindClick('center44',()=>{view44=center44(point44('sol')||[0,0],112);draw44()})
  bindClick('all44',()=>fit44())
@@ -3259,8 +3286,8 @@ function export44(){
  const add=(geometry,properties)=>features.push({type:'Feature',geometry,properties})
  const coords=p=>ll44(p).reverse()
  for(const r of model.routes.filter(r=>visible.has(r.id))){
- ids44(r).forEach(i=>stations.add(i))
- for(const e of segments44(r))if(e&&e.path.length>1)add({type:'LineString',coordinates:e.path.map(coords)},{line:r.id,from:e.a,to:e.b,source:e.type,km:+km44(e.path).toFixed(3),proposal:segmentStyle44(r,e.a,e.b).proposal})
+ routeVisibleNodes44(r).forEach(i=>stations.add(i))
+ for(const e of segments44(r))if(e&&e.path.length>1&&segmentVisible44(r,e.a,e.b))add({type:'LineString',coordinates:e.path.map(coords)},{line:r.id,from:e.a,to:e.b,source:e.type,km:+km44(e.path).toFixed(3),proposal:segmentStyle44(r,e.a,e.b).proposal})
  }
  const missing=[]
  for(const id of stations){

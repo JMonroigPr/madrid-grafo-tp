@@ -22,6 +22,8 @@ El recorrido se comparte entre los servicios que unen ese mismo par de estacione
 
 Al prolongar una línea existente con **Añadir conexión → Prolongar desde…**, se crea un escenario **Ampliación [línea]** que conserva la red de partida. La línea ampliada aparece en **Escenario propuesto**, pero solo sus tramos nuevos se representan como propuestos y discontinuos; el recorrido existente conserva su color y estilo. Esta distinción también se guarda en el JSON y el GeoJSON y se aplica a los planos exportados. Las nuevas prolongaciones de un servicio que ya es propuesta se añaden al escenario activo. También se reconoce una prolongación al añadir cabeceras desde **Editar recorrido y paradas**, manteniendo el recorrido original.
 
+Debajo de cada línea ampliada está la casilla **Tramos nuevos de [línea]**. Desmárcala para ocultar únicamente la ampliación, manteniendo visible el recorrido existente. La casilla principal **Mostrar [línea]** sigue controlando el servicio completo. La elección se conserva por escenario y al exportar/importar el JSON. También se respeta en los planos y en el GeoJSON. Las estaciones exclusivas de la parte oculta desaparecen del plano; las compartidas con otros servicios visibles permanecen. Esta opción es visual y no modifica las paradas, los recorridos ni los cálculos de planificación.
+
 ## Lectura y exportación
 
 - Pulsa una línea para consultar su longitud y el desglose por tramo. **Medir** suma las distancias rectas entre clics. Selecciona estaciones para ajustar los extremos.
