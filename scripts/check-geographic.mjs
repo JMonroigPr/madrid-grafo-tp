@@ -101,3 +101,29 @@ console.log('OK: estilos por tramo, nudos, ampliaciones sucesivas, JSON y compat
 console.log('OK: visibilidad independiente, estaciones, persistencia y recorrido intacto');
 console.log('OK: control global, estado mixto y conservación de líneas y escenarios');
 
+runInNewContext(`
+const keyOf=(a,b)=>[a,b].sort().join('~');
+const base={id:'L11',nodeIds:['a','b'],stops:['a','b'],color:'#00752e',metro:true};
+const INITIAL={routes:[base]},scenarios=[];
+const model={nodes:{a:{name:'Plaza Elíptica'},b:{name:'La Fortuna'},n:{name:'Aeropuerto T4'},s:{name:'Poza del Agua'},i:{name:'Nueva estación'}},routes:[]};
+${styleSource}
+const r={...base,nodeIds:['n','a','i','b','s'],stops:['n','a','i','b','s']};model.routes=[r];
+const cs=routeChanges44(r,model);
+assert.equal(cs.length,3,'Detecta ambos extremos y la estación intermedia sin marcas antiguas');
+assert.match(cs[0].label,/norte/);assert.match(cs[2].label,/sur/);
+assert.equal(cs[1].type,'station');
+assert.equal(segmentStyle44(r,'a','i').proposal,false,'La inserción conserva la línea existente');
+assert.equal(segmentStyle44(r,'n','a').proposal,true,'Detecta extensiones no marcadas');
+r.changeVisibility44={[cs[0].id]:false};
+assert.equal(segmentVisible44(r,'n','a'),false);
+assert.equal(segmentVisible44(r,'b','s'),true,'El otro extremo sigue visible');
+assert.equal(extensionVisibility44(model).mixed,true);
+setExtensionsVisible44(false,model);
+assert.deepEqual(routeVisibleStops44(r),['a','b']);
+assert.equal(segmentVisible44(r,'a','i'),true,'Ocultar la estación conserva el trazado');
+assert.equal(extensionVisibility44(model).total,3);
+setExtensionsVisible44(true,model);
+assert.deepEqual(routeVisibleStops44(r),r.stops);
+const saved=JSON.parse(JSON.stringify(model));assert.equal(extensionVisibility44(saved).shown,3);
+`,{assert});
+console.log('OK: detección automática, extremos independientes, estación intermedia y visibilidad global');
