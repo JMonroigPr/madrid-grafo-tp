@@ -78,7 +78,26 @@ assert.equal(segmentVisible44(original,'a','b'),true,'No afecta al escenario de 
 extension.extensionVisible44=true;
 assert.equal(segmentVisible44(extension,'c','d'),true,'Permite mostrar de nuevo');
 assert.deepEqual(routeVisibleStops44(extension),['a','b','c','d']);
+const another={...JSON.parse(JSON.stringify(extension)),id:'L12',extensionVisible44:false};
+const freshProposal={id:'NUEVA',proposal:true,nodeIds:['c','d'],stops:['c','d'],color:'#123456'};
+const scene={...model,routes:[original,extension,another,freshProposal]};
+assert.deepEqual(extensionVisibility44(scene),{total:2,shown:1,checked:false,mixed:true});
+const before=JSON.stringify(scene.routes.map(r=>({id:r.id,nodeIds:r.nodeIds,stops:r.stops})));
+setExtensionsVisible44(false,scene);
+assert.deepEqual(extensionVisibility44(scene),{total:2,shown:0,checked:false,mixed:false});
+assert.equal(segmentVisible44(extension,'b','c'),false);
+assert.equal(segmentVisible44(another,'b','c'),false);
+assert.equal(segmentVisible44(extension,'a','b'),true,'El control global mantiene la red existente');
+assert.equal(original.extensionVisible44,undefined,'No modifica líneas existentes');
+assert.equal(freshProposal.extensionVisible44,undefined,'No modifica propuestas que no son ampliaciones');
+assert.equal(JSON.stringify(scene.routes.map(r=>({id:r.id,nodeIds:r.nodeIds,stops:r.stops}))),before);
+setExtensionsVisible44(true,scene);
+assert.deepEqual(extensionVisibility44(scene),{total:2,shown:2,checked:true,mixed:false});
+assert.equal(segmentVisible44(another,'b','c'),true);
+assert.deepEqual(extensionVisibility44(JSON.parse(JSON.stringify(scene))),{total:2,shown:2,checked:true,mixed:false});
+assert.deepEqual(extensionVisibility44(model),{total:0,shown:0,checked:false,mixed:false});
 `,{assert});
 console.log('OK: estilos por tramo, nudos, ampliaciones sucesivas, JSON y compatibilidad');
 console.log('OK: visibilidad independiente, estaciones, persistencia y recorrido intacto');
+console.log('OK: control global, estado mixto y conservación de líneas y escenarios');
 
