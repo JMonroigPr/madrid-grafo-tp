@@ -41,7 +41,7 @@ console.log('OK: borrador, inserción, guardado, sentido inverso, JSON, deshacer
 const styleSource=html.slice(html.indexOf('function routeSegments44('),html.indexOf('function validImport('));
 runInNewContext(`
 const keyOf=(a,b)=>[a,b].sort().join('~');
-const original={id:'L11',nodeIds:['a','j','b'],proposal:false,color:'#006633',dash:false};
+const original={id:'L11',nodeIds:['a','j','b'],stops:['a','b'],proposal:false,color:'#006633',dash:false};
 const model={nodes:{a:{},j:{junction:true},b:{},c:{},d:{}},routes:[original]};
 const scenarios=[{model}],INITIAL=model;
 ${styleSource}
@@ -53,6 +53,7 @@ assert.equal(segmentStyle44(extension,'a','j').dash,false,'Tramo esquemático ex
 assert.equal(segmentStyle44(extension,'b','c').dash,true,'Ampliación discontinua');
 assert.equal(segmentStyle44(extension,'b','c').proposal,true);
 extension.nodeIds.push('d');rememberExtension44(extension,model);
+extension.stops.push('c','d');
 assert.equal(segmentStyle44(extension,'c','d').proposal,true,'Ampliación sucesiva');
 assert.equal(segmentStyle44(extension,'b','c').proposal,true,'La primera ampliación sigue propuesta');
 const restored=JSON.parse(JSON.stringify(extension));
@@ -64,6 +65,20 @@ const dashed={...original,dash:true};rememberExtension44(dashed,model);
 dashed.extension44=true;dashed.proposal=true;
 assert.equal(segmentStyle44(dashed,'a','b').dash,true,'Un estilo previo discontinuo se conserva');
 assert.equal(original.proposal,false,'La red original permanece intacta');
+assert.equal(segmentVisible44(extension,'b','c'),true,'Ampliación visible por defecto');
+extension.extensionVisible44=false;
+assert.equal(segmentVisible44(extension,'b','c'),false,'Oculta solo el tramo nuevo');
+assert.equal(segmentVisible44(extension,'a','b'),true,'Conserva el tramo existente');
+assert.deepEqual(routeVisibleNodes44(extension),['a','b'],'Oculta los nudos y estaciones exclusivos');
+assert.deepEqual(routeVisibleStops44(extension),['a','b']);
+assert.equal(extension.nodeIds.length,5,'No modifica el recorrido de planificación');
+const hidden=JSON.parse(JSON.stringify(extension));
+assert.equal(segmentVisible44(hidden,'c','d'),false,'La elección persiste en JSON');
+assert.equal(segmentVisible44(original,'a','b'),true,'No afecta al escenario de partida');
+extension.extensionVisible44=true;
+assert.equal(segmentVisible44(extension,'c','d'),true,'Permite mostrar de nuevo');
+assert.deepEqual(routeVisibleStops44(extension),['a','b','c','d']);
 `,{assert});
 console.log('OK: estilos por tramo, nudos, ampliaciones sucesivas, JSON y compatibilidad');
+console.log('OK: visibilidad independiente, estaciones, persistencia y recorrido intacto');
 
