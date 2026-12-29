@@ -12,6 +12,16 @@ Abre Madrid_v4.4.html en un navegador de escritorio actualizado. Las capas está
 
 Para crear una estación, pulsa **+ Estación** y después el punto del mapa. La estación queda aislada hasta incorporarla a un servicio. Su primera posición esquemática es orientativa. Si la creas dentro del diálogo de conexión entre dos paradas georreferenciadas, revisa el punto medio estimado antes de simular.
 
+## Definir el recorrido geográfico
+
+En **Geográfico**, selecciona una línea y elige **Editar** en el tramo entre dos estaciones del panel de propiedades. También puedes hacer doble clic en el trazado. El mapa se ajusta al tramo.
+
+Pulsa el mapa para añadir puntos intermedios y arrastra los cuadrados para moverlos. Al seleccionar un punto puedes modificar su latitud y longitud o eliminarlo. Los extremos permanecen vinculados a las estaciones. **Guardar recorrido** aplica el cambio al escenario activo; **Cancelar edición** descarta el borrador. Puedes deshacer y rehacer el guardado.
+
+El recorrido se comparte entre los servicios que unen ese mismo par de estaciones dentro del escenario. Se conserva en el JSON del proyecto, se incluye en el GeoJSON y en los planos geográficos exportados. Para verlo, mantén activada la capa **Trazados**. La simulación sigue usando su modelo de tiempos; editar estos puntos modifica la cartografía y su longitud, sin añadir paradas.
+
+Al prolongar una línea existente con **Añadir conexión → Prolongar desde…**, se crea un escenario **Ampliación [línea]** que conserva la red de partida. La línea ampliada aparece en **Escenario propuesto**. Las nuevas prolongaciones de un servicio que ya es propuesta se añaden al escenario activo. También se reconoce una prolongación al añadir cabeceras desde **Editar recorrido y paradas**, manteniendo el recorrido original.
+
 ## Lectura y exportación
 
 - Pulsa una línea para consultar su longitud y el desglose por tramo. **Medir** suma las distancias rectas entre clics. Selecciona estaciones para ajustar los extremos.

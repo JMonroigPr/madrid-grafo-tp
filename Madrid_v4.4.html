@@ -1129,12 +1129,22 @@ function lineForm(source=null,variant=false,initial=null){
  if(new Set(v).size!==v.length-(v[0]===v.at(-1)?1:0)||v.length===3&&v[0]===v.at(-1))return err('Solo se puede repetir la primera estación para cerrar una circular de al menos tres estaciones.')
  const name=$('longName').value.trim()||stationName(v[0])+' – '+stationName(v.at(-1))
  const data={id,name,group:editing?source.group:id,color:$('paint').value,metro:$('system').value==='metro',proposal:$('state').value==='proposal',dash:$('dash').checked,nodeIds:v,stops}
+ const extending=editing&&!source.proposal&&(v[0]!==source.nodeIds[0]||v.at(-1)!==source.nodeIds.at(-1))&&v.join('|').includes(source.nodeIds.join('|'))
+ const base=extending?{data:snapshot(),undo:undoStack.slice(),redo:redoStack.slice(),layers:[...visible]}:null
+ if(extending){data.proposal=true;data.extension44=true}
  if(applyNetwork(()=>{
  if(editing){Object.assign(source,data);model.routes.filter(r=>r.group===data.group).forEach(r=>r.color=data.color)}
  else model.routes.push(data)
  if(data.metro||v.some(i=>!model.nodes[i].rail))swapLayout(true)
  visible.add(id)
- }))selectRoute(id)
+ })){
+ if(base){
+ const extended=clone(model),layers=[...visible]
+ model=JSON.parse(base.data);undoStack=base.undo;redoStack=base.redo;visible=new Set(base.layers);cache=null;sync()
+ scenarios.push({...entry('Ampliación '+id,extended),visible:layers,undo:[{data:base.data,layers:base.layers}],redo:[]});switchTo(scenarios.length-1)
+ }
+ selectRoute(id)
+ }
  }
  redraw()
 }
@@ -2844,7 +2854,7 @@ function seg44(m,r,a,b){
  let type='recta',path=[u,v]
  if(way){
  const pts=order(way.map(xy44))
- if(dist(pts[0],u)<.1&&dist(pts.at(-1),v)<.1){type='importado';path=[u,...pts.slice(1,-1),v]}
+ if(pts.length>=2){type='importado';path=[u,...pts.slice(1,-1),v]}
  }else if(ref&&!m.nodes[a].ll44&&!m.nodes[b].ll44&&!planning.coords[a]&&!planning.coords[b]){
  const pts=order(ref)
  if(dist(pts[0],u)<3.8&&dist(pts.at(-1),v)<3.8){type='CRTM';path=[u,...pts.slice(1,-1),v]}
@@ -2858,7 +2868,7 @@ function segments44(r,m=model){
 function beginPath44(r,index){
  const e=segments44(r)[index];if(!e)return showToast('Ubica las dos estaciones antes de editar el recorrido')
  geoEdit44={model,route:r.id,a:e.a,b:e.b,points:e.path.map(ll44),selected:null}
- clearSelection();routeId=r.id;tool44='path';placing=false;refresh()
+ clearSelection();routeId=r.id;tool44='path';placing=false;fit44(e.path);refresh()
 }
 function insertPath44(p){
  const edit=geoEdit44;if(!edit||!llOK44(ll44(p)))return
