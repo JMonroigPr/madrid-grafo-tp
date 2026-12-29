@@ -24,6 +24,8 @@ Al prolongar una línea existente con **Añadir conexión → Prolongar desde…
 
 Debajo de cada línea ampliada está la casilla **Tramos nuevos de [línea]**. Desmárcala para ocultar únicamente la ampliación, manteniendo visible el recorrido existente. La casilla principal **Mostrar [línea]** sigue controlando el servicio completo. La elección se conserva por escenario y al exportar/importar el JSON. También se respeta en los planos y en el GeoJSON. Las estaciones exclusivas de la parte oculta desaparecen del plano; las compartidas con otros servicios visibles permanecen. Esta opción es visual y no modifica las paradas, los recorridos ni los cálculos de planificación.
 
+La casilla **Todas las ampliaciones**, al inicio de **Escenario propuesto**, controla conjuntamente los tramos nuevos de todas las líneas ampliadas del escenario activo. No cambia las casillas principales de las líneas ni la visibilidad de su recorrido existente. Muestra un estado intermedio si solo algunas ampliaciones están activadas; al pulsarla en ese estado se muestran todas. Se desactiva cuando el escenario no contiene ampliaciones. Puedes seguir ajustando cada ampliación por separado.
+
 ## Lectura y exportación
 
 - Pulsa una línea para consultar su longitud y el desglose por tramo. **Medir** suma las distancias rectas entre clics. Selecciona estaciones para ajustar los extremos.

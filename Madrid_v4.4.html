@@ -453,6 +453,13 @@ function routeVisibleStops44(r,m=model){
  if(!r.extension44||r.extensionVisible44!==false)return r.stops
  const shown=new Set(routeVisibleNodes44(r,m));return r.stops.filter(id=>shown.has(id))
 }
+function extensionVisibility44(m=model){
+ const routes=m.routes.filter(r=>r.extension44),total=routes.length,shown=routes.filter(r=>r.extensionVisible44!==false).length
+ return {total,shown,checked:total>0&&shown===total,mixed:shown>0&&shown<total}
+}
+function setExtensionsVisible44(shown,m=model){
+ for(const r of m.routes)if(r.extension44)r.extensionVisible44=!!shown
+}
 function validImport(m){
  if(m?.routes?.some(r=>r.extensionVisible44!=null&&typeof r.extensionVisible44!=='boolean'))return false
  if(m?.routes?.some(r=>r.baseSegments44!=null&&(!Array.isArray(r.baseSegments44)||r.baseSegments44.length>10000||!r.baseSegments44.every(k=>typeof k==='string'&&k.length<500))||r.baseStyle44!=null&&(!r.baseStyle44||typeof r.baseStyle44.dash!=='boolean'||!/^#[0-9a-f]{6}$/i.test(r.baseStyle44.color))))return false
@@ -1061,7 +1068,14 @@ const badge=r=>'<span class="route-pill" style="background:'+r.color+';'+(r.id==
 const bindChange=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>fn(el.value,el)};const bindClick=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
 function routeList(){
  const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'+(r.extension44?'<label class="extension-toggle44" style="display:flex;align-items:center;gap:7px;margin:0 6px 9px 28px;font-size:11px;color:#49646c;cursor:pointer" title="Solo visualización: conserva el servicio y el recorrido existente"><input type="checkbox" data-extvis44="'+xml(r.id)+'" aria-label="Mostrar tramos nuevos de '+xml(r.id)+'" '+(r.extensionVisible44!==false?'checked ':'')+(!visible.has(r.id)?'disabled':'')+'>Tramos nuevos de '+xml(r.id)+'</label>':'')).join('')
- $('baseRoutes').innerHTML=listX(model.routes.filter(r=>!r.proposal&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&!r.proposal));$('proposalRoutes').innerHTML=listX(model.routes.filter(r=>r.proposal))
+ const extensions=extensionVisibility44()
+ const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
+ $('baseRoutes').innerHTML=listX(model.routes.filter(r=>!r.proposal&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&!r.proposal));$('proposalRoutes').innerHTML=globalToggle+listX(model.routes.filter(r=>r.proposal))
+ const global=$('allExtensions44');global.indeterminate=extensions.mixed;global.setAttribute('aria-checked',extensions.mixed?'mixed':String(extensions.checked))
+ global.onchange=()=>{
+ if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición del recorrido')}
+ setExtensionsVisible44(global.checked);clearSelection();autosave();refresh()
+ }
  document.querySelectorAll('[data-vis]').forEach(el=>{el.onchange=()=>{if(el.checked&&rBy(el.dataset.vis).metro)swapLayout(true);el.checked?visible.add(el.dataset.vis):visible.delete(el.dataset.vis);autosave();routeList();renderMap();updateSettings();updateStatus();};el.onclick=e=>e.stopPropagation()})
  document.querySelectorAll('[data-extvis44]').forEach(el=>{el.onchange=()=>{
  const r=rBy(el.dataset.extvis44)
