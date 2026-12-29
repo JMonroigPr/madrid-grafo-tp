@@ -334,6 +334,7 @@ function connect(){const clicked=edgePoint
  if(!id&&Object.values(model.nodes).some(n=>n.name.trim().toLowerCase()===title.toLowerCase()))return fail('Ya existe una estación con ese nombre. Selecciónala en la lista.')
  if(lines.some(t=>t.nodeIds.includes(id)))return fail('La estación ya forma parte del recorrido seleccionado.')
  const before=snapshot(),proposing=(!a||!b)&&!r.proposal
+ if(!a||!b)for(const t of lines)rememberExtension44(t,model)
  const old=model.edges[keyOf(a,b)]
  const main=old&&splitPlan(old,id?pos(model.nodes[id]):edge===old?clicked:null,false)
  const alt=old&&splitPlan(old,id?pos(model.nodes[id].rail||model.nodes[id]):null,true)
@@ -357,6 +358,7 @@ function connect(){const clicked=edgePoint
  for(const t of lines){
  const list=t.nodeIds,idx=t===r?k:list.findIndex((i,j)=>j&&keyOf(list[j-1],i)===keyOf(a,b))
  const u=list[idx-1],w=list[idx]
+ if(u&&w&&t.baseSegments44?.includes(keyOf(u,w)))t.baseSegments44.push(keyOf(u,id),keyOf(id,w))
  if(u&&w){
  const key=keyOf(u,w),e=model.edges[key]
  if(t.tracks41?.[key]){
@@ -413,7 +415,32 @@ function migrate(m){
  for(const r of updated.routes)if(!r.metro)r.color=m.routes.find(t=>t.id===(r.id==='C8s'?'C8a':r.id))?.color||r.color
  return updated
 }
+function routeSegments44(r,m){
+ const keys=ids=>ids.slice(1).map((b,i)=>keyOf(ids[i],b))
+ return [...new Set([...keys(r.nodeIds),...keys(r.nodeIds.filter(id=>!m.nodes[id]?.junction))])]
+}
+function extensionSource44(r,m){
+ const sequence='|'+r.nodeIds.join('|')+'|'
+ const candidates=scenarios.flatMap(s=>s.model.routes.filter(t=>t.id===r.id&&!t.extension44&&!t.proposal).map(t=>({r:t,m:s.model})))
+ const initial=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal)
+ if(initial)candidates.push({r:initial,m:INITIAL})
+ return candidates.filter(s=>sequence.includes('|'+s.r.nodeIds.join('|')+'|')).sort((a,b)=>b.r.nodeIds.length-a.r.nodeIds.length)[0]
+}
+function rememberExtension44(r,m){
+ if(r.baseSegments44)return
+ const source=r.extension44?extensionSource44(r,m):{r,m}
+ r.baseSegments44=source?routeSegments44(source.r,source.m):[]
+ r.baseStyle44={color:source?.r.color||r.color,dash:!!(source?.r.dash??r.dash)}
+}
+function segmentStyle44(r,a,b,m=model){
+ if(!r.extension44)return {proposal:!!r.proposal,dash:!!r.dash,color:r.color}
+ const source=r.baseSegments44?null:extensionSource44(r,m)
+ const keys=r.baseSegments44||(source?routeSegments44(source.r,source.m):[])
+ const proposed=!keys.includes(keyOf(a,b)),base=r.baseStyle44||source?.r||r
+ return {proposal:proposed,dash:proposed||!!base.dash,color:proposed?r.color:base.color}
+}
 function validImport(m){
+ if(m?.routes?.some(r=>r.baseSegments44!=null&&(!Array.isArray(r.baseSegments44)||r.baseSegments44.length>10000||!r.baseSegments44.every(k=>typeof k==='string'&&k.length<500))||r.baseStyle44!=null&&(!r.baseStyle44||typeof r.baseStyle44.dash!=='boolean'||!/^#[0-9a-f]{6}$/i.test(r.baseStyle44.color))))return false
  const validLL=p=>Array.isArray(p)&&p.length===2&&p.every(finite)&&p[0]>=38&&p[0]<=43&&p[1]>=-6&&p[1]<=-1
  const validLine=l=>Array.isArray(l)&&l.length>=2&&l.every(validLL)
  if(m?.nodes&&Object.values(m.nodes).some(n=>n?.ll44&&!validLL(n.ll44)))return false
@@ -951,7 +978,7 @@ function mapMarkup(exportMode=false){let s='<rect x="-5000" y="-5000" width="150
 if(!model.combined&&model.settings.showZones){for(const z of model.zones){s+='<polygon class="zone-shape" '+(!exportMode?'data-zone="'+xml(z.id)+'"':'')+' points="'+z.points.map(pt).join(' ')+'" fill="'+xml(z.fill)+'" stroke="#b2bd9b" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/>';s+='<text x="'+z.label[0]+'" y="'+z.label[1]+'" font-family="Arial,sans-serif" font-size="'+(z.id==='Verde'?15:27)+'" font-weight="700" fill="#7f947a" opacity=".55" text-anchor="middle" pointer-events="none">'+xml(z.name)+'</text>';}}
 if(!model.combined&&!exportMode&&model.settings.reference)s+='<image href="'+REFERENCE+'" x="0" y="0" width="1536" height="1631" opacity="'+clamp(model.settings.referenceOpacity,.1,.9)+'" pointer-events="none"/>';
 if(!exportMode&&model.settings.grid){const spacing=model.settings.snap||10;s+='<defs><pattern id="localGrid" width="'+spacing+'" height="'+spacing+'" patternUnits="userSpaceOnUse"><path d="M'+spacing+' 0H0V'+spacing+'" fill="none" stroke="#638995" stroke-width=".45" opacity=".45"/></pattern></defs><rect x="0" y="80" width="1536" height="1180" fill="url(#localGrid)" pointer-events="none"/>';}
-const weight=hierarchy(model.routes.filter(r=>visible.has(r.id)));let hits='';for(const e of Object.values(model.edges)){const groups=groupsFor(e);if(!groups.length)continue;const pts=geometry(e);const defaultW=clamp(model.settings.trackWidth,1.5,8)*(model.combined?.65:1),gap=clamp(model.settings.trackGap,3,12)*(model.combined?.67:1);for(let i=0;i<groups.length;i++){const r=groups[i],w=defaultW*weight(r),off=(i-(groups.length-1)/2)*gap;const d=path(offsetPts(pts,off),clamp(e.radius,0,60));const dash=r.dash?' stroke-dasharray="9 6"':'';s+='<path d="'+d+'" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="'+(w+1.9)+'" stroke-linecap="round" stroke-linejoin="round"'+dash+'/>';s+='<path d="'+d+'" fill="none" stroke="'+xml(r.color)+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+dash+'/>';}
+const weight=hierarchy(model.routes.filter(r=>visible.has(r.id)));let hits='';for(const e of Object.values(model.edges)){const groups=groupsFor(e);if(!groups.length)continue;const pts=geometry(e);const defaultW=clamp(model.settings.trackWidth,1.5,8)*(model.combined?.65:1),gap=clamp(model.settings.trackGap,3,12)*(model.combined?.67:1);for(let i=0;i<groups.length;i++){const r=groups[i],style=segmentStyle44(r,e.a,e.b),w=defaultW*weight(r),off=(i-(groups.length-1)/2)*gap;const d=path(offsetPts(pts,off),clamp(e.radius,0,60));const dash=style.dash?' stroke-dasharray="9 6"':'';s+='<path d="'+d+'" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="'+(w+1.9)+'" stroke-linecap="round" stroke-linejoin="round"'+dash+'/>';s+='<path d="'+d+'" fill="none" stroke="'+xml(style.color)+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+dash+'/>';}
  if(!exportMode)hits+='<path class="edge-hit" data-edge="'+xml(e.id)+'" d="'+path(pts,clamp(e.radius,0,60))+'" fill="none" stroke="transparent" stroke-width="'+Math.max(14,(groups.length-1)*gap+10)+'" stroke-linecap="round"/>';}
 if(model.combined)for(const [a,b] of walkLinks(model)){
  const u=model.nodes[a],v=model.nodes[b]
@@ -1131,7 +1158,7 @@ function lineForm(source=null,variant=false,initial=null){
  const data={id,name,group:editing?source.group:id,color:$('paint').value,metro:$('system').value==='metro',proposal:$('state').value==='proposal',dash:$('dash').checked,nodeIds:v,stops}
  const extending=editing&&!source.proposal&&(v[0]!==source.nodeIds[0]||v.at(-1)!==source.nodeIds.at(-1))&&v.join('|').includes(source.nodeIds.join('|'))
  const base=extending?{data:snapshot(),undo:undoStack.slice(),redo:redoStack.slice(),layers:[...visible]}:null
- if(extending){data.proposal=true;data.extension44=true}
+ if(extending){rememberExtension44(source,model);data.proposal=true;data.extension44=true}
  if(applyNetwork(()=>{
  if(editing){Object.assign(source,data);model.routes.filter(r=>r.group===data.group).forEach(r=>r.color=data.color)}
  else model.routes.push(data)
@@ -1457,17 +1484,18 @@ function draw(){
  for(const [index,s] of layers.entries()){
  s.alerts=[];s.leaders=[];s.names=new Map();s.weight=hierarchy(s.rs.filter(opacity));s.lines=[];s.marks=[];s.texts=[];s.groups=new Map()
  for(const {pts,g,e} of s.segments){
- const p=pts.map(xy),gap=(Math.max(...g.map(r=>(r.proposal?pro:base)*s.weight(r)))+unit)*valNum('gap42')/100
+ const p=pts.map(xy),gap=(Math.max(...g.map(r=>(segmentStyle44(r,e.a,e.b,s.m).proposal?pro:base)*s.weight(r)))+unit)*valNum('gap42')/100
  for(let j=1;j<p.length;j++){
  const [x,y]=p[j-1],[u,v]=p[j]
  tracks.push([x,y,u,v,Math.min(x,u),Math.max(x,u),Math.min(y,v),Math.max(y,v)])
  }
  g.forEach((r,i)=>{
+ const style=segmentStyle44(r,e.a,e.b,s.m)
  const curve=geographic()&&on('routes44')?seg44(s.m,r,e.a,e.b):null
- const d=path(offsetPts(curve?curve.path.map(xy):p,(i-(g.length-1)/2)*gap),Math.min(26,e.radius*scale)),sw=(r.proposal?pro:base)*s.weight(r)
+ const d=path(offsetPts(curve?curve.path.map(xy):p,(i-(g.length-1)/2)*gap),Math.min(26,e.radius*scale)),sw=(style.proposal?pro:base)*s.weight(r)
  const common=pair&&on('delta42')&&layers[1-index].keys42.has(edgeKey42(e,r))
- const halo=on('bridges42')&&!on('clearBg')?'<path d="'+d+'" stroke="white" stroke-width="'+(sw+unit*1.35)+'" '+((r.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>':''
- s.lines.push({r,common,html:halo+'<path d="'+d+'" stroke="'+(common?'#92a7b2':xml(r.color))+'" opacity="'+(common?.48:opacity(r))+'" stroke-width="'+sw+'" '+((r.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>'})
+ const halo=on('bridges42')&&!on('clearBg')?'<path d="'+d+'" stroke="white" stroke-width="'+(sw+unit*1.35)+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>':''
+ s.lines.push({r,common,html:halo+'<path d="'+d+'" stroke="'+(common?'#92a7b2':xml(style.color))+'" opacity="'+(common?.48:opacity({...r,proposal:style.proposal}))+'" stroke-width="'+sw+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>'})
  })
  for(const id of [e.a,e.b])s.groups.set(id,Math.max(s.groups.get(id)||0,(g.length-1)*gap/2))
  }
@@ -2505,13 +2533,13 @@ function map4(){
  let box=zoneView||full,pan
  const lineData=[],weight=hierarchy(g.routes)
  for(const r of g.routes){
- let d='',move=true
- for(const i of r.nodeIds){
- if(g.m.nodes[i].junction)continue
- if(!validPoint(coord44(i,g.m))){move=true;continue}
- d+=(move?'M':'L')+xy(coord44(i,g.m)).join(' ');move=false
+ const ids=r.nodeIds.filter(i=>!g.m.nodes[i].junction)
+ for(let j=1;j<ids.length;j++){
+ const a=ids[j-1],b=ids[j],u=coord44(a,g.m),v=coord44(b,g.m)
+ if(!validPoint(u)||!validPoint(v))continue
+ const style=segmentStyle44(r,a,b,g.m),d='M'+xy(u).join(' ')+'L'+xy(v).join(' ')
+ lineData.push('<path d="'+d+'" stroke="'+style.color+'" fill="none" stroke-width="'+((style.proposal?3.5:2)*weight(r))+'" vector-effect="non-scaling-stroke" opacity="'+(style.proposal?1:.6)+'" '+((style.proposal||style.dash)?'stroke-dasharray="7 4"':'')+'/>')
  }
- lineData.push('<path d="'+d+'" stroke="'+r.color+'" fill="none" stroke-width="'+((r.proposal?3.5:2)*weight(r))+'" vector-effect="non-scaling-stroke" opacity="'+(r.proposal?1:.6)+'" '+(r.proposal?'stroke-dasharray="7 4"':'')+'/>')
  }
  const covered=new Set(g.pts)
  const points=planning.points.map(p=>{const [x,y]=xy(p);return '<circle cx="'+x+'" cy="'+y+'" r=".11" fill="'+(covered.has(p)?'#1b526d':'#9382a1')+'"/>'}).join('')
@@ -3033,13 +3061,14 @@ function draw44(){
  all.forEach((e,j)=>{
  const {r,a,b}=e,raw=shapes?e.path:[e.path[0],e.path.at(-1)]
  if(raw.length<2)return
- const sw=clamp(model.settings.trackWidth*.73,2,6)*weight(r)*(r.proposal?1.28:1)*z
+ const style=segmentStyle44(r,e.a,e.b)
+ const sw=clamp(model.settings.trackWidth*.73,2,6)*weight(r)*(style.proposal?1.28:1)*z
  const delta=(j-(all.length-1)/2)*(a>b?-1:1)*Math.min(z*3.5,2)
  const path=offsetPts(raw,delta)
- const dashed=r.dash||e.type==='recta'
+ const dashed=style.dash||e.type==='recta'
  const attrs=' d="'+line44(path)+'" '+(dashed?'stroke-dasharray="'+z*7+' '+z*4+'" ':'')
  const highlight=routeId===r.id
- draw.push({rank:highlight?3:r.proposal?2:r.metro?0:1,html:'<g data-r44="'+r.id+'" data-segment44="'+e.key+'" opacity="'+(routeId&&!highlight?.22:1)+'"><title>'+xml(r.id+' · '+name44(a)+' – '+name44(b)+' · '+fmt44(km44(e.path))+' · '+e.type)+'</title><path '+attrs+'stroke="white" stroke-width="'+(sw+z*1.6)+'"/><path '+attrs+'stroke="'+r.color+'" stroke-width="'+(highlight?sw*1.6:sw)+'"/></g>'})
+ draw.push({rank:highlight?3:style.proposal?2:r.metro?0:1,html:'<g data-r44="'+r.id+'" data-segment44="'+e.key+'" data-proposal44="'+style.proposal+'" opacity="'+(routeId&&!highlight?.22:1)+'"><title>'+xml(r.id+' · '+name44(a)+' – '+name44(b)+' · '+fmt44(km44(e.path))+' · '+e.type+(style.proposal?' · Propuesto':''))+'</title><path '+attrs+'stroke="white" stroke-width="'+(sw+z*1.6)+'"/><path '+attrs+'stroke="'+style.color+'" stroke-width="'+(highlight?sw*1.6:sw)+'"/></g>'})
  })
  }
  out+='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+draw.sort((a,b)=>a.rank-b.rank).map(d=>d.html).join('')+'</g>'
@@ -3231,7 +3260,7 @@ function export44(){
  const coords=p=>ll44(p).reverse()
  for(const r of model.routes.filter(r=>visible.has(r.id))){
  ids44(r).forEach(i=>stations.add(i))
- for(const e of segments44(r))if(e&&e.path.length>1)add({type:'LineString',coordinates:e.path.map(coords)},{line:r.id,from:e.a,to:e.b,source:e.type,km:+km44(e.path).toFixed(3),proposal:!!r.proposal})
+ for(const e of segments44(r))if(e&&e.path.length>1)add({type:'LineString',coordinates:e.path.map(coords)},{line:r.id,from:e.a,to:e.b,source:e.type,km:+km44(e.path).toFixed(3),proposal:segmentStyle44(r,e.a,e.b).proposal})
  }
  const missing=[]
  for(const id of stations){

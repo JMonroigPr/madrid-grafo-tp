@@ -20,7 +20,7 @@ Pulsa el mapa para añadir puntos intermedios y arrastra los cuadrados para move
 
 El recorrido se comparte entre los servicios que unen ese mismo par de estaciones dentro del escenario. Se conserva en el JSON del proyecto, se incluye en el GeoJSON y en los planos geográficos exportados. Para verlo, mantén activada la capa **Trazados**. La simulación sigue usando su modelo de tiempos; editar estos puntos modifica la cartografía y su longitud, sin añadir paradas.
 
-Al prolongar una línea existente con **Añadir conexión → Prolongar desde…**, se crea un escenario **Ampliación [línea]** que conserva la red de partida. La línea ampliada aparece en **Escenario propuesto**. Las nuevas prolongaciones de un servicio que ya es propuesta se añaden al escenario activo. También se reconoce una prolongación al añadir cabeceras desde **Editar recorrido y paradas**, manteniendo el recorrido original.
+Al prolongar una línea existente con **Añadir conexión → Prolongar desde…**, se crea un escenario **Ampliación [línea]** que conserva la red de partida. La línea ampliada aparece en **Escenario propuesto**, pero solo sus tramos nuevos se representan como propuestos y discontinuos; el recorrido existente conserva su color y estilo. Esta distinción también se guarda en el JSON y el GeoJSON y se aplica a los planos exportados. Las nuevas prolongaciones de un servicio que ya es propuesta se añaden al escenario activo. También se reconoce una prolongación al añadir cabeceras desde **Editar recorrido y paradas**, manteniendo el recorrido original.
 
 ## Lectura y exportación
 
