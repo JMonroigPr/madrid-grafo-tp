@@ -26,6 +26,8 @@ En **Escenario propuesto** aparece una entrada por cada modificación detectada 
 
 La casilla **Todas las ampliaciones**, al inicio de **Escenario propuesto**, controla conjuntamente los tramos nuevos de todas las líneas ampliadas del escenario activo. No cambia las casillas principales de las líneas ni la visibilidad de su recorrido existente. Muestra un estado intermedio si solo algunas ampliaciones están activadas; al pulsarla en ese estado se muestran todas. Se desactiva cuando el escenario no contiene ampliaciones. Puedes seguir ajustando cada ampliación por separado.
 
+Pulsa **Renombrar** junto a una propuesta para asignarle un nombre, por ejemplo «L11 norte», «L11 sur» o «Nueva estación de L9», y confirma con **Guardar nombre**. Cada propuesta conserva su nombre de forma independiente en el escenario y en el JSON del proyecto. Puedes deshacer el cambio. Para recuperar el nombre automático, guarda el campo vacío. El nombre de la línea y los nombres de las estaciones se editan por separado.
+
 ## Lectura y exportación
 
 - Pulsa una línea para consultar su longitud y el desglose por tramo. **Medir** suma las distancias rectas entre clics. Selecciona estaciones para ajustar los extremos.

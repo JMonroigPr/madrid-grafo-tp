@@ -484,7 +484,17 @@ function routeChanges44(r,m=model){
  return changes
 }
 function changeVisible44(r,c){return r.changeVisibility44?.[c.id]??(r.extensionVisible44!==false)}
+function proposalNameKey44(c){return !c?'route':c.type==='extension'?'extension:'+c.side:c.id}
+function proposalName44(r,c){return r.proposalNames44?.[proposalNameKey44(c)]||(c?c.label:r.name)}
+function setProposalName44(r,c,value){
+ const name=value.trim(),key=proposalNameKey44(c)
+ if(name.length>120)return false
+ r.proposalNames44||={}
+ if(name)r.proposalNames44[key]=name;else delete r.proposalNames44[key]
+ return true
+}
 function validImport(m){
+ if(m?.routes?.some(r=>r.proposalNames44!=null&&(!r.proposalNames44||typeof r.proposalNames44!=='object'||Array.isArray(r.proposalNames44)||Object.keys(r.proposalNames44).length>1000||Object.values(r.proposalNames44).some(v=>typeof v!=='string'||v.length>120))))return false
  if(m?.routes?.some(r=>r.changeVisibility44!=null&&(!r.changeVisibility44||typeof r.changeVisibility44!=='object'||Array.isArray(r.changeVisibility44)||Object.values(r.changeVisibility44).some(v=>typeof v!=='boolean'))))return false
  if(m?.routes?.some(r=>r.extensionVisible44!=null&&typeof r.extensionVisible44!=='boolean'))return false
  if(m?.routes?.some(r=>r.baseSegments44!=null&&(!Array.isArray(r.baseSegments44)||r.baseSegments44.length>10000||!r.baseSegments44.every(k=>typeof k==='string'&&k.length<500))||r.baseStyle44!=null&&(!r.baseStyle44||typeof r.baseStyle44.dash!=='boolean'||!/^#[0-9a-f]{6}$/i.test(r.baseStyle44.color))))return false
@@ -1092,9 +1102,10 @@ const section=(title,body)=>'<div class="section">'+(title?'<h3>'+xml(title)+'</
 const badge=r=>'<span class="route-pill" style="background:'+r.color+';'+(r.id==='C5'?'color:#493d0c':'')+'">'+xml(r.id)+'</span>';
 const bindChange=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>fn(el.value,el)};const bindClick=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
 function routeList(){
- const listX=rs=>rs.map(r=>'<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(r.name)+'</span><button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>').join('')
+ const renameButton=(r,c)=>'<button data-proposal-rename44="'+xml(r.id)+'" data-proposal-change44="'+xml(c?.id||'')+'" aria-label="Renombrar propuesta '+xml(proposalName44(r,c))+'" title="Renombrar propuesta" style="font-size:11px;min-height:26px;padding:3px 6px">Renombrar</button>'
+ const listX=rs=>rs.map(r=>{const proposed=r.proposal&&!routeChanges44(r).length;return '<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(proposed?proposalName44(r):r.name)+'</span>'+(proposed?renameButton(r):'')+'<button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'}).join('')
  const changes=model.routes.flatMap(r=>routeChanges44(r).map(c=>({r,c})))
- const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+c.label)+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span>'+xml(c.label)+'</span></label><button data-select-route="'+xml(r.id)+'" style="font-size:10px;margin:6px 0 0 25px;min-height:24px">Ver línea '+xml(r.id)+'</button></div>').join('')
+ const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+proposalName44(r,c))+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span title="'+xml(c.label)+'">'+xml(proposalName44(r,c))+'</span></label><div style="display:flex;gap:6px;margin:6px 0 0 25px">'+renameButton(r,c)+'<button data-select-route="'+xml(r.id)+'" style="font-size:10px;min-height:26px">Ver línea '+xml(r.id)+'</button></div></div>').join('')
  const extensions=extensionVisibility44()
  const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
  $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML=globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
@@ -1111,6 +1122,12 @@ function routeList(){
  };el.onclick=e=>e.stopPropagation()})
  document.querySelectorAll('[data-route]').forEach(el=>{el.onclick=()=>selectRoute(el.dataset.route);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRoute(el.dataset.route)}}})
  document.querySelectorAll('[data-select-route]').forEach(el=>el.onclick=e=>{e.stopPropagation();selectRoute(el.dataset.selectRoute,true)})
+ document.querySelectorAll('[data-proposal-rename44]').forEach(el=>el.onclick=e=>{
+ e.stopPropagation()
+ if(geoEdit44)return showToast('Guarda o cancela primero la edición del recorrido')
+ const r=rBy(el.dataset.proposalRename44),c=routeChanges44(r).find(c=>c.id===el.dataset.proposalChange44)
+ dialog('Renombrar propuesta',input('proposalName44','Nombre de la propuesta',proposalName44(r,c),'text','maxlength="120"')+'<p class="hint">Este nombre identifica la propuesta en el escenario. Deja el campo vacío para recuperar el nombre automático.</p>',()=>{commit(()=>setProposalName44(r,c,$('proposalName44').value));showToast('Nombre de propuesta guardado')},'Guardar nombre')
+ })
 }
 function alignNodes(kind){const ids=[...selected],ns=ids.map(id=>model.nodes[id]);if(ns.length<2)return;let points=ns.map(pos);if(kind==='x'||kind==='y'){const a=kind==='x'?0:1,avg=points.reduce((s,p)=>s+p[a],0)/points.length;points.forEach(p=>p[a]=actualShift(avg));}else if(kind==='h'||kind==='v'){const a=kind==='h'?0:1;const list=points.map((p,i)=>({p,i})).sort((a1,b1)=>a1.p[a]-b1.p[a]);const min=list[0].p[a],max=list.at(-1).p[a];list.forEach((v,i)=>{points[v.i][a]=min+(max-min)*i/(list.length-1);});}else if(kind==='line'){let a=0,b=1,far=-1;for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){const d=dist(points[i],points[j]);if(d>far){far=d;a=i;b=j;}}const lo=points[a].slice(),hi=points[b].slice(),dx=hi[0]-lo[0],dy=hi[1]-lo[1];const list=points.map((p,i)=>({i,t:(p[0]-lo[0])*dx+(p[1]-lo[1])*dy})).sort((a,b)=>a.t-b.t);list.forEach((v,i)=>{points[v.i]=[lo[0]+dx*i/(list.length-1),lo[1]+dy*i/(list.length-1)];});}commit(()=>moveSet(ids,points));}
 function inspector(){if(geoMode44&&!routeId)return geoInspector44();const host=$('inspector');const rs=selected.size;
