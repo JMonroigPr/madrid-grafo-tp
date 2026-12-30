@@ -38,6 +38,23 @@ const inaccessibleOrigin=compareAccessibility49(scene,{...settings,origin:'d'},e
 const valid=normalizeAccessibility49({scene:1,sourceActive:0,origin:'a',hour:'09:15',network:'metro',view:'savings',metric:'percent',transfer:2},2,0);assert.equal(valid.scene,1);assert.equal(valid.hour,'09:15');assert.equal(valid.metric,'percent');
 const invalid=normalizeAccessibility49({scene:99,origin:{},hour:'99:90',network:'visible',transfer:999,budget:-1,view:'bad',medians:true},2,0);assert.equal(invalid.scene,0);assert.equal(invalid.origin,'');assert.equal(invalid.hour,'08:00');assert.equal(invalid.network,'all');assert.equal(invalid.transfer,45);assert.equal(invalid.budget,5);assert.equal(invalid.medians,false);
 const persisted=normalizeAccessibility49(JSON.parse(JSON.stringify(valid)),2,0);assert.equal(persisted.origin,'a');assert.equal(persisted.view,'savings');
+// Filled isochrones preserve disconnected catchments and consume the remaining
+// travel budget on the final walk, with the same geographic scale in both maps.
+assert.equal(invalid.areas,true);assert.equal(normalizeAccessibility49({areas:false},2,0).areas,false);
+const areaRows=[{id:'a',actual:0,proposed:0},{id:'b',actual:14,proposed:5},{id:'c',actual:30,proposed:20},{id:'d',actual:null,proposed:44},{id:'e',actual:61,proposed:61}];
+const areaPoints=new Map(areaRows.map((r,i)=>[r.id,[i*100,0]])),areaStops=new Set(['a','b','c','d','e']);
+const actualAreas=accessibilityAreas50(areaRows,areaPoints,'actual',areaStops,'a'),proposalAreas=accessibilityAreas50(areaRows,areaPoints,'proposed',areaStops,'a');
+assert.deepEqual(Array.from(actualAreas,a=>a.minutes),[60,45,30,15]);
+assert.equal(actualAreas[3].discs.length,2);assert.equal(actualAreas[3].discs[1].radius,.75,'One minute left gives 75 m, not a full walking buffer');
+assert.equal(actualAreas[0].discs[0].radius,11.25,'Final walk is capped at 15 min / 1125 m');
+assert.equal(actualAreas[2].discs.length,2,'Arrival exactly at threshold adds no area');
+assert.equal(actualAreas[0].discs.length,3,'Unreachable and over-budget destinations add no area');
+assert.equal(proposalAreas[1].discs.length,4,'New connections extend the proposed area');
+assert.equal(accessibilityAreas50(areaRows,areaPoints,'actual',new Set(['a']),'a')[0].discs.length,1,'Excluded stops cannot create catchments');
+assert.equal(accessibilityAreas50(areaRows,new Map(),'actual',areaStops,'a')[0].discs.length,0);
+const areaPath=accessibilityAreaPath50(actualAreas[3].discs);assert.equal((areaPath.match(/M/g)||[]).length,2,'Separate discs never bridge distant stops');assert.ok(!/NaN|Infinity/.test(areaPath));
+for(let i=1;i<actualAreas.length;i++)for(const disc of actualAreas[i].discs){const outer=actualAreas[i-1].discs.find(d=>d.x===disc.x);assert.ok(outer&&outer.radius>=disc.radius,'Cumulative areas remain nested')}
+console.log('OK: áreas isócronas acumulativas, paseo restante, límite, propuestas y zonas desconectadas');
 // Walking legs and repeated same-service legs do not invent extra transfers.
 const walking={minutes:()=>10,prev:new Map([['b',{from:'a',to:'b',line:'A pie',walk:true}],['c',{from:'b',to:'c',line:'R'}]])};assert.equal(transfers49(walking,'a','c'),0);walking.prev.set('d',{from:'c',to:'d',line:'R'});assert.equal(transfers49(walking,'a','d'),0);walking.prev.set('e',{from:'d',to:'e',line:'Y'});assert.equal(transfers49(walking,'a','e'),1);
 // Existing planning retains its original model and settings through the adapter.
