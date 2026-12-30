@@ -66,6 +66,9 @@ assert.deepEqual(restored9.nodeIds,base9.nodeIds);assert.deepEqual(restored9.sto
 assert.deepEqual(result.edges[keyOf(a,b)].handles,INITIAL.edges[keyOf(a,b)].handles,'Recupera la geometría del tramo base');
 assert.ok(!network(scene,'all').at.has('infill'));assert.ok(!simulation(scene).stops.has('infill'));assert.ok(topologyOK(result));
 assert.ok(m.nodes.infill&&r9.stops.includes('infill'),'La estación se conserva en el proyecto');
+const swapped=clone(m);swapped.combined=!INITIAL.combined;
+for(const e of Object.values(swapped.edges))[e.handles,e.railHandles]=[e.railHandles,e.handles];
+assert.deepEqual(calculationModel46(swapped).edges[keyOf(a,b)].handles,INITIAL.edges[keyOf(a,b)].railHandles,'La conexión restaurada respeta la representación del esquema');
 // A station shared with another service remains usable on that other service.
 m.routes.push({...clone(r9),id:'SHARED',group:'SHARED',proposal:false,nodeIds:[a,'infill',b],stops:[a,'infill',b]});rebuild(m);
 assert.ok(network(scene,'all').at.has('infill'));assert.ok(simulation(scene).stops.has('infill'));assert.ok(!calculationModel46(m).routes.find(r=>r.id==='L9').stops.includes('infill'));
