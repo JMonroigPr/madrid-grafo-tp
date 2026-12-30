@@ -53,3 +53,15 @@ assert.equal(image.style.width,'248%');assert.equal(image.style.opacity,'0.65');
 assert.equal(draws,1);assert.equal(image.src,'imagen-ya-cargada');
 `,{assert});
 console.log('OK: arrastre sincronizado antes de soltar y zoom inmediato con la imagen cargada');
+
+const resizing=html.slice(html.indexOf('function resizedView44('),html.indexOf('function fit44('));
+runInNewContext(`
+${resizing}
+const original={x:-20,y:10,w:120,h:80};let v={...original};
+for(let i=0;i<1000;i++)v=resizedView44(v,900,i%2?600:560);
+assert.equal(v.w,original.w,'Los cambios de altura no deben producir zoom-out acumulativo');
+assert.equal(v.x,original.x);
+assert.ok(Math.abs(v.y+v.h/2-(original.y+original.h/2))<1e-10,'Mantiene el centro');
+const repeated=resizedView44(v,900,600);assert.deepEqual(repeated,v,'Mismo tamaño no altera el encuadre');
+`,{assert});
+console.log('OK: 1000 cambios de altura sin zoom automático ni deriva del centro');
