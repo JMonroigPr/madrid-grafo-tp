@@ -53,7 +53,7 @@
 <header><h2 id="heading43">Mis proyectos</h2><button id="import43">Importar JSON</button><button class="primary" id="new43">＋ Nuevo proyecto</button><button id="exit43" aria-label="Volver al mapa">Cerrar ×</button></header>
 <div class="grid43"><aside><h3>Proyecto abierto</h3>
 <label>Nombre<input id="name43" maxlength="80"></label><label>Notas<textarea rows="3" maxlength="1600" id="note43" placeholder="Objetivos, hipótesis o cambios…"></textarea></label>
-<div class="bar43"><button class="primary" id="update43">Guardar ficha</button><button id="duplicate43">Duplicar</button></div><small>La ficha se guarda automáticamente. Si dejas el nombre vacío se conserva el anterior.</small><p id="state43" role="status"></p><hr>
+<div class="bar43"><button class="primary" id="update43">Guardar ficha</button><button id="duplicate43">Duplicar</button></div><small>Los cambios de la ficha se guardan al salir del campo. Guardar ficha los aplica también de inmediato. El nombre vacío conserva el anterior.</small><p id="state43" role="status"></p><hr>
 <h3>Copias de seguridad</h3><div class="bar43"><button id="snap43">Crear versión</button><button id="json43">Exportar JSON</button></div>
 <p><small>Las versiones se guardan en este navegador. El JSON contiene el estado actual del proyecto con sus escenarios y encuadres.</small></p></aside>
 <section><div class="bar43" id="tabs43"><button data-list="open">Proyectos</button><button data-list="versions">Versiones del actual</button><button data-list="archive">Archivo</button></div>
@@ -3254,7 +3254,7 @@ function draw44(){
  const scale=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(k=>k*10/z<100).at(-1)||.01
  $('scale44').innerHTML='N ↑ · '+(scale<1?scale*1000+' m':scale+' km')+'<i style="width:'+scale*10/z+'px"></i>'
  $('zoomNum').textContent=Math.round(100*500/v.w)+'%'
- $('info44').textContent=geoEdit44?'Recorrido · Pulsa para añadir puntos; arrastra los cuadrados para moverlos':placing?'Pulsa el mapa para crear la estación':tool44==='move'?'Pulsa la nueva ubicación o arrastra la estación':tool44==='measure'?fmt44(km44(measure44))+' · Pulsa para añadir puntos':(shapes?'CRTM · Discontinuo si falta trazado o se indica en la línea':'Rectas entre estaciones')+(missing?' · '+missing+' tramos sin ubicación':'')
+ $('info44').textContent=geoEdit44?'Recorrido · Pulsa para añadir puntos; arrastra los cuadrados para moverlos':placing?'Pulsa el mapa para crear la estación':tool44==='move'?'Pulsa la nueva ubicación o arrastra la estación':tool44==='measure'?fmt44(km44(measure44))+' · Pulsa para añadir puntos':(shapes?'CRTM · Puntos: aproximado · Guiones: propuesta / estilo':'Rectas entre estaciones')+(missing?' · '+missing+' tramos sin ubicación':'')
 }
 function setTool44(t){
  if(geoEdit44&&t!=='path'){geoEdit44=null;showToast('Edición del recorrido cancelada')}
