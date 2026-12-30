@@ -1,5 +1,12 @@
 # Fases implementadas
 
+## Áreas isócronas
+
+- Superficies acumuladas de 15/30/45/60 minutos sobre los mapas geográficos Actual y Con propuestas, con escala y cámara comunes. Se dibujan antes de las líneas y estaciones y no capturan los clics.
+- Unión visual de círculos locales: tiempo de transporte más paseo final restante a 4,5 km/h, máximo 15 minutos. Sin envolventes que rellenen espacios inaccesibles entre estaciones distantes.
+- Control Áreas de color persistido y compatible con proyectos antiguos; Ahorro conserva su representación por estación. Tabla, itinerarios, CSV y herramientas avanzadas conservados.
+- Pruebas de umbrales, anidación, estaciones excluidas/inaccesibles, nuevas conexiones, radio restante, límite y ausencia de puentes artificiales.
+
 ## Tiempos y accesibilidad
 
 - Vista principal con origen buscable o elegido en el mapa, escenario de trabajo, hora y condiciones comunes. La referencia Actual se deriva del mismo modelo sin propuestas, sin modificarlo.
