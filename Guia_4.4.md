@@ -52,7 +52,10 @@ Las pruebas son opcionales. Ejecuta cada script Pruebas_*.py incluido en el ZIP 
 # Mejoras por fases: confianza y espacio de trabajo
 
 - **Red / Propuestas / Capas** separan la lista de servicios, las actuaciones y la configuración visual. El fondo IGN y su opacidad están en Capas.
-- Las casillas de propuestas son de **visibilidad en el mapa**. Ocultarlas no las excluye de los cálculos: compara con un escenario sin esa actuación para medir su efecto.
+- Cada propuesta tiene dos controles independientes: **Mostrar** cambia su visibilidad y **Incluir en cálculos** decide si participa en Analizar y Planificar. Una propuesta puede estar oculta e incluida, o visible y excluida.
+- Excluir una ampliación conserva el recorrido existente; las ampliaciones de cada extremo se controlan por separado. Excluir una estación intermedia reconecta sus vecinas en el cálculo. Una estación compartida puede seguir atendida por otro servicio incluido. Excluir una línea completamente nueva retira ese servicio del cálculo.
+- Las decisiones se guardan por escenario, se pueden deshacer y se conservan al duplicar, exportar e importar JSON. Los proyectos antiguos incluyen todas sus propuestas por defecto. No se eliminan estaciones ni geometrías: puedes volver a incluirlas.
+- Analizar y Planificar muestran qué propuestas incluyen A y B; los CSV de resultados conservan ese contexto. Los mapas de cálculo representan la red incluida. El filtro explícito de servicios visibles sigue filtrando líneas completas; para separar totalmente cálculo y mapa, elige Todas las redes, Metro o Cercanías. Horarios GTFS consulta horarios publicados y no aplica estas decisiones a los datos externos.
 - **Guardado local** indica almacenamiento en este navegador. Púlsalo para abrir proyectos y recuperar versiones. **Crear versión** conserva una copia local; Exportar JSON genera una copia transportable.
 - Analizar y Planificar recuerdan los mismos escenarios A/B y redes en el proyecto. Sus metodologías siguen siendo diferentes: conectividad frente a estimaciones operativas.
 - El inspector de línea tiene **Resumen / Paradas / Geometría**. Paradas y orden cambia la secuencia del servicio. Geometría permite buscar un par de estaciones y editar puntos intermedios sin tapar el mapa.

@@ -2,7 +2,7 @@
 
 ## P0: confianza e interpretación
 
-- Alcance visual explicado junto a las propuestas y en ambos módulos de cálculo. La exclusión de actuaciones del modelo de cálculo no está implementada; requiere un escenario diferente.
+- Controles independientes de visibilidad e inclusión en cálculo para cada actuación: ampliaciones de cada extremo, estaciones intermedias y líneas nuevas. Las exclusiones producen un modelo derivado para Analizar y Planificar, sin modificar la geometría ni los recorridos guardados. Se reconstruye el tramo base al excluir una estación intermedia.
 - Guardado local explícito y accesible por teclado; acceso directo a la biblioteca y creación de versiones.
 - Escenarios A/B y redes compartidos entre Analizar y Planificar, persistidos dentro de planning.context45, con valores predeterminados compatibles con proyectos anteriores.
 - Patrones distintos para geometría aproximada y propuesta en el mapa geográfico y la publicación; leyenda y fuentes.
@@ -17,8 +17,8 @@
 
 ## Verificación
 
-Ejecutados check-geographic.mjs, check-basemap.mjs, check-workspace.mjs y build.mjs.
+Ejecutados check-geographic.mjs, check-basemap.mjs, check-workspace.mjs, check-calculations.mjs y build.mjs. Las pruebas de cálculo ejecutan las funciones reales de Analizar y Planificar con la red incluida en el editor, comprobando independencia de visibilidad, continuidad de la red, oferta, viajes, geometría base, servicios compartidos, JSON, validación e historial.
 
 Revisión en una dirección de despliegue aislada: inspector, búsqueda, apertura y cancelación de geometría, fondo PNOA sin cambio de viewBox, estabilidad durante la sesión, transferencia del filtro Metro de Analizar a Planificar y creación de una versión recuperable. Sin errores de consola observados. No se modificaron proyectos del dominio principal.
 
-Quedan para fases posteriores los objetos persistentes de actuación, exclusión del cálculo, recorridos guiados, paneles redimensionables y ampliaciones del análisis y la publicación.
+Quedan para fases posteriores los objetos persistentes de actuación, recorridos guiados, paneles redimensionables y ampliaciones del análisis y la publicación.

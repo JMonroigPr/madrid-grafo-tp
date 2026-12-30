@@ -4,7 +4,8 @@
   "private": true,
   "description": "Editor ferroviario y de transporte público de Madrid",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-geographic.mjs && node scripts/check-basemap.mjs && node scripts/check-workspace.mjs && node scripts/check-calculations.mjs"
   },
   "engines": { "node": ">=22" }
 }

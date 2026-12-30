@@ -495,7 +495,64 @@ function setProposalName44(r,c,value){
  if(name)r.proposalNames44[key]=name;else delete r.proposalNames44[key]
  return true
 }
+// Calculation choices are scenario data, independent of all map visibility flags.
+// Missing keys mean included, preserving the behaviour of existing projects.
+function proposalIncluded46(r,c){return r.calculation46?.[proposalNameKey44(c)]!==false}
+function setProposalIncluded46(r,c,included){
+ const key=proposalNameKey44(c)
+ if(included){if(r.calculation46)delete r.calculation46[key]}
+ else {r.calculation46||={};r.calculation46[key]=false}
+}
+function calculationProposals46(m){
+ return m.routes.flatMap(r=>{
+ const changes=routeChanges44(r,m)
+ if(changes.length)return changes.map(c=>({r,c}))
+ // A legacy proposal flag on an existing, unchanged line cannot disable that line.
+ return r.proposal&&!INITIAL.routes.some(t=>t.id===r.id&&!t.proposal)?[{r,c:null}]:[]
+ })
+}
+function calculationModel46(m){
+ const proposals=calculationProposals46(m),excluded=proposals.filter(({r,c})=>!proposalIncluded46(r,c))
+ if(!excluded.length)return m
+ const routes=m.routes.flatMap(r=>{
+ const disabled=excluded.filter(p=>p.r===r)
+ if(!disabled.length)return [r]
+ if(disabled.some(p=>!p.c))return []
+ const base=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal),known=new Set(base?.nodeIds||[])
+ const removed=new Set(disabled.flatMap(({c})=>c.nodes).filter(id=>!known.has(id)))
+ let nodeIds=r.nodeIds.filter(id=>!removed.has(id)),stops=r.stops.filter(id=>!removed.has(id))
+ // Degenerate legacy replacements can contain none of their original stops.
+ // Prefer the intact existing line when available; never pass an empty route to simulation.
+ if(new Set(stops).size<2){
+ if(base&&base.nodeIds.every(id=>m.nodes[id])){nodeIds=[...base.nodeIds];stops=[...base.stops]}
+ else return []
+ }
+ const allDisabled=routeChanges44(r,m).every(c=>!proposalIncluded46(r,c))
+ return [{...r,nodeIds,stops,...(allDisabled&&base?{proposal:!!base.proposal,extension44:false}:{})}]
+ })
+ // Rebuild only the derived graph. Restore a base edge when an excluded infill
+ // station had split it; retain all custom edges and geometry in the project.
+ const result={...m,routes,edges:{...INITIAL.edges,...m.edges}}
+ rebuild(result)
+ return result
+}
+function calculationStatus46(m){
+ const proposals=calculationProposals46(m),excluded=proposals.filter(({r,c})=>!proposalIncluded46(r,c))
+ return {total:proposals.length,included:proposals.length-excluded.length,excluded:excluded.map(({r,c})=>proposalName44(r,c))}
+}
+function calculationContext46(a,b){
+ const describe=(s,label)=>{const state=calculationStatus46(s.model);return label+' · '+s.name+': '+state.included+'/'+state.total+' propuestas incluidas'+(state.excluded.length?' · Excluidas: '+state.excluded.join(', '):'')}
+ return describe(a,'A')+' | '+describe(b,'B')
+}
+function calculationRows46(scenes){
+ return [['Propuestas del proyecto · Estado usado en los cálculos'],['Escenario','Propuesta','Incluida en cálculos'],...[...new Set(scenes)].flatMap(s=>calculationProposals46(s.model).map(({r,c})=>[s.name,proposalName44(r,c),proposalIncluded46(r,c)?'Sí':'No'])),[]]
+}
+function calculationControl46(r,c){
+ if(!c&&INITIAL.routes.some(t=>t.id===r.id&&!t.proposal))return ''
+ return '<label class="calc-control46"><input type="checkbox" data-calc-route46="'+xml(r.id)+'" data-calc-change46="'+xml(c?.id||'')+'" aria-label="Incluir en cálculos '+xml(r.id+' · '+proposalName44(r,c))+'" '+(proposalIncluded46(r,c)?'checked':'')+'>Incluir en cálculos</label>'
+}
 function validImport(m){
+ if(m?.routes?.some(r=>r.calculation46!=null&&(!r.calculation46||typeof r.calculation46!=='object'||Array.isArray(r.calculation46)||Object.keys(r.calculation46).length>1000||Object.keys(r.calculation46).some(k=>k.length>10000)||Object.values(r.calculation46).some(v=>typeof v!=='boolean'))))return false
  if(m?.routes?.some(r=>r.proposalNames44!=null&&(!r.proposalNames44||typeof r.proposalNames44!=='object'||Array.isArray(r.proposalNames44)||Object.keys(r.proposalNames44).length>1000||Object.values(r.proposalNames44).some(v=>typeof v!=='string'||v.length>120))))return false
  if(m?.routes?.some(r=>r.changeVisibility44!=null&&(!r.changeVisibility44||typeof r.changeVisibility44!=='object'||Array.isArray(r.changeVisibility44)||Object.values(r.changeVisibility44).some(v=>typeof v!=='boolean'))))return false
  if(m?.routes?.some(r=>r.extensionVisible44!=null&&typeof r.extensionVisible44!=='boolean'))return false
@@ -1105,12 +1162,19 @@ const badge=r=>'<span class="route-pill" style="background:'+r.color+';'+(r.id==
 const bindChange=(id,fn)=>{const el=$(id);if(el)el.onchange=()=>fn(el.value,el)};const bindClick=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
 function routeList(){
  const renameButton=(r,c)=>'<button data-proposal-rename44="'+xml(r.id)+'" data-proposal-change44="'+xml(c?.id||'')+'" aria-label="Renombrar propuesta '+xml(proposalName44(r,c))+'" title="Renombrar propuesta" style="font-size:11px;min-height:26px;padding:3px 6px">Renombrar</button>'
- const listX=rs=>rs.map(r=>{const proposed=r.proposal&&!routeChanges44(r).length;return '<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(proposed?proposalName44(r):r.name)+'</span>'+(proposed?renameButton(r):'')+'<button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'}).join('')
+ const listX=rs=>rs.map(r=>{const proposed=r.proposal&&!routeChanges44(r).length;return '<div class="route-row '+(routeId===r.id?'selected':'')+'" data-route="'+xml(r.id)+'" role="button" tabindex="0"><input type="checkbox" aria-label="Mostrar '+xml(r.id)+'" data-vis="'+xml(r.id)+'" '+(visible.has(r.id)?'checked':'')+'>'+badge(r)+'<span class="route-name">'+xml(proposed?proposalName44(r):r.name)+'</span>'+(proposed?renameButton(r):'')+'<button class="select-route" data-select-route="'+xml(r.id)+'" title="Seleccionar todas las estaciones de '+xml(r.id)+'">⊕</button></div>'+(proposed?calculationControl46(r,null):'')}).join('')
  const changes=model.routes.flatMap(r=>routeChanges44(r).map(c=>({r,c})))
- const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+proposalName44(r,c))+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span title="'+xml(c.label)+'">'+xml(proposalName44(r,c))+'</span></label><div style="display:flex;gap:6px;margin:6px 0 0 25px">'+renameButton(r,c)+'<button data-select-route="'+xml(r.id)+'" style="font-size:10px;min-height:26px">Ver línea '+xml(r.id)+'</button></div></div>').join('')
+ const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+proposalName44(r,c))+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span title="'+xml(c.label)+'">'+xml(proposalName44(r,c))+'</span></label>'+calculationControl46(r,c)+'<div style="display:flex;gap:6px;margin:6px 0 0 25px">'+renameButton(r,c)+'<button data-select-route="'+xml(r.id)+'" style="font-size:10px;min-height:26px">Ver línea '+xml(r.id)+'</button></div></div>').join('')
  const extensions=extensionVisibility44()
  const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
- $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML='<p class="scope45"><strong>Visibilidad en el mapa</strong><br>Ocultar una propuesta no la excluye de Planificar ni Analizar. Para comparar sin ella, utiliza un escenario independiente.</p>'+globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
+ $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML='<p class="scope45"><strong>Mapa y cálculos independientes</strong><br>Mostrar cambia solo el mapa. Incluir en cálculos activa la propuesta en Analizar y Planificar. Excluir una ampliación conserva el recorrido existente; excluir una estación intermedia reconecta sus vecinas.</p>'+globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
+ const calc=calculationStatus46(model);$('proposalRoutes').insertAdjacentHTML('beforeend','<p class="scope45" role="status">Cálculos: '+calc.included+' de '+calc.total+' propuestas incluidas en este escenario.</p>')
+ document.querySelectorAll('[data-calc-route46]').forEach(el=>{el.onclick=e=>e.stopPropagation();el.onkeydown=e=>e.stopPropagation();el.onchange=()=>{
+ if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición de geometría')}
+ const r=rBy(el.dataset.calcRoute46),c=routeChanges44(r).find(c=>c.id===el.dataset.calcChange46);
+ if(el.dataset.calcChange46&&!c)return routeList();
+ commit(()=>setProposalIncluded46(r,c,el.checked));showToast('Propuesta '+(el.checked?'incluida en':'excluida de')+' los cálculos. El mapa se conserva.')
+ }})
  const global=$('allExtensions44');global.indeterminate=extensions.mixed;global.setAttribute('aria-checked',extensions.mixed?'mixed':String(extensions.checked))
  global.onchange=()=>{
  if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición del recorrido')}
@@ -1859,7 +1923,7 @@ $('downloadOne').onclick=()=>save(false);$('downloadPair').onclick=()=>save(true
 ;(()=>{
 // Un estado por parada comercial y servicio. Las aristas de viaje conservan el trazado físico.
 function network(scene,filter){
- const m=scene.model,rs=m.routes.filter(r=>filter==='all'||(filter==='rail'?!r.metro:filter==='metro'?r.metro:scene.visible.includes(r.id)))
+ const m=calculationModel46(scene.model),rs=m.routes.filter(r=>filter==='all'||(filter==='rail'?!r.metro:filter==='metro'?r.metro:scene.visible.includes(r.id)))
  const states=[],at=new Map(),edges=[]
  for(const r of rs){
   const local=new Map()
@@ -2011,6 +2075,7 @@ function open3(i){
 function compute(){
  A=network(scenarios[+$('ref3').value],$('filter3').value)
  B=network(scenarios[+$('alt3').value],$('filter3').value)
+ $('calculationState3').textContent=calculationContext46(A.scene,B.scene)
  ids=[...new Set([...A.ids,...B.ids])];identify();ids.sort((a,b)=>name(a).localeCompare(name(b),'es'))
  common=new Set(A.ids.filter(i=>B.at.has(i)))
  A.compute(common);B.compute(common)
@@ -2290,7 +2355,7 @@ out.onclick=e=>{
  render3()
 }
 $('csv3').onclick=()=>{
- const data=[['A',A.scene.name,'B',B.scene.name],['Red',$('filter3').selectedOptions[0].textContent],...(tab<2?[['Origen',name(origin)]]:[]),...rows]
+ const data=[['A',A.scene.name,'B',B.scene.name],['Red',$('filter3').selectedOptions[0].textContent],...calculationRows46([A.scene,B.scene]),...(tab<2?[['Origen',name(origin)]]:[]),...rows]
  const csv=data.map(row=>row.map(cell=>{let s=String(cell??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(';')).join('\r\n')
  download(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}),'Madrid-'+['acceso','viaje','matriz','centralidad','balance','dependencia'][tab]+'.csv')
 }
@@ -2328,7 +2393,7 @@ for(const [line,st] of example)for(let k=1;k<st.length;k++){
 }
 for(const [key,a] of samples){a.sort((x,y)=>x-y);samples.set(key,(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2)}
 function simulation(s,atTime=hour,fast=false){
- const m=s.model,net=val('mn')
+ const m=calculationModel46(s.model),net=val('mn')
  const routes=m.routes.filter(r=>net==='all'||(net==='visible'?s.visible.includes(r.id):net==='metro'?r.metro:!r.metro))
  const lines=[],adj=new Map(),corridors=new Map(),stops=new Set(),missing=new Set(),excluded=[],begin=sec(atTime)
  let serviceKm=0,matched=0,segmentsTotal=0
@@ -2622,7 +2687,7 @@ function map4(){
  const ids=r.nodeIds.filter(i=>!g.m.nodes[i].junction)
  for(let j=1;j<ids.length;j++){
  const a=ids[j-1],b=ids[j],u=coord44(a,g.m),v=coord44(b,g.m)
- if(!validPoint(u)||!validPoint(v)||!segmentVisible44(r,a,b,g.m))continue
+ if(!validPoint(u)||!validPoint(v))continue
  const style=segmentStyle44(r,a,b,g.m),d='M'+xy(u).join(' ')+'L'+xy(v).join(' ')
  lineData.push('<path d="'+d+'" stroke="'+style.color+'" fill="none" stroke-width="'+((style.proposal?3.5:2)*weight(r))+'" vector-effect="non-scaling-stroke" opacity="'+(style.proposal?1:.6)+'" '+((style.proposal||style.dash)?'stroke-dasharray="7 4"':'')+'/>')
  }
@@ -2778,7 +2843,7 @@ function verify41(){
  byPair.get(key)[k].add(line)
  }
  }
- for(const r of s.model.routes)if(!r.metro)add(r.id,r.stops,2)
+ for(const r of chosen.m.routes)if(!r.metro)add(r.id,r.stops,2)
  for(const [line,st] of example)add(line,st.map(t=>t[0]),3)
  const all=[...byPair.values()],both=all.filter(v=>v[2].size&&v[3].size).length,left=all.filter(v=>!v[3].size).length,right=all.filter(v=>!v[2].size).length
  const fields=['Estación 1','Estación 2','Modelo','GTFS','Presencia']
@@ -2836,6 +2901,7 @@ function render4(){
 
  const y=host.scrollTop,sc=host.querySelector('.scroll4'),sy=sc?.scrollTop,sx=sc?.scrollLeft
  A=simulation(scenarios[num4('ma')]);B=simulation(scenarios[num4('mb')]);chosen=side?B:A
+ $('calculationState4').textContent=calculationContext46(A.s,B.s)
  $('nav4').querySelectorAll('[data-page]').forEach(t=>t.classList.toggle('act4',+t.dataset.page===page))
  for(const id of ['ma','mb','mn'])$(id).disabled=page===3||page===5||id==='mn'&&page>=7
  host.innerHTML=[territory,travel,offer,schedule,alternatives,dataPage,band41,verify41,connections41][page]()
@@ -2884,7 +2950,7 @@ function csvSave(data,file){
  download(new Blob(['\ufeff',data.map(row=>row.map(v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@-]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),file)
 }
 $('median4').onchange=e=>{planning.medians=e.target.checked;saveData();render4()};$('plan4').onclick=open4;$('leave4').onclick=()=>dlg.close();dlg.onclose=()=>run41++
-$('csv4').onclick=()=>csvSave(page===5||page===3||page>=7?rows:[['A',A.s.name,'B',B.s.name],['Red',$('mn').selectedOptions[0].textContent,'Tiempos',planning.medians?'Mixtos GTFS y velocidad':'Velocidad','Factor',1.15],['Servicios excluidos A',A.excluded.join(' / '),'Servicios excluidos B',B.excluded.join(' / ')],['Origen',title(origin),hour,peak?'Punta':'Valle','Cambio',transfer,'Umbral',budget,'Radio',radius],...rows],'Madrid-'+['territorio','viaje','oferta','horarios','alternativas','coordenadas','franjas','contraste','enlaces'][page]+'.csv')
+$('csv4').onclick=()=>csvSave(page===5||page===3?rows:page>=7?[...calculationRows46([chosen.s]),...rows]:[['A',A.s.name,'B',B.s.name],['Red',$('mn').selectedOptions[0].textContent,'Tiempos',planning.medians?'Mixtos GTFS y velocidad':'Velocidad','Factor',1.15],['Servicios excluidos A',A.excluded.join(' / '),'Servicios excluidos B',B.excluded.join(' / ')],['Origen',title(origin),hour,peak?'Punta':'Valle','Cambio',transfer,'Umbral',budget,'Radio',radius],...calculationRows46(page===4?scenarios:[A.s,B.s]),...rows],'Madrid-'+['territorio','viaje','oferta','horarios','alternativas','coordenadas','franjas','contraste','enlaces'][page]+'.csv')
 $('nav4').onclick=e=>{if(e.target.dataset.page!==undefined){page=+e.target.dataset.page;host.innerHTML='';render4()}}
 for(const id of ['ma','mb','mn'])$(id).onchange=render4
 host.onclick=e=>{
@@ -2919,7 +2985,7 @@ host.onchange=async e=>{
  if(['start','end'].includes(k))op[k]=v
  else{if(!isFinite(+v)||+v<(k==='peak'||k==='off'?0:1)||+v>(k==='seats'?5000:k==='speed'?300:360))throw Error('Revisa el intervalo, la velocidad o las plazas.');op[k]=+v}
  if(!op.start||!op.end||sec(op.end)<sec(op.start))throw Error('El fin debe ser posterior al inicio del mismo día.')
- change41(chosen.s,()=>{chosen.m.ops4??={};chosen.m.ops4[r.id]=op})
+ change41(chosen.s,()=>{const m=chosen.s.model;m.ops4??={};m.ops4[r.id]=op})
  }else switch(t.id){
  case 'end41':end41=v;break
  case 'step41':step41=+v;break
@@ -3544,7 +3610,7 @@ function organizeInspector45(){
  host.replaceChildren(summary,stops,geometry);tabs45(host,[['Resumen',summary],['Paradas',stops],['Geometría',geometry]],inspectorTab45,n=>inspectorTab45=n);
 }
 function workspace45(){
- const style=document.createElement('style');style.textContent='.tabs45{display:flex;gap:3px;padding:8px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid #d5e0df}.tabs45 button{flex:1;min-width:0;font-size:12px;padding:7px 5px}.tabs45 [aria-selected=true]{background:#007e7b;color:white;border-color:#007e7b}[role=tabpanel][hidden],[data-geoedit44][hidden]{display:none!important}.scope45{font-size:11px;line-height:1.5;padding:9px;margin:6px;background:#edf7f6;color:#325d61;border-radius:6px}#saveState{display:inline-block!important;cursor:pointer;font-size:11px}#inspector>div[role=tabpanel]{padding:4px}#inspector [data-geoedit44]{display:block;width:100%;margin:5px 0;white-space:normal;text-align:left}#inspector .search{width:100%;box-sizing:border-box;margin-bottom:8px}.legend45{font-size:11px;line-height:1.6;padding:10px}.legend45 span{display:inline-block;width:28px;border-top:3px solid #456a75;vertical-align:middle;margin-right:6px}.legend45 .proposal45{border-top-style:dashed}.legend45 .estimated45{border-top-style:dotted}#leftPanel>.panel-header{padding-bottom:6px}';document.head.append(style);
+ const style=document.createElement('style');style.textContent='.calc-control46{display:flex;align-items:center;gap:7px;padding:7px 8px;margin:3px 6px;font-size:12px;color:#24565a;background:#edf7f6;border-radius:6px}.calc-control46 input{accent-color:#007e7b}.tabs45{display:flex;gap:3px;padding:8px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid #d5e0df}.tabs45 button{flex:1;min-width:0;font-size:12px;padding:7px 5px}.tabs45 [aria-selected=true]{background:#007e7b;color:white;border-color:#007e7b}[role=tabpanel][hidden],[data-geoedit44][hidden]{display:none!important}.scope45{font-size:11px;line-height:1.5;padding:9px;margin:6px;background:#edf7f6;color:#325d61;border-radius:6px}#saveState{display:inline-block!important;cursor:pointer;font-size:11px}#inspector>div[role=tabpanel]{padding:4px}#inspector [data-geoedit44]{display:block;width:100%;margin:5px 0;white-space:normal;text-align:left}#inspector .search{width:100%;box-sizing:border-box;margin-bottom:8px}.legend45{font-size:11px;line-height:1.6;padding:10px}.legend45 span{display:inline-block;width:28px;border-top:3px solid #456a75;vertical-align:middle;margin-right:6px}.legend45 .proposal45{border-top-style:dashed}.legend45 .estimated45{border-top-style:dotted}#leftPanel>.panel-header{padding-bottom:6px}';document.head.append(style);
  const body=$('leftPanel').querySelector('.panel-body'),red=document.createElement('div'),proposals=document.createElement('div'),layers=document.createElement('div');
  red.id='network-panel45';proposals.id='proposal-panel45';layers.id='layers-panel45';
  for(const section of [...body.children]){if(section.contains($('proposalRoutes')))proposals.append(section);else if(section.contains($('baseRoutes'))||section.contains($('metroRoutes')))red.append(section);else layers.append(section)}
@@ -3555,7 +3621,7 @@ function workspace45(){
  const save=$('saveState');save.setAttribute('role','button');save.onclick=()=>$('projects43').click();save.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();save.click()}};
  const backup=document.createElement('button');backup.textContent='Crear versión';backup.title='Crear una copia recuperable en este navegador';backup.onclick=()=>{$('projects43').click();$('snap43').click()};save.after(backup);
  for(const ids of [['ref3','alt3','filter3'],['ma','mb','mn']])for(const id of ids)$(id).addEventListener('change',()=>rememberContext45(...ids));
- for(const id of ['filter3','mn']){const note=document.createElement('p');note.className='scope45';note.textContent='Contexto compartido: escenarios A/B y redes. Los cálculos incluyen las propuestas aunque estén ocultas en el mapa. Analizar mide conectividad; Planificar estima tiempos con sus hipótesis de operación.';$(id).parentElement.after(note)}
+ for(const id of ['filter3','mn']){const note=document.createElement('p');note.className='scope45';note.textContent='Contexto compartido: escenarios A/B y redes. La inclusión de propuestas se configura en Propuestas → Incluir en cálculos; Mostrar solo afecta al mapa. El filtro de líneas visibles limita servicios completos. Analizar mide conectividad; Planificar estima tiempos. Horarios GTFS consulta los datos publicados, sin aplicar propuestas.';note.id=id==='filter3'?'calculationNote3':'calculationNote4';$(id).parentElement.after(note);const state=document.createElement('p');state.id=id==='filter3'?'calculationState3':'calculationState4';state.className='scope45';state.setAttribute('role','status');note.after(state)}
 }
 workspace45();
 
