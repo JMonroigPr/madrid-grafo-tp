@@ -539,7 +539,11 @@ function calculationModel46(m){
 }
 function calculationStatus46(m){
  const proposals=calculationProposals46(m),excluded=proposals.filter(({r,c})=>!proposalIncluded46(r,c))
- return {total:proposals.length,included:proposals.length-excluded.length,excluded:excluded.map(({r,c})=>proposalName44(r,c))}
+ const total=proposals.length,included=total-excluded.length
+ return {total,included,checked:total>0&&included===total,mixed:included>0&&included<total,excluded:excluded.map(({r,c})=>proposalName44(r,c))}
+}
+function setAllProposalsIncluded46(included,m=model){
+ for(const {r,c} of calculationProposals46(m))setProposalIncluded46(r,c,included)
 }
 function calculationContext46(a,b){
  const describe=(s,label)=>{const state=calculationStatus46(s.model);return label+' · '+s.name+': '+state.included+'/'+state.total+' propuestas incluidas'+(state.excluded.length?' · Excluidas: '+state.excluded.join(', '):'')}
@@ -1170,6 +1174,13 @@ function routeList(){
  const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
  $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML='<p class="scope45"><strong>Mapa y cálculos independientes</strong><br>Mostrar cambia solo el mapa. Incluir en cálculos activa la propuesta en Analizar y Planificar. Excluir una ampliación conserva el recorrido existente; excluir una estación intermedia reconecta sus vecinas.</p>'+globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
  const calc=calculationStatus46(model);$('proposalRoutes').insertAdjacentHTML('beforeend','<p class="scope45" role="status">Cálculos: '+calc.included+' de '+calc.total+' propuestas incluidas en este escenario.</p>')
+ $('allExtensions44').closest('label').insertAdjacentHTML('beforebegin','<label class="calc-control46" title="Incluye o excluye todas las propuestas de los cálculos del escenario activo. No cambia la visibilidad ni el recorrido existente."><input id="allCalculations46" type="checkbox" aria-label="Incluir todas las propuestas en cálculos" '+(calc.checked?'checked ':'')+(!calc.total?'disabled ':'')+'>Incluir todas las propuestas en cálculos <small>('+calc.included+'/'+calc.total+')</small></label>')
+ const calculations=$('allCalculations46');calculations.indeterminate=calc.mixed;calculations.setAttribute('aria-checked',calc.mixed?'mixed':String(calc.checked))
+ calculations.onchange=()=>{
+ if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición de geometría')}
+ const included=calculations.checked
+ commit(()=>setAllProposalsIncluded46(included));showToast('Todas las propuestas '+(included?'incluidas en':'excluidas de')+' los cálculos. El mapa se conserva.')
+ }
  document.querySelectorAll('[data-calc-route46]').forEach(el=>{el.onclick=e=>e.stopPropagation();el.onkeydown=e=>e.stopPropagation();el.onchange=()=>{
  if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición de geometría')}
  const r=rBy(el.dataset.calcRoute46),c=routeChanges44(r).find(c=>c.id===el.dataset.calcChange46);
