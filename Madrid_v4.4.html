@@ -3611,7 +3611,7 @@ function tabs45(host,entries,selected,onchange){
  host.prepend(nav);nav.children[Math.max(0,entries.findIndex(([name])=>name===selected))].click();
 }
 function organizeInspector45(){
- const host=$('inspector');if(!routeId||selected.size||geoEdit44||!rBy(routeId))return;
+ const host=$('inspector');if(!routeId||selected.size||geoEdit44||geoMode44&&tool44==='measure'||!rBy(routeId))return;
  const parts=[...host.children],summary=document.createElement('div'),stops=document.createElement('div'),geometry=document.createElement('div');
  for(const part of parts){
   if(part.classList.contains('g44')){
@@ -3683,8 +3683,9 @@ function tidyProposals48(){
 }
 function minimalSelection48(){
  if(!document.body.classList.contains('minimal48'))return;
- const key=geoEdit44?'geometry':tool44==='measure'&&geoMode44?'measure':routeId?'route:'+routeId:edgeId?'edge:'+edgeId:selected.size?'nodes:'+Array.from(selected).sort().join(','):mode==='zone'&&zoneId?'zone:'+zoneId:'';
- if(key!==selectionKey48){
+ const key=geoEdit44?'geometry':tool44==='measure'&&geoMode44?'measure':routeId?'route:'+routeId:edgeId?'edge:'+edgeId:selected.size?'nodes:'+Array.from(selected).sort().join(',')+':'+mode:mode==='zone'&&zoneId?'zone:'+zoneId:'';
+ const contextChanged=key!==selectionKey48;
+ if(contextChanged){
  document.body.classList.remove('inspector-hidden48');selectionKey48=key;
  if(routeId){const fold=$(rBy(routeId)?.metro?'network-metro48':'network-rail48');if(fold)fold.open=true}
  }
@@ -3693,10 +3694,13 @@ function minimalSelection48(){
  $('rightToggle').setAttribute('aria-expanded',String(shown));
  document.body.classList.toggle('measuring48',geoMode44&&tool44==='measure');
  const host=$('inspector');
- if(geoEdit44)return;
+ if(geoEdit44||geoMode44&&tool44==='measure'){host.querySelector('.commands')?.classList.add('hidden');return}
  for(const section of [...host.querySelectorAll('.section')]){
  const title=section.querySelector(':scope > h3')?.textContent;
- if(['Etiqueta','Tramos conectados','Estilo','Contorno','Validación'].includes(title))foldSection48(section,title==='Estilo'?'Aspecto y visibilidad':title,'inspector-fold48-'+title,false);
+ if(['Etiqueta','Tramos conectados','Estilo','Contorno','Validación'].includes(title)){
+ const fold=foldSection48(section,title==='Estilo'?'Aspecto y visibilidad':title,'inspector-fold48-'+title,false);
+ if(contextChanged&&title==='Etiqueta'&&mode==='label')fold.details.open=true;
+ }
  }
  const commands=host.querySelector('.commands');
  if(commands){

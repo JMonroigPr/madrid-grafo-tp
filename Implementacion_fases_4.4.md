@@ -15,6 +15,15 @@
 - Búsqueda de tramos por estación; navegación por teclado de las pestañas.
 - Se mantienen los controles originales y sus eventos; no se cambian claves de almacenamiento ni formato de proyecto.
 
+## Interfaz compacta
+
+- Menú Proyecto para biblioteca, archivos, versiones, GeoJSON, ayuda y restauración. Búsqueda, deshacer/rehacer, Planificar, Analizar y Publicar siguen visibles.
+- Crear o ampliar agrupa las altas y conexiones. Red y Capas usan secciones plegables con nombres explícitos. Las familias de servicios se despliegan al elegir su filtro.
+- Inspector contextual: aparece con una selección, se puede cerrar y volver a abrir desde Propiedades. Las acciones secundarias se pliegan; en edición de geometría destacan guardar/cancelar. El modo Etiquetas abre los campos de rotulación.
+- Los controles individuales de propuestas siguen visibles. Las acciones globales se agrupan en Controles conjuntos y los nombres en Nombre y edición.
+- Los desplegables recuerdan su estado durante la sesión. Son elementos nativos details/summary, accesibles por teclado; Escape cierra los menús flotantes. La búsqueda de acciones da acceso a los grupos nuevos.
+- Se mueven los controles existentes, conservando sus identificadores y manejadores. No se altera el modelo de proyecto, la inclusión en cálculos ni las opciones de edición y publicación.
+
 ## Verificación
 
 Ejecutados check-geographic.mjs, check-basemap.mjs, check-workspace.mjs, check-calculations.mjs y build.mjs. Las pruebas de cálculo ejecutan las funciones reales de Analizar y Planificar con la red incluida en el editor, comprobando independencia de visibilidad, continuidad de la red, oferta, viajes, geometría base, servicios compartidos, JSON, validación e historial.
