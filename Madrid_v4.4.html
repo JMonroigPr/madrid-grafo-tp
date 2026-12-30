@@ -1035,6 +1035,9 @@ function search43(){
  add('Crear línea','Edición',()=>lineForm())
  add('Duplicar escenario','Edición',copyScene)
  add('Gestionar escenarios','Edición',manageScene)
+ add('Capas y mapa de fondo','Vista',()=>openWorkspace48('Capas'))
+ add('Crear o ampliar la red','Edición',()=>{$('create-fold48').open=true;$('leftPanel').classList.add('open')})
+ add('Ajustes de trazado del esquema','Edición',()=>{if(geoMode44)mode44(false);if(!geoMode44)$('drawing-menu48').open=true})
  scenarios.forEach((s,i)=>add(s.name,'Escenario',()=>switchTo(i)))
  for(const r of model.routes)add(r.id+' · '+(r.name||r.group),'Línea',()=>{selectRoute(r.id);$('rightPanel').classList.add('open')},r.id)
  for(const n of Object.values(model.nodes))if(!n.junction)add(n.alias||n.name,'Estación · '+servicesAt(n.id).map(r=>r.id).join(' '),()=>{focusNode(n.id);autosave()},n.name)
@@ -1206,6 +1209,7 @@ function routeList(){
  const r=rBy(el.dataset.proposalRename44),c=routeChanges44(r).find(c=>c.id===el.dataset.proposalChange44)
  dialog('Renombrar propuesta',input('proposalName44','Nombre de la propuesta',proposalName44(r,c),'text','maxlength="120"')+'<p class="hint">Este nombre identifica la propuesta en el escenario. Deja el campo vacío para recuperar el nombre automático.</p>',()=>{commit(()=>setProposalName44(r,c,$('proposalName44').value));showToast('Nombre de propuesta guardado')},'Guardar nombre')
  })
+ tidyProposals48()
 }
 function alignNodes(kind){const ids=[...selected],ns=ids.map(id=>model.nodes[id]);if(ns.length<2)return;let points=ns.map(pos);if(kind==='x'||kind==='y'){const a=kind==='x'?0:1,avg=points.reduce((s,p)=>s+p[a],0)/points.length;points.forEach(p=>p[a]=actualShift(avg));}else if(kind==='h'||kind==='v'){const a=kind==='h'?0:1;const list=points.map((p,i)=>({p,i})).sort((a1,b1)=>a1.p[a]-b1.p[a]);const min=list[0].p[a],max=list.at(-1).p[a];list.forEach((v,i)=>{points[v.i][a]=min+(max-min)*i/(list.length-1);});}else if(kind==='line'){let a=0,b=1,far=-1;for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){const d=dist(points[i],points[j]);if(d>far){far=d;a=i;b=j;}}const lo=points[a].slice(),hi=points[b].slice(),dx=hi[0]-lo[0],dy=hi[1]-lo[1];const list=points.map((p,i)=>({i,t:(p[0]-lo[0])*dx+(p[1]-lo[1])*dy})).sort((a,b)=>a.t-b.t);list.forEach((v,i)=>{points[v.i]=[lo[0]+dx*i/(list.length-1),lo[1]+dy*i/(list.length-1)];});}commit(()=>moveSet(ids,points));}
 function inspector(){if(geoMode44&&!routeId)return geoInspector44();const host=$('inspector');const rs=selected.size;
@@ -1256,7 +1260,7 @@ function refreshSelection(){indexGraph();$('scene').innerHTML=scenarios.map((s,i
  const box=$('inspector'),commands=box.querySelector('.commands')
  geoInspector44();if(commands)box.append(commands)
  }else if(geoMode44&&selected.size===1&&$('inspector').querySelector('.commands'))$('inspector').append($('inspector').querySelector('.commands'))
- organizeInspector45();updateStatus();updateButtons();}
+ organizeInspector45();minimalSelection48();updateStatus();updateButtons();}
 function refresh(){refreshSelection()}
 function toggleSetting(el,key){$(el).onchange=e=>commit(()=>model.settings[key]=e.target.checked);}
 for(const [el,key] of [['showZones','showZones'],['showLabels','labels'],['showGrid','grid'],['showJunctions','showJunctions'],['showReference','reference']])toggleSetting(el,key);
@@ -3631,11 +3635,122 @@ function workspace45(){
  const legend=document.createElement('div');legend.className='legend45';legend.innerHTML='<strong>Leyenda del trazado</strong><br><span></span>Existente con geometría de referencia<br><span class="proposal45"></span>Propuesto o discontinuo configurado<br><span class="estimated45"></span>Geometría aproximada (recta)<p>El patrón no certifica el estado de las obras. La ficha del tramo muestra su fuente. Las capas solo afectan al mapa.</p>';layers.append(legend);
  body.replaceChildren(red,proposals,layers);tabs45(body,[['Red',red],['Propuestas',proposals],['Capas',layers]],'Red');
  const save=$('saveState');save.setAttribute('role','button');save.onclick=()=>$('projects43').click();save.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();save.click()}};
- const backup=document.createElement('button');backup.textContent='Crear versión';backup.title='Crear una copia recuperable en este navegador';backup.onclick=()=>{$('projects43').click();$('snap43').click()};save.after(backup);
+ const backup=document.createElement('button');backup.id='createVersion48';backup.textContent='Crear versión';backup.title='Crear una copia recuperable en este navegador';backup.onclick=()=>{$('projects43').click();$('snap43').click()};save.after(backup);
  for(const ids of [['ref3','alt3','filter3'],['ma','mb','mn']])for(const id of ids)$(id).addEventListener('change',()=>rememberContext45(...ids));
  for(const id of ['filter3','mn']){const note=document.createElement('p');note.className='scope45';note.textContent='Contexto compartido: escenarios A/B y redes. La inclusión de propuestas se configura en Propuestas → Incluir en cálculos; Mostrar solo afecta al mapa. El filtro de líneas visibles limita servicios completos. Analizar mide conectividad; Planificar estima tiempos. Horarios GTFS consulta los datos publicados, sin aplicar propuestas.';note.id=id==='filter3'?'calculationNote3':'calculationNote4';$(id).parentElement.after(note);const state=document.createElement('p');state.id=id==='filter3'?'calculationState3':'calculationState4';state.className='scope45';state.setAttribute('role','status');note.after(state)}
 }
 workspace45();
+
+// Progressive disclosure only: move the original controls, keeping IDs and handlers.
+const disclosureState48=new Map();let selectionKey48='';
+function disclosure48(title,id,open=false,popup=false){
+ id=id.replace(/[^\w-]/g,'-');
+ const details=document.createElement('details');details.id=id;details.className=popup?'menu48':'fold48';
+ const summary=document.createElement('summary');summary.textContent=title;
+ const content=document.createElement('div');content.className=popup?'menu-content48':'fold-content48';
+ details.append(summary,content);details.open=disclosureState48.get(id)??open;
+ details.addEventListener('toggle',()=>{
+ disclosureState48.set(id,details.open);
+ if(popup&&details.open)document.querySelectorAll('.menu48[open]').forEach(other=>{if(other!==details)other.open=false})
+ });
+ return {details,summary,content}
+}
+function foldSection48(section,title,id,open=false){
+ if(!section)return;
+ const fold=disclosure48(title,id,open);section.querySelector('h3')?.remove();
+ section.replaceWith(fold.details);fold.content.append(section);return fold
+}
+function openWorkspace48(name){
+ const tab=[...$('leftPanel').querySelectorAll('[role=tab]')].find(t=>t.textContent===name);
+ tab?.click();$('leftPanel').classList.add('open');
+ if(name==='Capas'&&geoMode44)$('background-fold48').open=true
+}
+function tidyProposals48(){
+ if(!document.body.classList.contains('minimal48'))return;
+ const host=$('proposalRoutes'),note=host.querySelector('.scope45'),global=$('allCalculations46')?.closest('label'),visibility=$('allExtensions44')?.closest('label');
+ if(global&&visibility){
+ const state=calculationStatus46(model),fold=disclosure48('Controles conjuntos · '+state.included+'/'+state.total+' en cálculos','proposal-global48');
+ global.before(fold.details);fold.content.append(global,visibility);
+ }
+ if(note){const fold=disclosure48('Mostrar o incluir: qué cambia','proposal-help48');note.replaceWith(fold.details);fold.content.append(note)}
+ // Rename and bulk station selection are secondary; individual visibility and inclusion stay visible.
+ host.querySelectorAll('[data-proposal-rename44]').forEach(rename=>{
+ const row=rename.closest('[data-route]'),key=rename.dataset.proposalRename44+'-'+(rename.dataset.proposalChange44||'route');
+ const fold=disclosure48('Nombre y edición','proposal-actions48-'+key);
+ if(row){const calculation=row.nextElementSibling;calculation.after(fold.details);fold.content.append(rename);const pick=row.querySelector('[data-select-route]');if(pick){pick.textContent='Seleccionar estaciones';fold.content.append(pick)}}
+ else {const actions=rename.parentElement;actions.replaceWith(fold.details);while(actions.firstChild)fold.content.append(actions.firstChild)}
+ });
+}
+function minimalSelection48(){
+ if(!document.body.classList.contains('minimal48'))return;
+ const key=geoEdit44?'geometry':tool44==='measure'&&geoMode44?'measure':routeId?'route:'+routeId:edgeId?'edge:'+edgeId:selected.size?'nodes:'+Array.from(selected).sort().join(','):mode==='zone'&&zoneId?'zone:'+zoneId:'';
+ if(key!==selectionKey48){
+ document.body.classList.remove('inspector-hidden48');selectionKey48=key;
+ if(routeId){const fold=$(rBy(routeId)?.metro?'network-metro48':'network-rail48');if(fold)fold.open=true}
+ }
+ document.body.classList.toggle('has-selection48',!!key);
+ const shown=window.matchMedia('(min-width:821px)').matches?!document.body.classList.contains('inspector-hidden48')&&(!!key||document.body.classList.contains('inspector-pinned48')):$('rightPanel').classList.contains('open');
+ $('rightToggle').setAttribute('aria-expanded',String(shown));
+ document.body.classList.toggle('measuring48',geoMode44&&tool44==='measure');
+ const host=$('inspector');
+ if(geoEdit44)return;
+ for(const section of [...host.querySelectorAll('.section')]){
+ const title=section.querySelector(':scope > h3')?.textContent;
+ if(['Etiqueta','Tramos conectados','Estilo','Contorno','Validación'].includes(title))foldSection48(section,title==='Estilo'?'Aspecto y visibilidad':title,'inspector-fold48-'+title,false);
+ }
+ const commands=host.querySelector('.commands');
+ if(commands){
+ if(routeId&&!selected.size){
+ const secondary=[...commands.children].filter(b=>/Crear ramal|Eliminar línea/.test(b.textContent));
+ if(secondary.length){const fold=disclosure48('Más acciones de la línea','line-actions48');commands.append(fold.details);fold.content.append(...secondary)}
+ }else foldSection48(commands,selected.size?'Servicios y acciones':'Acciones del tramo','selection-actions48');
+ }
+}
+function minimalWorkspace48(){
+ document.body.classList.add('minimal48');
+ const style=document.createElement('style');style.textContent=`
+ .minimal48 .header{min-height:56px;padding:7px 12px}.minimal48 .head-actions{gap:6px;flex-wrap:wrap}.minimal48 .brand h1{font-size:13px}
+ .fold48{border-bottom:1px solid var(--line);background:#fff}.fold48>summary,.menu48>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:9px 12px;font-weight:600;font-size:12px}
+ .fold48>summary::-webkit-details-marker,.menu48>summary::-webkit-details-marker{display:none}.fold48>summary:after,.menu48>summary:after{content:'▾';font-size:10px;color:#647e83}.fold48[open]>summary:after,.menu48[open]>summary:after{transform:rotate(180deg)}
+ .fold48>summary:hover,.menu48>summary:hover{background:#edf5f5}.fold48>summary:focus-visible,.menu48>summary:focus-visible{outline:2px solid #007e7b;outline-offset:-2px}
+ .fold-content48>.section{border:0}.fold-content48{min-width:0}.fold48 .fold48{border:0}.menu48{position:relative}.menu48>summary{border:1px solid var(--line);border-radius:7px;min-height:32px;padding:6px 10px;background:white}
+ .menu-content48{position:absolute;top:calc(100% + 6px);left:0;min-width:250px;max-width:min(330px,90vw);max-height:70vh;overflow:auto;z-index:90;background:white;border:1px solid var(--line);border-radius:10px;padding:9px;box-shadow:0 12px 35px #173a3826}
+ .menu-content48 button{width:100%;justify-content:flex-start;margin:2px 0}.menu-content48 h4{margin:10px 6px 4px;color:var(--muted);font-size:11px;font-weight:500}.menu-content48 .footer-link{display:block;padding:9px;cursor:pointer;font-size:12px}
+ #create-fold48{border:1px solid var(--line);border-radius:8px;margin:9px 0 4px;overflow:hidden}#create-fold48>summary{color:#006e69;background:#f0f8f6}#create-fold48>.fold-content48{padding:7px}#create-fold48 .newTools{margin:0 0 6px}
+ #network-panel45>#views{margin:0!important;padding:8px;display:flex!important}#network-panel45>#views button{flex:1;padding:6px 4px;font-size:11px}.minimal48 #networkCount{margin:6px 0 0;font-size:11px}
+ .minimal48 .sidebar .panel-body{overflow-x:hidden}.minimal48 #leftPanel>.bottom-section[hidden]{display:none!important}.minimal48 #rightPanel>.bottom-section{display:none}
+ #layers-panel45 #bar44{padding:10px;flex-direction:column;align-items:stretch;gap:10px}#layers-panel45 #bar44 label{flex-wrap:wrap}#layers-panel45 #bar44 select{min-width:0;width:100%;max-width:100%;height:32px}#layers-panel45 #bar44 input[type=range]{width:100%}#layers-panel45 #satelliteStatus44{width:auto;flex:auto;min-width:0}.background-hint48{padding:10px;margin:0;font-size:12px;line-height:1.5}.background-hint48 button{margin-top:7px}.geo44 .background-hint48{display:none}
+ #proposalRoutes .fold48>summary{font-size:11px;font-weight:500;padding:7px 9px;min-height:30px;color:#536c76}#proposal-global48>summary{font-weight:650!important;color:#006e69!important}#proposalRoutes .scope45{background:transparent;padding:5px;margin:5px}
+ #proposalRoutes .route-row{padding-bottom:2px}.minimal48 .calc-control46{background:transparent;margin:0 6px;padding:6px 8px;font-size:11px}#proposalRoutes [id^=proposal-actions48-] .fold-content48{display:flex;flex-wrap:wrap;gap:5px;padding:6px}
+ .minimal48 #rightToggle{display:inline-flex!important;margin-left:auto;font-size:12px}.minimal48 #rightPanel>.panel-header{position:relative;padding-right:42px}.minimal48 #rightPanel .close48{position:absolute;right:9px;top:9px;display:inline-flex!important;min-height:26px;padding:2px 7px}
+ .minimal48 .toolbar{gap:6px;min-height:46px}.minimal48 .toolbar>.sep{display:none}.minimal48 .scheme-only48{margin-left:auto}.geo44 .scheme-only48{display:none}.minimal48 .scheme-only48 .menu-content48{left:auto;right:0}.minimal48 .scheme-only48 select{width:100%;max-width:100%;margin:4px 0 9px}.minimal48 .scheme-only48 .mini-label{display:block;font-size:11px}.minimal48:not(.measuring48) #clearMeasure44{display:none}
+ @media(min-width:821px){.minimal48 #rightPanel{display:none}.minimal48.has-selection48:not(.inspector-hidden48) #rightPanel,.minimal48.inspector-pinned48:not(.inspector-hidden48) #rightPanel{display:flex}.minimal48.focus43 #rightPanel{display:none!important}}
+ @media(min-width:1100px){.minimal48 .toolbar .tool-label{display:inline}}
+ @media(max-width:820px){.minimal48 .menu-content48{position:fixed;left:8px;right:8px;top:65px;min-width:0;max-width:none;max-height:70vh}.minimal48 .toolbar #rightToggle{font-size:11px;padding:5px}.minimal48 .menu48>summary{font-size:11px;padding:6px}.minimal48 #saveState{display:none!important}}
+ `;document.head.append(style);
+ const head=document.querySelector('.head-actions'),projectMenu=disclosure48('Proyecto','project-menu48',false,true);projectMenu.summary.title='Proyectos, archivos, versiones, GeoJSON y ayuda';head.insertBefore(projectMenu.details,$('projects43'));
+ const heading=(parent,text)=>{const h=document.createElement('h4');h.textContent=text;parent.append(h)};
+ heading(projectMenu.content,'Proyectos y copias');projectMenu.content.append($('projects43'),$('openProject'),$('saveProject'),$('createVersion48'));
+ heading(projectMenu.content,'Geodatos · GeoJSON');projectMenu.content.append($('import44'),$('export44'));
+ heading(projectMenu.content,'Ayuda y recuperación');projectMenu.content.append($('help'),$('reset'));$('help').tabIndex=0;$('help').setAttribute('role','button');$('help').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('help').click()}};
+ $('leftPanel').querySelector('.bottom-section').hidden=true;
+ const leftHead=$('leftPanel').querySelector('.panel-header'),create=disclosure48('Crear o ampliar','create-fold48');create.summary.title='Añadir línea, estación o conexión';const newTools=leftHead.querySelector('.newTools'),connectButton=leftHead.querySelector('[onclick="connect()"]');newTools.before(create.details);create.content.append(newTools,connectButton);
+ const red=$('network-panel45');$('search').closest('.section').after($('views'));
+ foldSection48($('baseRoutes').closest('.section'),'Cercanías','network-rail48',true);foldSection48($('metroRoutes').closest('.section'),'Metro y Metro Ligero','network-metro48');
+ $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const buttons=[...$('views').children],index=buttons.indexOf(b);$('network-rail48').open=index!==1;$('network-metro48').open=index!==0});
+ const layers=$('layers-panel45'),bar=$('bar44'),background=disclosure48('Fondo y referencias geográficas','background-fold48',true);bar.before(background.details);background.content.append(bar);
+ const hint=document.createElement('p');hint.className='background-hint48';hint.append('La ortofoto y las referencias territoriales están disponibles en Geográfico.');const geographic=document.createElement('button');geographic.textContent='Abrir mapa geográfico';geographic.onclick=()=>mode44(true);hint.append(geographic);background.content.append(hint);
+ for(const section of [...layers.querySelectorAll(':scope > .section')]){const title=section.querySelector('h3')?.textContent||'Opciones';foldSection48(section,title==='Capas y visualización'?'Capas del esquema':title,'layers-fold48-'+title)}
+ const legend=layers.querySelector('.legend45');if(legend){const fold=disclosure48('Leyenda y fuentes','legend-fold48');legend.replaceWith(fold.details);fold.content.append(legend)}
+ for(const id of ['calculationNote3','calculationNote4']){const note=$(id),fold=disclosure48('Alcance de los cálculos',id+'-fold48');note.replaceWith(fold.details);fold.content.append(note)}
+ const toolbar=document.querySelector('.toolbar'),advanced=disclosure48('Ajustes de trazado','drawing-menu48',false,true);advanced.details.classList.add('scheme-only48');const angleLabel=$('angle').previousElementSibling,snapLabel=$('snap').previousElementSibling;$('angle').before(advanced.details);advanced.content.append(angleLabel,$('angle'),snapLabel,$('snap'),$('zoneLock'));
+ const toggle=$('rightToggle');toggle.textContent='Propiedades';toggle.setAttribute('aria-label','Mostrar u ocultar propiedades');toggle.setAttribute('aria-controls','rightPanel');toolbar.append(toggle);
+ toggle.onclick=()=>{const body=document.body,shown=toggle.getAttribute('aria-expanded')==='true';body.classList.toggle('inspector-hidden48',shown);body.classList.toggle('inspector-pinned48',!shown);$('rightPanel').classList.toggle('open',!shown);toggle.setAttribute('aria-expanded',String(!shown))};
+ const close=$('rightPanel').querySelector('.close43');close.classList.add('close48');close.textContent='×';close.setAttribute('aria-label','Cerrar propiedades');$('rightPanel').querySelector('.panel-header').append(close);close.onclick=()=>{document.body.classList.add('inspector-hidden48');document.body.classList.remove('inspector-pinned48');$('rightPanel').classList.remove('open');toggle.setAttribute('aria-expanded','false')};
+ document.addEventListener('click',e=>{document.querySelectorAll('.menu48[open]').forEach(menu=>{if(!menu.contains(e.target)||e.target.closest('button,[role=button]'))menu.open=false})});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const menu=document.querySelector('.menu48[open]');if(menu){e.preventDefault();e.stopImmediatePropagation();menu.open=false;menu.querySelector('summary').focus()}},true);
+}
+minimalWorkspace48();
 
 refresh();fit();boot43()
 // Accessible smoke-test API: only used for verification in the same standalone document.

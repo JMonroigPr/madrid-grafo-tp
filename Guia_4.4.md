@@ -51,6 +51,12 @@ Trazados adaptados de los datos abiertos del CRTM (GTFS de Cercanías y Metro Li
 Las pruebas son opcionales. Ejecuta cada script Pruebas_*.py incluido en el ZIP junto al HTML, con Python 3, Playwright y Chromium disponibles. Usan un navegador aislado con la página servida en memoria.
 # Mejoras por fases: confianza y espacio de trabajo
 
+- **Interfaz compacta:** Proyecto reúne Mis proyectos, importar/exportar JSON, crear versiones, GeoJSON, ayuda y restauración. Planificar, Analizar, Publicar, deshacer/rehacer y Buscar siguen visibles.
+- **Crear o ampliar** despliega Línea, Estación y Añadir conexión. En Red, Cercanías y Metro son secciones plegables; los botones de red abren la sección correspondiente.
+- En **Capas**, el fondo, las capas del esquema, el estilo y la leyenda se agrupan en desplegables. **Ajustes de trazado**, junto a las herramientas del esquema, contiene ángulos, ajuste a retícula y bloqueo de zonas.
+- **Propiedades** aparece al seleccionar un elemento y se puede abrir o cerrar con el botón del mapa. Los campos secundarios y las acciones adicionales se despliegan por nombre; la edición de geometría conserva visibles sus acciones de guardar y cancelar.
+- En Propuestas, los controles individuales de mapa y cálculo siguen visibles. **Controles conjuntos** reúne las acciones globales y **Nombre y edición** contiene las acciones secundarias de cada propuesta. Buscar (Ctrl+K) también localiza herramientas y accesos a estos grupos.
+
 - **Red / Propuestas / Capas** separan la lista de servicios, las actuaciones y la configuración visual. El fondo IGN y su opacidad están en Capas.
 - Cada propuesta tiene dos controles independientes: **Mostrar** cambia su visibilidad y **Incluir en cálculos** decide si participa en Analizar y Planificar. Una propuesta puede estar oculta e incluida, o visible y excluida.
 - **Incluir todas las propuestas en cálculos**, al principio de Propuestas, actúa sobre todas las actuaciones del escenario activo: ampliaciones, estaciones intermedias y líneas nuevas. No modifica ninguna casilla de visibilidad ni la red existente. Si solo algunas propuestas están incluidas, muestra un estado intermedio; al pulsarla se incluyen todas. Se desactiva cuando no hay propuestas. La operación se puede deshacer de una vez y conserva las decisiones individuales en el JSON.
