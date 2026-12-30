@@ -532,7 +532,8 @@ function calculationModel46(m){
  })
  // Rebuild only the derived graph. Restore a base edge when an excluded infill
  // station had split it; retain all custom edges and geometry in the project.
- const result={...m,routes,edges:{...INITIAL.edges,...m.edges}}
+ const baseEdges=Object.fromEntries(Object.entries(INITIAL.edges).map(([id,e])=>[id,m.combined===INITIAL.combined?e:{...e,handles:e.railHandles,railHandles:e.handles}]))
+ const result={...m,routes,edges:{...baseEdges,...m.edges}}
  rebuild(result)
  return result
 }
