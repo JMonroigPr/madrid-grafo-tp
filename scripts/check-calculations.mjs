@@ -83,9 +83,31 @@ const restored=JSON.parse(before);assert.equal(proposalIncluded46(restored.route
 const invalid=clone(m);invalid.routes[0].calculation46={route:'no'};assert.equal(validImport(invalid),false,'Importación rechaza valores no booleanos');
 // Operations are read from the original scenario and survive use of a derived graph.
 m.ops4={L11:{speed:42,peak:7}};const op=simulation(scene).lines.find(l=>l.r.id==='L11').op;assert.equal(op.speed,42);assert.equal(op.peak,7);
+// The global choice uses the same per-proposal flags and is one undoable edit.
+const globalModel=JSON.parse(before),globalScene={name:'Global',model:globalModel,visible:scene.visible.slice()};
+const strip=m=>{const copy=clone(m);copy.routes.forEach(r=>delete r.calculation46);return JSON.stringify(copy)};
+const graphBefore=strip(globalModel),visibleBefore=JSON.stringify(globalScene.visible);
+assert.equal(calculationStatus46(globalModel).checked,true);assert.equal(calculationStatus46(globalModel).mixed,false);
+const first=calculationProposals46(globalModel)[0];setProposalIncluded46(first.r,first.c,false);
+assert.equal(calculationStatus46(globalModel).mixed,true);assert.equal(calculationStatus46(globalModel).checked,false);
+const undoGlobal=JSON.stringify(globalModel);
+setAllProposalsIncluded46(false,globalModel);
+assert.equal(calculationStatus46(globalModel).included,0);assert.equal(calculationStatus46(globalModel).mixed,false);assert.equal(calculationStatus46(globalModel).checked,false);
+assert.equal(strip(globalModel),graphBefore,'El control global solo modifica inclusión en cálculos');assert.equal(JSON.stringify(globalScene.visible),visibleBefore);
+const globalDerived=calculationModel46(globalModel);
+for(const id of ['L11','L9']){const r=globalDerived.routes.find(r=>r.id===id),base=INITIAL.routes.find(r=>r.id===id);assert.deepEqual(r.nodeIds,base.nodeIds);assert.deepEqual(r.stops,base.stops)}
+assert.ok(topologyOK(globalDerived));assert.ok(!network(globalScene,'all').at.has('north'));assert.ok(!simulation(globalScene).stops.has('south'));
+assert.ok(!globalDerived.routes.some(r=>r.id==='NEW'));assert.ok(validImport(JSON.parse(JSON.stringify(globalModel))));
+assert.equal(calculationStatus46(JSON.parse(undoGlobal)).mixed,true,'Deshacer recupera la selección parcial anterior');
+setAllProposalsIncluded46(true,globalModel);assert.equal(calculationStatus46(globalModel).checked,true);assert.equal(strip(globalModel),graphBefore);
+assert.equal(calculationModel46(globalModel),globalModel,'Incluir todas recupera los cálculos completos');
+const empty=clone(INITIAL);empty.routes=empty.routes.filter(r=>!r.proposal);rebuild(empty);const emptyBefore=JSON.stringify(empty);
+assert.equal(calculationStatus46(empty).total,0);assert.equal(calculationStatus46(empty).checked,false);assert.equal(calculationStatus46(empty).mixed,false);
+setAllProposalsIncluded46(false,empty);assert.equal(JSON.stringify(empty),emptyBefore,'Escenario sin propuestas intacto');
 console.log('OK: modelo derivado, norte/sur independientes, línea nueva, estación intermedia, red base y geometría');
 console.log('OK: integración de Analizar y Planificar, visibilidad independiente, servicios compartidos y operación');
 console.log('OK: compatibilidad, JSON, validación, nombres, ampliaciones sucesivas, deshacer y contexto CSV');
+console.log('OK: control global, estado mixto, red base, visibilidad intacta, JSON, restauración y escenario sin propuestas');
 `,scope);
 if(process.argv.includes('--fixture')){
  const dir=new URL('./fixtures/',import.meta.url);fs.mkdirSync(dir,{recursive:true});
