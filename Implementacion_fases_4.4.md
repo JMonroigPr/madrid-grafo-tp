@@ -8,6 +8,7 @@
 - Inclusión de propuestas individual/global con historial; conservación de la visibilidad del editor. Exportación CSV con configuración y propuestas; preferencias guardadas en el proyecto.
 - Las funciones anteriores se conservan bajo Análisis avanzado. El motor de simulación se comparte mediante un adaptador compatible con sus herramientas anteriores.
 - check-accessibility.mjs verifica base común, no mutación, bandas, fórmulas, nuevas conexiones, destinos inaccesibles, origen, viajes rápidos con más transbordos, propuestas desactivadas, CSV y compatibilidad del motor.
+- Revisión en despliegue aislado: mapas y 346 destinos, búsqueda de origen, origen elegido en mapa, ahorro en minutos/porcentaje, itinerarios con transbordos, inclusión global/parcial, mapa del editor intacto, recuperación tras recargar y acceso a todas las secciones avanzadas. La tabla y los metadatos de CSV se validan también con pruebas del motor.
 
 ## P0: confianza e interpretación
 
