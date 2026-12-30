@@ -40,4 +40,3 @@ onmessage=async({data:message})=>{
  }
  }catch(error){postMessage({type:'error',request:message.request,message:error.message})}
 };
-

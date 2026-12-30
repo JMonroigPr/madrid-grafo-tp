@@ -14,4 +14,3 @@ for (const [source, target] of [
 const manifest=JSON.parse(await readFile(new URL('pedestrian-manifest51.json',root),'utf8'));
 for(const name of manifest.chunks){if(!/^pedestrian-network51-\d+\.part$/.test(name))throw Error('Invalid pedestrian data filename');await copyFile(new URL(name,root),new URL(name,output))}
 console.log('Editor preparado en public/index.html');
-

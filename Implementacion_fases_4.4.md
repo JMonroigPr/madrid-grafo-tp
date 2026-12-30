@@ -1,6 +1,14 @@
 # Fases implementadas
 
-## Áreas isócronas
+## Red peatonal real
+
+- Copia local de calles, caminos, accesos y relaciones de estaciones de OpenStreetMap, con atribución y licencia ODbL. Consulta reanudable fuera de la aplicación; no hay peticiones a Overpass durante el uso.
+- Grafo por identificadores OSM: respeta conexiones reales, puentes/túneles, sentidos peatonales, permisos y puertas bloqueadas. Sin ajuste a la calle más cercana ni rellenos por envolventes.
+- Accesos asociados por nombre, relación de estación y ubicación; las estaciones sin asociación confirmada se señalan y no generan área. Accesos de escenario editables en nodos de calles, persistidos y reversibles.
+- Cálculo y renderizado de corredores en un Web Worker, con cancelación de resultados antiguos y caché por acceso; zoom y red siguen en la interfaz.
+- Pruebas de río sin paso, puente, cruce a distinto nivel, sentido peatonal, permisos, estaciones movidas, cobertura incompleta, enlaces a pie y fragmentos de calle parcialmente alcanzables.
+
+## Áreas isócronas (versión inicial, sustituida por red peatonal)
 
 - Superficies acumuladas de 15/30/45/60 minutos sobre los mapas geográficos Actual y Con propuestas, con escala y cámara comunes. Se dibujan antes de las líneas y estaciones y no capturan los clics.
 - Unión visual de círculos locales: tiempo de transporte más paseo final restante a 4,5 km/h, máximo 15 minutos. Sin envolventes que rellenen espacios inaccesibles entre estaciones distantes.

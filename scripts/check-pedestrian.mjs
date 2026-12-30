@@ -38,4 +38,3 @@ const html=fs.readFileSync(new URL('../Madrid_v4.4.html',import.meta.url),'utf8'
 assert.ok(html.includes(core.trim()),'Standalone editor embeds the same tested routing core');
 assert.ok(!html.includes('data-isochrone50="'),'Euclidean circles are no longer rendered');
 assert.ok(html.includes('data-isochrone51="'));
-

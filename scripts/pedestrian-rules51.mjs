@@ -8,4 +8,3 @@ export function walkAllowed51(tags={},node=false){
  return true;
 }
 export const stationName51=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/\bl\d+\b/g,'').replace(/cercanias|renfe|metro|madrid|estacion de|estacion del/g,'').replace(/[^a-z0-9]/g,'');
-

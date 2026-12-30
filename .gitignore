@@ -10,3 +10,5 @@ __pycache__/
 Thumbs.db
 # Documento de trabajo local; no forma parte del editor publicado.
 Memoria_eje_transversal.pdf
+.pedestrian-cache/
+pedestrian-network51.json
