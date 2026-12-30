@@ -49,3 +49,12 @@ Trazados adaptados de los datos abiertos del CRTM (GTFS de Cercanías y Metro Li
 ## Verificación
 
 Las pruebas son opcionales. Ejecuta cada script Pruebas_*.py incluido en el ZIP junto al HTML, con Python 3, Playwright y Chromium disponibles. Usan un navegador aislado con la página servida en memoria.
+# Mejoras por fases: confianza y espacio de trabajo
+
+- **Red / Propuestas / Capas** separan la lista de servicios, las actuaciones y la configuración visual. El fondo IGN y su opacidad están en Capas.
+- Las casillas de propuestas son de **visibilidad en el mapa**. Ocultarlas no las excluye de los cálculos: compara con un escenario sin esa actuación para medir su efecto.
+- **Guardado local** indica almacenamiento en este navegador. Púlsalo para abrir proyectos y recuperar versiones. **Crear versión** conserva una copia local; Exportar JSON genera una copia transportable.
+- Analizar y Planificar recuerdan los mismos escenarios A/B y redes en el proyecto. Sus metodologías siguen siendo diferentes: conectividad frente a estimaciones operativas.
+- El inspector de línea tiene **Resumen / Paradas / Geometría**. Paradas y orden cambia la secuencia del servicio. Geometría permite buscar un par de estaciones y editar puntos intermedios sin tapar el mapa.
+- En geografía y publicación, los tramos rectos sin geometría de referencia usan puntos; las propuestas y discontinuos configurados usan guiones. Consulta la fuente del tramo y la leyenda en Capas.
+

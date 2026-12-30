@@ -27,7 +27,7 @@
 @media(max-width:820px){#mobile44{display:block}.geo44 #scale44{bottom:59px}.geo44 #info44{font-size:10px}.geo44 #tools44 button{font-size:11px;padding:3px}.geo44 #bar44{padding:5px 10px;font-size:11px}}
 </style>
 </head>
-<body><div class="app"><header class="header"><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24L13 16H21L28 9M6 8L13 16 21 24" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="16" r="3.5" fill="#007e7b" stroke="white" stroke-width="2.3"/><circle cx="5" cy="24" r="2" fill="white"/><circle cx="28" cy="9" r="2" fill="white"/></svg></div><div><h1>Madrid · Editor ferroviario 4.4</h1><small id="title43"></small></div></div><div class="head-actions"><button id="projects43">Proyectos</button><button id="quick43" title="Buscar y ejecutar acciones (Ctrl+K)">Buscar ⌘K</button><span class="save-state" role="status" id="saveState">Proyecto local</span><button id="undo" title="Deshacer (Ctrl+Z)" class="iconbtn"><span class="ico">↶</span></button><button id="redo" title="Rehacer (Ctrl+Y)" class="iconbtn"><span class="ico">↷</span></button><button id="openProject" title="Abrir archivo de proyecto">Importar</button><button id="saveProject" title="Descargar proyecto editable JSON">Exportar JSON</button><button id="missing431" aria-live="polite" hidden style="background:#fff2db;color:#864408;border-color:#e6c58e"></button><button id="plan4">Planificar</button><button id="analyze">Analizar</button><button id="publish" class="primary">Publicar plano</button><input id="fileInput" type="file" accept=".json,application/json" class="hidden"></div></header>
+<body><div class="app"><header class="header"><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24L13 16H21L28 9M6 8L13 16 21 24" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="16" r="3.5" fill="#007e7b" stroke="white" stroke-width="2.3"/><circle cx="5" cy="24" r="2" fill="white"/><circle cx="28" cy="9" r="2" fill="white"/></svg></div><div><h1>Madrid · Editor ferroviario 4.4</h1><small id="title43"></small></div></div><div class="head-actions"><button id="projects43">Proyectos</button><button id="quick43" title="Buscar y ejecutar acciones (Ctrl+K)">Buscar ⌘K</button><span class="save-state" role="status" id="saveState" tabindex="0" title="Guardado en este navegador. Abrir versiones y copias.">Proyecto local</span><button id="undo" title="Deshacer (Ctrl+Z)" class="iconbtn"><span class="ico">↶</span></button><button id="redo" title="Rehacer (Ctrl+Y)" class="iconbtn"><span class="ico">↷</span></button><button id="openProject" title="Abrir archivo de proyecto">Importar</button><button id="saveProject" title="Descargar proyecto editable JSON">Exportar JSON</button><button id="missing431" aria-live="polite" hidden style="background:#fff2db;color:#864408;border-color:#e6c58e"></button><button id="plan4">Planificar</button><button id="analyze">Analizar</button><button id="publish" class="primary">Publicar plano</button><input id="fileInput" type="file" accept=".json,application/json" class="hidden"></div></header>
 <div class="workspace"><aside class="sidebar" id="leftPanel"><button class="mobile-panel close43">Cerrar panel ×</button><div class="panel-header"><div class="sceneBar"><select aria-label="Escenario" id="scene"></select><button title="Duplicar escenario" onclick="copyScene()">⧉</button><button onclick="manageScene()" title="Gestionar escenarios">⋯</button></div><div id="switch44" role="group" aria-label="Representación"><button id="scheme44" aria-pressed="true">Esquema</button><button id="switchGeo44" aria-pressed="false">Geográfico</button></div><div class="newTools"><button onclick="lineForm()">＋ Línea</button><button id="place">＋ Estación</button></div><button class="primary wide" onclick="connect()">Añadir conexión</button><div style="display:flex;gap:3px;margin-top:8px" id="views"><button onclick="preset('rail')">Cercanías</button><button onclick="preset('metro')">Metro</button><button onclick="preset('both')">Ambas</button></div><p id="networkCount">Estaciones · conexiones · líneas</p></div><div class="section"><div class="search-wrap"><input id="search" class="search" placeholder="Buscar estación…" autocomplete="off" aria-label="Buscar estación"><div id="results" class="results"></div></div></div><div class="panel-body"><div class="section"><div class="row spread"><h3 style="margin-bottom:0">Cercanías</h3><button class="ghost" id="toggleAll" title="Mostrar u ocultar líneas" style="font-size:11px;padding:1px 5px;min-height:24px">Todas</button></div><div id="baseRoutes" class="route-list" style="margin-top:5px"></div></div><div class="section"><h3>Escenario propuesto</h3><div id="proposalRoutes" class="route-list"></div></div><div class="section"><h3>Metro y Metro Ligero</h3><div id="metroRoutes"></div></div><div class="section"><h3>Capas y visualización</h3><label class="toggle">Zonas tarifarias <input id="showZones" type="checkbox" checked></label><label class="toggle">Etiquetas <input id="showLabels" type="checkbox" checked></label><label class="toggle">Retícula <input id="showGrid" type="checkbox"></label><label class="toggle">Nudos de trazado <input id="showJunctions" type="checkbox"></label><label class="toggle">Plano anterior de referencia <input id="showReference" type="checkbox"></label><div id="referenceControl" class="field hidden"><label>Opacidad de la referencia</label><input id="refOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.35"></div></div><div class="section"><h3>Estilo de línea</h3><div class="field" style="margin-bottom:10px"><label for="metroPercent">Grosor de Metro · <output id="relativeWidth">70 %</output></label><input id="metroPercent" type="range" min="45" max="100" step="5" style="width:100%;accent-color:#008780"><small>Respecto a Cercanías en planos conjuntos. Incluye Metro Ligero.</small></div><div class="two-col"><div class="field"><label>Grosor</label><input aria-label="Grosor de las líneas" id="trackWidth" type="number" min="1.5" max="8" step="0.5"></div><div class="field"><label>Separación</label><input aria-label="Separación entre líneas" id="trackGap" type="number" min="3" max="12" step="0.5"></div></div></div></div><div class="bottom-section"><button id="reset" class="wide" style="margin-bottom:7px">Restaurar plano inicial</button><span class="footer-link" id="help">Ayuda y atajos de teclado</span></div></aside>
 <main class="map-area"><button class="primary" id="finishPick" hidden>Volver al recorrido</button><div class="toolbar"><button id="focus43" title="Mostrar u ocultar paneles (F)" aria-label="Mostrar u ocultar paneles" aria-pressed="false">⛶</button><button class="mobile-panel" id="leftToggle" title="Líneas">☰</button><button id="mobile44">Geográfico</button><div id="tools44"><button id="select44">Explorar</button><button id="measure44">Medir</button><button id="clearMeasure44" title="Borrar medición">Borrar</button><button id="import44">Importar GeoJSON</button><button id="export44">Exportar GeoJSON</button><input id="file44" type="file" accept=".json,.geojson" hidden></div><div class="tools-group" id="modes"><button data-mode="station" class="active" title="Seleccionar y mover estaciones"><span class="ico">➤</span><span class="tool-label">Estaciones</span></button><button data-mode="edge" title="Editar las líneas y sus vértices"><span class="ico">⌁</span><span class="tool-label">Trazado</span></button><button data-mode="label" title="Mover etiquetas independientemente"><span class="ico">Aa</span><span class="tool-label">Etiquetas</span></button><button data-mode="zone" title="Editar polígonos tarifarios"><span class="ico">▧</span><span class="tool-label">Zonas</span></button><button data-mode="pan" title="Desplazar el plano"><span class="ico">✥</span><span class="tool-label">Mano</span></button></div><div class="sep"></div><span class="mini-label">Ángulos</span><select id="angle" title="Geometría de los segmentos"><option value="octi">45° / 90°</option><option value="ortho">Solo 90°</option><option value="free">Libre</option></select><span class="mini-label">Ajuste</span><select id="snap" title="Ajustar coordenadas a la retícula"><option value="0">Libre</option><option value="5">5 px</option><option value="10">10 px</option><option value="20">20 px</option></select><button id="zoneLock" title="Impedir que una estación salga de su zona asignada"><span id="lockIcon" class="ico">🔓</span><span class="tool-label">Bloquear zonas</span></button><button id="rightToggle" class="mobile-panel" title="Propiedades">⚙</button></div><div id="bar44"><label><input id="shapes44" type="checkbox" checked>Trazados</label><label><input id="towns44" type="checkbox" checked>Municipios</label><label><input id="river44" type="checkbox" checked>Manzanares</label><label><input id="overlay44" type="checkbox" checked>Capa importada</label></div><div class="canvas-wrap" id="canvasWrap" tabindex="0"><svg id="map" class="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 80 1536 1180" aria-label="Mapa ferroviario vectorial editable"><defs><pattern id="gridPattern" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#79949b" stroke-width=".45" opacity=".55"/></pattern></defs><g id="mapContent"></g><g id="editContent"></g></svg><svg id="geo44" xmlns="http://www.w3.org/2000/svg" aria-label="Editor geográfico"></svg><div id="info44" role="status"></div><div id="scale44"></div><div class="toast" id="toast"></div><div class="canvas-bottom"><div class="floating float-note" id="tip">Arrastra una estación · Mayús + clic para seleccionar varias</div><div class="floating zoom-btns"><button id="zoomOut" title="Alejar">−</button><span class="zoom-num" id="zoomNum">100%</span><button id="zoomIn" title="Acercar">+</button><button id="fit" title="Ajustar a la pantalla">Ajustar</button></div></div></div><div class="statusbar"><span id="statusText" class="status-ok">✓ Conexiones preservadas</span><span id="zoneStatus"></span><span id="coords">X — · Y —</span></div></main>
 <aside class="sidebar right" id="rightPanel"><button class="mobile-panel close43">Cerrar panel ×</button><div class="panel-header"><h2>Propiedades</h2><p id="selectionSubtitle">Selecciona un elemento del plano.</p></div><div class="panel-body" id="inspector"></div><div class="bottom-section"><strong>Conexiones editables</strong><br>Duplica el escenario con ⧉ antes de probar una alternativa. Pulsa el estado inferior para revisar la red.</div></aside></div></div>
@@ -778,7 +778,7 @@ const hub43=$('hub43'),prompt43=$('prompt43'),find43=$('find43')
 function status43(message,bad=false){
  $('title43').textContent=meta43.name
  document.title=meta43.name+' · Madrid 4.4'
- $('saveState').textContent=message;$('state43').textContent=message
+ $('saveState').textContent=message.startsWith('Guardado ·')?message.replace('Guardado ·','Guardado local ·'):message;$('state43').textContent=message
  $('saveState').toggleAttribute('data-error',bad)
  $('projects43').title=meta43.name+' · '+message
 }
@@ -1110,7 +1110,7 @@ function routeList(){
  const changeRows=changes.map(({r,c})=>'<div style="margin:4px 6px 10px;padding:8px;border:1px solid #d5e0df;border-radius:7px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer"><input type="checkbox" data-change-route44="'+xml(r.id)+'" data-change-id44="'+xml(c.id)+'" aria-label="Mostrar '+xml(r.id+' · '+proposalName44(r,c))+'" '+(changeVisible44(r,c)?'checked ':'')+(!visible.has(r.id)?'disabled ':'')+'>'+badge(r)+'<span title="'+xml(c.label)+'">'+xml(proposalName44(r,c))+'</span></label><div style="display:flex;gap:6px;margin:6px 0 0 25px">'+renameButton(r,c)+'<button data-select-route="'+xml(r.id)+'" style="font-size:10px;min-height:26px">Ver línea '+xml(r.id)+'</button></div></div>').join('')
  const extensions=extensionVisibility44()
  const globalToggle='<label style="display:flex;align-items:center;gap:8px;margin:2px 6px 12px;padding:8px;border:1px solid #d5e0df;border-radius:7px;font-size:12px" title="Muestra u oculta solo los tramos nuevos de todas las ampliaciones del escenario. Conserva la visibilidad de la red existente."><input id="allExtensions44" type="checkbox" aria-label="Mostrar todas las ampliaciones" '+(extensions.checked?'checked ':'')+(!extensions.total?'disabled ':'')+'>Todas las ampliaciones <small>('+extensions.total+')</small></label>'
- $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML=globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
+ $('baseRoutes').innerHTML=listX(model.routes.filter(r=>(!r.proposal||routeChanges44(r).length)&&!r.metro));$('metroRoutes').innerHTML=listX(model.routes.filter(r=>r.metro&&(!r.proposal||routeChanges44(r).length)));$('proposalRoutes').innerHTML='<p class="scope45"><strong>Visibilidad en el mapa</strong><br>Ocultar una propuesta no la excluye de Planificar ni Analizar. Para comparar sin ella, utiliza un escenario independiente.</p>'+globalToggle+changeRows+listX(model.routes.filter(r=>r.proposal&&!routeChanges44(r).length))
  const global=$('allExtensions44');global.indeterminate=extensions.mixed;global.setAttribute('aria-checked',extensions.mixed?'mixed':String(extensions.checked))
  global.onchange=()=>{
  if(geoEdit44){routeList();return showToast('Guarda o cancela primero la edición del recorrido')}
@@ -1180,7 +1180,7 @@ function refreshSelection(){indexGraph();$('scene').innerHTML=scenarios.map((s,i
  const box=$('inspector'),commands=box.querySelector('.commands')
  geoInspector44();if(commands)box.append(commands)
  }else if(geoMode44&&selected.size===1&&$('inspector').querySelector('.commands'))$('inspector').append($('inspector').querySelector('.commands'))
- updateStatus();updateButtons();}
+ organizeInspector45();updateStatus();updateButtons();}
 function refresh(){refreshSelection()}
 function toggleSetting(el,key){$(el).onchange=e=>commit(()=>model.settings[key]=e.target.checked);}
 for(const [el,key] of [['showZones','showZones'],['showLabels','labels'],['showGrid','grid'],['showJunctions','showJunctions'],['showReference','reference']])toggleSetting(el,key);
@@ -1298,7 +1298,7 @@ function extras(){
  const btn=(label,fn,danger=false)=>{actions.push(fn);return '<button class="wide '+(danger?'danger':'')+'" data-v2="'+(actions.length-1)+'">'+xml(label)+'</button>'}
  if(routeId&&rBy(routeId)&&!selected.size){
  const r=rBy(routeId)
- html=btn('Editar recorrido y paradas',()=>lineForm(r))+btn('Crear ramal o variante',()=>lineForm(r,true))+btn('Insertar o prolongar',()=>connect())+btn('Eliminar línea',()=>dialog('Eliminar '+r.id,'Se quitará el servicio y sus tramos exclusivos. Las estaciones se conservarán.',()=>applyNetwork(()=>{model.routes=model.routes.filter(t=>t!==r);delete model.ops4?.[r.id];visible.delete(r.id)}),'Eliminar'),true)
+ html=btn('Paradas y orden',()=>lineForm(r))+btn('Crear ramal o variante',()=>lineForm(r,true))+btn('Insertar o prolongar',()=>connect())+btn('Eliminar línea',()=>dialog('Eliminar '+r.id,'Se quitará el servicio y sus tramos exclusivos. Las estaciones se conservarán.',()=>applyNetwork(()=>{model.routes=model.routes.filter(t=>t!==r);delete model.ops4?.[r.id];visible.delete(r.id)}),'Eliminar'),true)
  }else if(edgeId){
  const e=model.edges[edgeId]
  html=btn('Insertar aquí',()=>connect())
@@ -1580,8 +1580,8 @@ function draw(){
  const curve=geographic()&&on('routes44')?seg44(s.m,r,e.a,e.b):null
  const d=path(offsetPts(curve?curve.path.map(xy):p,(i-(g.length-1)/2)*gap),Math.min(26,e.radius*scale)),sw=(style.proposal?pro:base)*s.weight(r)
  const common=pair&&on('delta42')&&layers[1-index].keys42.has(edgeKey42(e,r))
- const halo=on('bridges42')&&!on('clearBg')?'<path d="'+d+'" stroke="white" stroke-width="'+(sw+unit*1.35)+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>':''
- s.lines.push({r,common,html:halo+'<path d="'+d+'" stroke="'+(common?'#92a7b2':xml(style.color))+'" opacity="'+(common?.48:opacity({...r,proposal:style.proposal}))+'" stroke-width="'+sw+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+sw*2.7+' '+sw*1.9+'"':'')+'/>'})
+ const halo=on('bridges42')&&!on('clearBg')?'<path d="'+d+'" stroke="white" stroke-width="'+(sw+unit*1.35)+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+(style.dash||style.proposal?sw*2.7+' '+sw*1.9:sw*.4+' '+sw*1.9)+'"':'')+'/>':''
+ s.lines.push({r,common,html:halo+'<path d="'+d+'" stroke="'+(common?'#92a7b2':xml(style.color))+'" opacity="'+(common?.48:opacity({...r,proposal:style.proposal}))+'" stroke-width="'+sw+'" '+((style.dash||curve?.type==='recta')?'stroke-dasharray="'+(style.dash||style.proposal?sw*2.7+' '+sw*1.9:sw*.4+' '+sw*1.9)+'"':'')+'/>'})
  })
  for(const id of [e.a,e.b])s.groups.set(id,Math.max(s.groups.get(id)||0,(g.length-1)*gap/2))
  }
@@ -2004,7 +2004,7 @@ function open3(i){
  sync();tab=0;side=1;mode3='access';limit='all';search=''
  const list=scenarios.map((s,k)=>[k,s.name])
  $('ref3').innerHTML=opts(list,0);$('alt3').innerHTML=opts(list,active||Math.min(1,list.length-1))
- $('filter3').value=i&&!servicesAt(i).some(r=>!r.metro)?'all':'rail'
+ applyContext45('ref3','alt3','filter3')
  origin=i||'fuenla';dest='parla';customIds=[...selected];scope=customIds.length>1?'custom':'south'
  dlg.showModal();compute()
 }
@@ -2878,7 +2878,7 @@ function open4(){
  reset431();open4Names()
  const l=scenarios.map((s,i)=>[i,s.name])
  $('ma').innerHTML=options(l,0);$('mb').innerHTML=options(l,active||Math.min(1,l.length-1))
- dlg.showModal();render4()
+ applyContext45('ma','mb','mn');dlg.showModal();render4()
 }
 function csvSave(data,file){
  download(new Blob(['\ufeff',data.map(row=>row.map(v=>{let t=String(v??'');if(typeof v==='string'&&/^[=+@-]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),file)
@@ -3207,7 +3207,7 @@ function draw44(){
  const delta=(j-(all.length-1)/2)*(a>b?-1:1)*Math.min(z*3.5,2)
  const path=offsetPts(raw,delta)
  const dashed=style.dash||e.type==='recta'
- const attrs=' d="'+line44(path)+'" '+(dashed?'stroke-dasharray="'+z*7+' '+z*4+'" ':'')
+ const attrs=' d="'+line44(path)+'" '+(dashed?'stroke-dasharray="'+(style.dash||style.proposal?z*7+' '+z*4:z+' '+z*4)+'" ':'')
  const highlight=routeId===r.id
  draw.push({rank:highlight?3:style.proposal?2:r.metro?0:1,html:'<g data-r44="'+r.id+'" data-segment44="'+e.key+'" data-proposal44="'+style.proposal+'" opacity="'+(routeId&&!highlight?.22:1)+'"><title>'+xml(r.id+' · '+name44(a)+' – '+name44(b)+' · '+fmt44(km44(e.path))+' · '+e.type+(style.proposal?' · Propuesto':''))+'</title><path '+attrs+'stroke="white" stroke-width="'+(sw+z*1.6)+'"/><path '+attrs+'stroke="'+style.color+'" stroke-width="'+(highlight?sw*1.6:sw)+'"/></g>'})
  })
@@ -3277,9 +3277,9 @@ function geoInspector44(){
  $('selectionSubtitle').textContent='Geográfico · '+scenarios[active].name
  if(geoEdit44){
  const edit=geoEdit44,i=edit.selected,p=edit.points[i]
- html='<h3>Editar recorrido</h3><b>'+xml(name44(edit.a)+' → '+name44(edit.b))+'</b><small>'+Math.max(0,edit.points.length-2)+' puntos intermedios · '+fmt44(km44(edit.points.map(xy44)))+'</small><p>Pulsa el mapa para añadir un punto en el tramo más cercano. Arrastra los cuadrados. Los extremos siguen vinculados a las estaciones.</p>'
+ html='<h3>Geometría del tramo</h3><b>'+xml(name44(edit.a)+' → '+name44(edit.b))+'</b><small>'+Math.max(0,edit.points.length-2)+' puntos intermedios · '+fmt44(km44(edit.points.map(xy44)))+'</small><p>Pulsa el mapa para añadir un punto en el tramo más cercano. Arrastra los cuadrados. Los extremos siguen vinculados a las estaciones.</p>'
  if(p&&i>0&&i<edit.points.length-1)html+='<h4>Punto '+i+'</h4><label>Latitud<input id="pathLat44" type="number" step="0.000001" value="'+p[0]+'"></label><label>Longitud<input id="pathLon44" type="number" step="0.000001" value="'+p[1]+'"></label><button id="pathApply44">Aplicar coordenadas</button><button id="pathDelete44">Eliminar punto</button>'
- html+='<button id="pathStraight44">Quitar puntos intermedios</button><button class="primary" id="pathSave44">Guardar recorrido</button><button id="pathCancel44">Cancelar edición</button><small>El cambio afecta al escenario activo y a los servicios que comparten este par de estaciones. Se conserva al exportar JSON y GeoJSON.</small>'
+ html+='<button id="pathStraight44">Quitar puntos intermedios</button><button class="primary" id="pathSave44">Guardar geometría</button><button id="pathCancel44">Cancelar edición</button><small>El cambio afecta al escenario activo y a los servicios que comparten este par de estaciones. Se conserva al exportar JSON y GeoJSON.</small>'
  }else if(tool44==='measure'){
  html='<h3>Medición sobre el mapa</h3><b class="metric44">'+fmt44(km44(measure44))+'</b><small>'+measure44.length+' puntos · Distancia acumulada en línea recta. Pulsa una estación para ajustar el punto.</small><button id="step44">Quitar punto</button><button id="done44">Terminar</button>'
  }else if(n&&!n.junction&&selected.size===1){
@@ -3290,7 +3290,7 @@ function geoInspector44(){
  (n.ll44?'<button id="reset44">Usar posición común</button>':'')+'<small>Los cambios afectan a este escenario y se pueden deshacer. Para editar la posición compartida abre Planificar → Datos.</small>'
  }else if(routeId&&rBy(routeId)){
  const r=rBy(routeId),list=segments44(r),valid=list.filter(Boolean),linear=valid.filter(s=>s.type==='recta').length
- html='<h3>'+badge(r)+' '+xml(r.name)+'</h3><b class="metric44">'+fmt44(valid.reduce((s,e)=>s+km44(e.path),0))+'</b><small>Longitud cartográfica aproximada'+(list.length!==valid.length?' · Parcial':'')+'<br>'+valid.filter(e=>e.type==='CRTM').length+' tramos CRTM · '+linear+' rectas · '+valid.filter(e=>e.type==='importado').length+' personalizados · '+(list.length-valid.length)+' sin ubicar</small><button id="fitLine44">Ajustar a la línea</button><h4>Recorrido entre estaciones</h4><small>Elige un tramo para añadir, mover o eliminar puntos intermedios. También puedes hacer doble clic sobre el trazado.</small>'+list.map((e,i)=>e?'<button data-geoedit44="'+i+'" style="white-space:normal;text-align:left">Editar '+xml(name44(e.a)+' → '+name44(e.b))+'</button>':'<small>Sin coordenadas</small>').join('')
+ html='<h3>'+badge(r)+' '+xml(r.name)+'</h3><b class="metric44">'+fmt44(valid.reduce((s,e)=>s+km44(e.path),0))+'</b><small>Longitud cartográfica aproximada'+(list.length!==valid.length?' · Parcial':'')+'<br>'+valid.filter(e=>e.type==='CRTM').length+' tramos CRTM · '+linear+' rectas · '+valid.filter(e=>e.type==='importado').length+' personalizados · '+(list.length-valid.length)+' sin ubicar</small><button id="fitLine44">Ajustar a la línea</button><h4>Geometría entre estaciones</h4><small>Elige un tramo para añadir, mover o eliminar puntos intermedios. También puedes hacer doble clic sobre el trazado.</small>'+list.map((e,i)=>e?'<button data-geoedit44="'+i+'" style="white-space:normal;text-align:left">Editar '+xml(name44(e.a)+' → '+name44(e.b))+'</button>':'<small>Sin coordenadas</small>').join('')
  }else{
  html='<h3>Explora la red</h3><small>Pulsa una estación para editar su ubicación o una línea para consultar su longitud. Arrastra el fondo para desplazarte. Usa la rueda para ampliar.</small><button id="center44">Centro</button><button id="south44">Sur</button><button id="all44">Red completa</button>'
  }
@@ -3506,6 +3506,58 @@ $('file44').onchange=async e=>{
  },'Importar')
  }catch(err){dialog('GeoJSON no válido','<p>'+xml(err.message)+'</p>')}
 }
+
+
+// Workspace usability: additive presentation changes; stored projects keep their schema.
+let inspectorTab45='Resumen';
+function applyContext45(a,b,n){
+ const c=planning.context45||{};
+ $(a).value=String(Number.isInteger(c.a)&&scenarios[c.a]?c.a:0);
+ $(b).value=String(Number.isInteger(c.b)&&scenarios[c.b]?c.b:active||Math.min(1,scenarios.length-1));
+ $(n).value=['all','rail','metro','visible'].includes(c.network)?c.network:'all';
+}
+function rememberContext45(a,b,n){planning.context45={a:+$(a).value,b:+$(b).value,network:$(n).value};autosave()}
+function tabs45(host,entries,selected,onchange){
+ const nav=document.createElement('div');nav.className='tabs45';nav.setAttribute('role','tablist');
+ for(const [name,panel] of entries){
+  const button=document.createElement('button');button.textContent=name;button.type='button';button.setAttribute('role','tab');
+  panel.id||='panel45-'+name;button.id=panel.id+'-tab';button.setAttribute('aria-controls',panel.id);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);
+  const activate=()=>{for(const [label,p] of entries){p.hidden=label!==name;const b=nav.querySelector('[aria-controls="'+p.id+'"]');b.setAttribute('aria-selected',String(label===name));b.tabIndex=label===name?0:-1}onchange?.(name)};
+  button.onclick=activate;button.onkeydown=e=>{const buttons=[...nav.children],i=buttons.indexOf(button);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[j].click();buttons[j].focus()}};
+  nav.append(button);
+ }
+ host.prepend(nav);nav.children[Math.max(0,entries.findIndex(([name])=>name===selected))].click();
+}
+function organizeInspector45(){
+ const host=$('inspector');if(!routeId||selected.size||geoEdit44||!rBy(routeId))return;
+ const parts=[...host.children],summary=document.createElement('div'),stops=document.createElement('div'),geometry=document.createElement('div');
+ for(const part of parts){
+  if(part.classList.contains('g44')){
+   const split=part.querySelector('h4');let target=summary;
+   for(const node of [...part.childNodes]){if(node===split)target=geometry;target.append(node)}
+  }else if(part.classList.contains('commands')||part.querySelector('[data-fnode]'))stops.append(part);
+  else summary.append(part);
+ }
+ if(!geoMode44){geometry.innerHTML='<section class="section"><p>En el esquema, selecciona un tramo para editar sus vértices.</p><button id="openGeo45">Editar geometría geográfica</button></section>';geometry.querySelector('button').onclick=()=>{inspectorTab45='Geometría';mode44(true)}}
+ else {const input=document.createElement('input');input.className='search';input.placeholder='Buscar tramo por estación…';input.setAttribute('aria-label','Buscar tramo por estación');input.oninput=()=>{const q=input.value.toLocaleLowerCase('es');geometry.querySelectorAll('[data-geoedit44]').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('es').includes(q))};geometry.prepend(input)}
+ summary.id='inspector-summary45';stops.id='inspector-stops45';geometry.id='inspector-geometry45';
+ host.replaceChildren(summary,stops,geometry);tabs45(host,[['Resumen',summary],['Paradas',stops],['Geometría',geometry]],inspectorTab45,n=>inspectorTab45=n);
+}
+function workspace45(){
+ const style=document.createElement('style');style.textContent='.tabs45{display:flex;gap:3px;padding:8px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid #d5e0df}.tabs45 button{flex:1;min-width:0;font-size:12px;padding:7px 5px}.tabs45 [aria-selected=true]{background:#007e7b;color:white;border-color:#007e7b}[role=tabpanel][hidden],[data-geoedit44][hidden]{display:none!important}.scope45{font-size:11px;line-height:1.5;padding:9px;margin:6px;background:#edf7f6;color:#325d61;border-radius:6px}#saveState{display:inline-block!important;cursor:pointer;font-size:11px}#inspector>div[role=tabpanel]{padding:4px}#inspector [data-geoedit44]{display:block;width:100%;margin:5px 0;white-space:normal;text-align:left}#inspector .search{width:100%;box-sizing:border-box;margin-bottom:8px}.legend45{font-size:11px;line-height:1.6;padding:10px}.legend45 span{display:inline-block;width:28px;border-top:3px solid #456a75;vertical-align:middle;margin-right:6px}.legend45 .proposal45{border-top-style:dashed}.legend45 .estimated45{border-top-style:dotted}#leftPanel>.panel-header{padding-bottom:6px}';document.head.append(style);
+ const body=$('leftPanel').querySelector('.panel-body'),red=document.createElement('div'),proposals=document.createElement('div'),layers=document.createElement('div');
+ red.id='network-panel45';proposals.id='proposal-panel45';layers.id='layers-panel45';
+ for(const section of [...body.children]){if(section.contains($('proposalRoutes')))proposals.append(section);else if(section.contains($('baseRoutes'))||section.contains($('metroRoutes')))red.append(section);else layers.append(section)}
+ const search=$('search').closest('.section');red.prepend(search);
+ const bar=$('bar44');bar.style.flexWrap='wrap';layers.prepend(bar);
+ const legend=document.createElement('div');legend.className='legend45';legend.innerHTML='<strong>Leyenda del trazado</strong><br><span></span>Existente con geometría de referencia<br><span class="proposal45"></span>Propuesto o discontinuo configurado<br><span class="estimated45"></span>Geometría aproximada (recta)<p>El patrón no certifica el estado de las obras. La ficha del tramo muestra su fuente. Las capas solo afectan al mapa.</p>';layers.append(legend);
+ body.replaceChildren(red,proposals,layers);tabs45(body,[['Red',red],['Propuestas',proposals],['Capas',layers]],'Red');
+ const save=$('saveState');save.setAttribute('role','button');save.onclick=()=>$('projects43').click();save.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();save.click()}};
+ const backup=document.createElement('button');backup.textContent='Crear versión';backup.title='Crear una copia recuperable en este navegador';backup.onclick=()=>{$('projects43').click();$('snap43').click()};save.after(backup);
+ for(const ids of [['ref3','alt3','filter3'],['ma','mb','mn']])for(const id of ids)$(id).addEventListener('change',()=>rememberContext45(...ids));
+ for(const id of ['filter3','mn']){const note=document.createElement('p');note.className='scope45';note.textContent='Contexto compartido: escenarios A/B y redes. Los cálculos incluyen las propuestas aunque estén ocultas en el mapa. Analizar mide conectividad; Planificar estima tiempos con sus hipótesis de operación.';$(id).parentElement.after(note)}
+}
+workspace45();
 
 refresh();fit();boot43()
 // Accessible smoke-test API: only used for verification in the same standalone document.
