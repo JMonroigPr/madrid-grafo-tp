@@ -1,5 +1,14 @@
 # Fases implementadas
 
+## Tiempos y accesibilidad
+
+- Vista principal con origen buscable o elegido en el mapa, escenario de trabajo, hora y condiciones comunes. La referencia Actual se deriva del mismo modelo sin propuestas, sin modificarlo.
+- Mapas Actual, Con propuestas, Ahorro y Comparar; bandas por estación de 15/30/45/60 minutos, color por minutos o porcentaje de ahorro y navegación sincronizada.
+- Tabla buscable y ordenable de tiempos, ahorro absoluto/relativo y transbordos del viaje más rápido. Selección de destino para consultar ambos itinerarios.
+- Inclusión de propuestas individual/global con historial; conservación de la visibilidad del editor. Exportación CSV con configuración y propuestas; preferencias guardadas en el proyecto.
+- Las funciones anteriores se conservan bajo Análisis avanzado. El motor de simulación se comparte mediante un adaptador compatible con sus herramientas anteriores.
+- check-accessibility.mjs verifica base común, no mutación, bandas, fórmulas, nuevas conexiones, destinos inaccesibles, origen, viajes rápidos con más transbordos, propuestas desactivadas, CSV y compatibilidad del motor.
+
 ## P0: confianza e interpretación
 
 - Controles independientes de visibilidad e inclusión en cálculo para cada actuación: ampliaciones de cada extremo, estaciones intermedias y líneas nuevas. Las exclusiones producen un modelo derivado para Analizar y Planificar, sin modificar la geometría ni los recorridos guardados. Se reconstruye el tramo base al excluir una estación intermedia.

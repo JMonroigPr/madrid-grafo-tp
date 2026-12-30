@@ -51,6 +51,25 @@ Trazados adaptados de los datos abiertos del CRTM (GTFS de Cercanías y Metro Li
 Las pruebas son opcionales. Ejecuta cada script Pruebas_*.py incluido en el ZIP junto al HTML, con Python 3, Playwright y Chromium disponibles. Usan un navegador aislado con la página servida en memoria.
 # Mejoras por fases: confianza y espacio de trabajo
 
+## Tiempos y accesibilidad
+
+La vista principal **Tiempos y accesibilidad** compara un escenario de trabajo consigo mismo: **Actual** excluye sus propuestas y **Con propuestas** aplica las incluidas en cálculo. Conserva la red existente, sus velocidades e intervalos. No cambia la visibilidad del editor ni modifica el escenario para crear la referencia Actual.
+
+1. Elige el escenario y busca un origen. Puedes usar una estación seleccionada en el editor, la acción **Tiempos desde aquí**, o **Elegir origen en mapa**.
+2. Ajusta la hora y despliega **Propuestas** para incluir actuaciones individuales o todas. Esas decisiones se guardan por escenario y se pueden deshacer.
+3. Alterna **Actual**, **Con propuestas**, **Ahorro** y **Comparar**. Las isócronas son estaciones coloreadas en bandas ≤15, 15–30, 30–45, 45–60 y >60 minutos; no son superficies de acceso peatonal. En Ahorro puedes colorear por minutos o porcentaje. El zoom y desplazamiento se sincronizan en la comparación.
+4. La tabla muestra minutos actuales y con propuestas, minutos ahorrados, reducción porcentual y transbordos del viaje más rápido. Busca y ordena destinos; pulsa una estación o una fila para consultar ambos itinerarios.
+
+La reducción es `(actual − propuesto) / actual × 100`. Se muestra **Nueva conexión** cuando antes no había viaje, sin porcentaje; los destinos inaccesibles y el origen no generan divisiones por cero. Los valores negativos indican empeoramiento. El ahorro medio usa solo destinos comunes con viaje y excluye el origen.
+
+**Condiciones del viaje** reúne redes, punta/valle, margen de transbordo y umbral del resumen. El cálculo usa distancia entre estaciones ×1,15, velocidad comercial e intervalos; incluye espera inicial y transbordos. Es una estimación, sin horarios GTFS en esta comparación. Los transbordos mínimos posibles pueden ser distintos de los del viaje más rápido.
+
+**Exportar CSV** descarga todas las estaciones con las hipótesis y propuestas utilizadas. El origen, la hora y las preferencias de comparación se conservan en el proyecto JSON.
+
+Las herramientas anteriores permanecen en **Análisis avanzado**: **Analizar** mantiene conectividad, transbordos mínimos, matriz, centralidad, balance y dependencia; **Planificar** mantiene territorio, itinerarios, oferta/capacidad, GTFS, alternativas, franjas, contraste, enlaces y datos.
+
+## Organización del editor
+
 - **Interfaz compacta:** Proyecto reúne Mis proyectos, importar/exportar JSON, crear versiones, GeoJSON, ayuda y restauración. Planificar, Analizar, Publicar, deshacer/rehacer y Buscar siguen visibles.
 - **Crear o ampliar** despliega Línea, Estación y Añadir conexión. En Red, Cercanías y Metro son secciones plegables; los botones de red abren la sección correspondiente.
 - En **Capas**, el fondo, las capas del esquema, el estilo y la leyenda se agrupan en desplegables. **Ajustes de trazado**, junto a las herramientas del esquema, contiene ángulos, ajuste a retícula y bloqueo de zonas.
