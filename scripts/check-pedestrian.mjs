@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {walkAllowed51,stationName51} from './pedestrian-rules51.mjs';
+const core=fs.readFileSync(new URL('pedestrian-core51.js',import.meta.url),'utf8'),scope={assert,console};
+for(const tags of [{highway:'footway',foot:'no'},{highway:'residential',access:'private'},{highway:'motorway'},{highway:'path','foot:conditional':'yes @ (Mo-Fr)'},{highway:'service',locked:'yes'},{highway:'primary',sidewalk:'separate'}])assert.equal(walkAllowed51(tags),false);
+assert.equal(walkAllowed51({highway:'footway',access:'no',foot:'yes'}),true);
+assert.equal(walkAllowed51({barrier:'wall'},true),false);assert.equal(walkAllowed51({barrier:'gate',locked:'yes'},true),false);assert.equal(walkAllowed51({barrier:'gate',foot:'yes'},true),true);
+assert.equal(stationName51('Sol L3'),stationName51('Sol (Metro)'));
+vm.runInNewContext(core+`
+const ll=[40.42,-3.7],coordinates=()=>ll,station=(node,delay=2)=>({ll,access:[{node,delay,kind:'entrance'}]});
+const data={schema:1,nodes:[[100,0,0],[101,10,0],[102,0,1],[103,10,1]],edges:[[0,1,10,0],[2,3,10,0]],stations:{a:station(0),b:station(2)}};
+const graph=pedestrianGraph51(data),model={nodes:{a:{},b:{}}},stops=new Set(['a','b']),rows=[{id:'a',actual:0,proposed:0},{id:'b',actual:null,proposed:14}];
+const before=JSON.stringify(data),areas=pedestrianAreas51(graph,rows,'actual',stops,'a',model,coordinates);
+assert.equal(areas.areas[3].edges.has(1),false,'Nearby opposite bank is unreachable without a bridge');
+assert.equal(areas.areas[3].edges.size,1);assert.equal(JSON.stringify(data),before,'Routing never mutates the downloaded graph');
+assert.equal(pedestrianTransfers51(graph,model,'a',coordinates,[['a','b',1]]).length,0,'A hypothetical straight transfer cannot cross the river');
+const bridge=pedestrianGraph51({...data,edges:[...data.edges,[1,3,1,0]]});
+const withBridge=pedestrianAreas51(bridge,rows,'actual',stops,'a',model,coordinates);assert.ok(withBridge.areas[3].edges.has(1),'Actual bridge makes a short part of the far bank reachable');
+assert.ok(withBridge.areas[3].edges.get(1)[0][0]>=.799,'Reach is clipped after detouring to the bridge');
+assert.ok(pedestrianTransfers51(bridge,model,'a',coordinates,[['a','b',1]]).length===0,'Fifteen-minute walking cap prevents overly long detours');
+const shortBridge=pedestrianGraph51({...data,edges:[[0,1,2,0],[2,3,2,0],[1,3,1,0]]});assert.equal(pedestrianTransfers51(shortBridge,model,'a',coordinates,[['a','b',1]])[0][1],9,'Transfer uses the route and both station exit/entry margins');
+// Lines crossing visually are separate unless their OSM node IDs connect.
+const crossing=pedestrianGraph51({schema:1,nodes:[[1,-1,0],[2,1,0],[3,0,-1],[4,0,1]],edges:[[0,1,1,0],[2,3,1,0]],stations:{a:station(0)}});
+assert.ok(pedestrianCatchment51(crossing,[{node:0,delay:0}]).every(e=>e.edge===0));
+const directed=pedestrianGraph51({...data,edges:[[0,1,1,1]]});assert.equal(pedestrianCatchment51(directed,[{node:1,delay:0}]).length,0,'Foot one-way is respected independently of motor traffic');
+const missing=pedestrianAreas51(graph,[{id:'z',actual:0,proposed:0}], 'actual',new Set(['z']),'z',{nodes:{z:{}}},coordinates);assert.equal(missing.missing[0],'z');assert.equal(missing.areas[0].edges.size,0,'Missing access never falls back to a circle or nearest street');
+const manual={walkAccess51:[{osm:'100',station:ll}]};assert.equal(pedestrianAccess51(graph,'z',manual,ll).length,1);assert.equal(pedestrianAccess51(graph,'z',manual,[40.43,-3.7]).length,0,'Moved station requires revalidating its access');
+assert.equal(pedestrianAccess51(graph,'z',{walkAccess51:[{osm:'unknown',station:ll}]},ll).length,0);
+assert.equal(pedestrianAccess51(graph,'constructor',{},ll).length,0);
+const gapGraph=pedestrianGraph51({schema:1,nodes:[[1,0,0],[2,1,0]],edges:[[0,1,100,0]],stations:{a:station(0,0),b:station(1,0)}}),gap=pedestrianAreas51(gapGraph,[{id:'a',actual:0},{id:'b',actual:0}],'actual',stops,'a',model,coordinates);
+assert.equal(gap.areas[3].edges.get(0).length,2,'Unreachable middle of a long edge is not filled by joining two partial reaches');assert.equal((pedestrianAreaPath51(gapGraph,gap.areas[3]).match(/M/g)||[]).length,2);
+const proposed=pedestrianAreas51(graph,rows,'proposed',stops,'a',model,coordinates);assert.ok(proposed.areas[2].edges.has(1),'Proposal uses the same walking graph with different arrival times');
+console.log('OK: calles conectadas, ríos sin paso, puentes, cruces sin enlace, sentidos y recorte por presupuesto');
+console.log('OK: accesos reales/manuales, estaciones movidas, cobertura incompleta y enlaces peatonales');
+`,scope);
+const html=fs.readFileSync(new URL('../Madrid_v4.4.html',import.meta.url),'utf8');
+assert.ok(html.includes(core.trim()),'Standalone editor embeds the same tested routing core');
+assert.ok(!html.includes('data-isochrone50="'),'Euclidean circles are no longer rendered');
+assert.ok(html.includes('data-isochrone51="'));
+
