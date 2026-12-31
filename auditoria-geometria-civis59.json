@@ -1,0 +1,898 @@
+{
+  "source": {
+    "url": "https://www.openrailwaymap.org/",
+    "data": "https://www.openstreetmap.org/copyright",
+    "timestamp": "2026-12-31T16:42:56Z",
+    "ways": 5149,
+    "relations": 62
+  },
+  "method": "Muestreo ponderado por longitud cada ≤50 m; distancia al eje OSM más cercano de la relación de la misma línea, sin apartaderos/cocheras y con obras identificadas; se calcula también distancia a corredores compatibles para detectar ambigüedades de la relación. Se retiran hasta 100 m de cada extremo (20% en tramos cortos) para la métrica interior. No es validación operativa ni certificación topológica.",
+  "details": [
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "chamartin",
+      "b": "mora",
+      "from": "Chamartín",
+      "to": "Fuente de la Mora",
+      "type": "OSM",
+      "length": 2923.569204263198,
+      "samples": 55,
+      "metres": 2725.3611226182375,
+      "mean": 1.6742819702507499,
+      "p95": 0.347628884103363,
+      "max": 70.18809415824191,
+      "within50": 0.9818181818181818,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.47212895691424,
+          -3.682187729636728
+        ],
+        "way": 201080288,
+        "referenceLL": [
+          40.4726634,
+          -3.6817467
+        ]
+      },
+      "corridor": {
+        "samples": 55,
+        "metres": 2725.3611226182375,
+        "mean": 0.16558200900244144,
+        "p95": 0.347628884103363,
+        "max": 5.714105823019364,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-7",
+        "C-8b",
+        "C-8a"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "mora",
+      "b": "sanfer",
+      "from": "Fuente de la Mora",
+      "to": "San Fernando de Henares",
+      "type": "OSM",
+      "length": 13282.370333303648,
+      "samples": 262,
+      "metres": 13082.635441073588,
+      "mean": 0.004595417260190113,
+      "p95": 0.019472108368793678,
+      "max": 0.33888904460762737,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.48425903704248,
+          -3.65872402671377
+        ],
+        "way": 355347531,
+        "referenceLL": [
+          40.48426198720932,
+          -3.658723022375912
+        ]
+      },
+      "corridor": {
+        "samples": 262,
+        "metres": 13082.635441073588,
+        "mean": 0.004595417260190113,
+        "p95": 0.019472108368793678,
+        "max": 0.33888904460762737,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-1",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "sanfer",
+      "b": "torrejon",
+      "from": "San Fernando de Henares",
+      "to": "Torrejón de Ardoz",
+      "type": "OSM",
+      "length": 4787.288305990628,
+      "samples": 92,
+      "metres": 4587.817959907686,
+      "mean": 0.0012015055996210042,
+      "p95": 0.004853255583862211,
+      "max": 0.03903985804727486,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.4543631387727,
+          -3.481084762986598
+        ],
+        "way": 1073109881,
+        "referenceLL": [
+          40.45436347662489,
+          -3.4810848884060164
+        ]
+      },
+      "corridor": {
+        "samples": 92,
+        "metres": 4587.817959907686,
+        "mean": 0.0012015055996210042,
+        "p95": 0.004853255583862211,
+        "max": 0.03903985804727486,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "torrejon",
+      "b": "sotoh",
+      "from": "Torrejón de Ardoz",
+      "to": "Soto del Henares",
+      "type": "OSM",
+      "length": 3423.671084818415,
+      "samples": 65,
+      "metres": 3225.197398741983,
+      "mean": 0.0024729925155223455,
+      "p95": 0.015522192329156474,
+      "max": 0.04083097474024973,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.455197991718364,
+          -3.47726202721019
+        ],
+        "way": 141626596,
+        "referenceLL": [
+          40.455198344553814,
+          -3.4772621607624012
+        ]
+      },
+      "corridor": {
+        "samples": 65,
+        "metres": 3225.197398741983,
+        "mean": 0.0024729925155223455,
+        "p95": 0.015522192329156474,
+        "max": 0.04083097474024973,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "sotoh",
+      "b": "garena",
+      "from": "Soto del Henares",
+      "to": "La Garena",
+      "type": "OSM",
+      "length": 4509.530026951067,
+      "samples": 87,
+      "metres": 4311.3089268653,
+      "mean": 0.04575652672914449,
+      "p95": 0.0023316219590802044,
+      "max": 3.9536211770082206,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.46456970626565,
+          -3.4401800708164947
+        ],
+        "way": 841402944,
+        "referenceLL": [
+          40.464602265382396,
+          -3.4401988312064056
+        ]
+      },
+      "corridor": {
+        "samples": 87,
+        "metres": 4311.3089268653,
+        "mean": 0.04575652672914449,
+        "p95": 0.0023316219590802044,
+        "max": 3.9536211770082206,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "garena",
+      "b": "alcala",
+      "from": "La Garena",
+      "to": "Alcalá de Henares",
+      "type": "OSM",
+      "length": 2478.404272451123,
+      "samples": 46,
+      "metres": 2280.1319306550317,
+      "mean": 0.0020173788802476445,
+      "p95": 0.01569919322268358,
+      "max": 0.04392848141119109,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.488323760416364,
+          -3.36906275927892
+        ],
+        "way": 215655198,
+        "referenceLL": [
+          40.488323398715764,
+          -3.36906255064756
+        ]
+      },
+      "corridor": {
+        "samples": 46,
+        "metres": 2280.1319306550317,
+        "mean": 0.0020173788802476445,
+        "p95": 0.01569919322268358,
+        "max": 0.04392848141119109,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "alcala",
+      "b": "alcalau",
+      "from": "Alcalá de Henares",
+      "to": "Alcalá de Henares-Universidad",
+      "type": "OSM",
+      "length": 3245.9396688130655,
+      "samples": 61,
+      "metres": 3046.1895353476457,
+      "mean": 0.002077693217508953,
+      "p95": 0.004297823018392579,
+      "max": 0.08246981418250995,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.49141167343991,
+          -3.3596138729529303
+        ],
+        "way": 215655186,
+        "referenceLL": [
+          40.491410993035,
+          -3.3596134853686803
+        ]
+      },
+      "corridor": {
+        "samples": 61,
+        "metres": 3046.1895353476457,
+        "mean": 0.002077693217508953,
+        "p95": 0.004297823018392579,
+        "max": 0.08246981418250995,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "alcalau",
+      "b": "meco",
+      "from": "Alcalá de Henares-Universidad",
+      "to": "Meco",
+      "type": "OSM",
+      "length": 4509.756252527036,
+      "samples": 87,
+      "metres": 4311.525208459914,
+      "mean": 0.15029740199357092,
+      "p95": 0.3457916006570172,
+      "max": 4.872140216959589,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.50621817619413,
+          -3.3342918493299942
+        ],
+        "way": 194005015,
+        "referenceLL": [
+          40.50618792155013,
+          -3.334250231210548
+        ]
+      },
+      "corridor": {
+        "samples": 87,
+        "metres": 4311.525208459914,
+        "mean": 0.15029740199357092,
+        "p95": 0.3457916006570172,
+        "max": 4.872140216959589,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "meco",
+      "b": "azuqueca",
+      "from": "Meco",
+      "to": "Azuqueca",
+      "type": "OSM",
+      "length": 4080.6103040982016,
+      "samples": 78,
+      "metres": 3881.556142922673,
+      "mean": 0.00005134203566778013,
+      "p95": 0.0000055336347537814455,
+      "max": 0.002249068528562934,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.55828501986426,
+          -3.2686594690520896
+        ],
+        "way": 841402937,
+        "referenceLL": [
+          40.55828503380174,
+          -3.268659488299564
+        ]
+      },
+      "corridor": {
+        "samples": 78,
+        "metres": 3881.556142922673,
+        "mean": 0.00005134203566778013,
+        "p95": 0.0000055336347537814455,
+        "max": 0.002249068528562934,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Red actual incluida",
+      "line": "CIVIS",
+      "a": "azuqueca",
+      "b": "guadalajara",
+      "from": "Azuqueca",
+      "to": "Guadalajara",
+      "type": "OSM",
+      "length": 11627.306746460396,
+      "samples": 229,
+      "metres": 11427.696330212126,
+      "mean": 0.00545641240341877,
+      "p95": 0.03416708058053276,
+      "max": 0.06340088795287016,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.59348057166235,
+          -3.2323839648281245
+        ],
+        "way": 194005013,
+        "referenceLL": [
+          40.59348091595517,
+          -3.2323845616333498
+        ]
+      },
+      "corridor": {
+        "samples": 229,
+        "metres": 11427.696330212126,
+        "mean": 0.6119354697888607,
+        "p95": 0.05659620741819535,
+        "max": 20.250949553175708,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "chamartin",
+      "b": "mora",
+      "from": "Chamartín",
+      "to": "Fuente de la Mora",
+      "type": "OSM",
+      "length": 2923.569204263198,
+      "samples": 55,
+      "metres": 2725.3611226182375,
+      "mean": 1.6742819702507499,
+      "p95": 0.347628884103363,
+      "max": 70.18809415824191,
+      "within50": 0.9818181818181818,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.47212895691424,
+          -3.682187729636728
+        ],
+        "way": 201080288,
+        "referenceLL": [
+          40.4726634,
+          -3.6817467
+        ]
+      },
+      "corridor": {
+        "samples": 55,
+        "metres": 2725.3611226182375,
+        "mean": 0.16558200900244144,
+        "p95": 0.347628884103363,
+        "max": 5.714105823019364,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-7",
+        "C-8b",
+        "C-8a"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "mora",
+      "b": "sanfer",
+      "from": "Fuente de la Mora",
+      "to": "San Fernando de Henares",
+      "type": "OSM",
+      "length": 13282.370333303648,
+      "samples": 262,
+      "metres": 13082.635441073588,
+      "mean": 0.004595417260190113,
+      "p95": 0.019472108368793678,
+      "max": 0.33888904460762737,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.48425903704248,
+          -3.65872402671377
+        ],
+        "way": 355347531,
+        "referenceLL": [
+          40.48426198720932,
+          -3.658723022375912
+        ]
+      },
+      "corridor": {
+        "samples": 262,
+        "metres": 13082.635441073588,
+        "mean": 0.004595417260190113,
+        "p95": 0.019472108368793678,
+        "max": 0.33888904460762737,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-1",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "sanfer",
+      "b": "torrejon",
+      "from": "San Fernando de Henares",
+      "to": "Torrejón de Ardoz",
+      "type": "OSM",
+      "length": 4787.288305990628,
+      "samples": 92,
+      "metres": 4587.817959907686,
+      "mean": 0.0012015055996210042,
+      "p95": 0.004853255583862211,
+      "max": 0.03903985804727486,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.4543631387727,
+          -3.481084762986598
+        ],
+        "way": 1073109881,
+        "referenceLL": [
+          40.45436347662489,
+          -3.4810848884060164
+        ]
+      },
+      "corridor": {
+        "samples": 92,
+        "metres": 4587.817959907686,
+        "mean": 0.0012015055996210042,
+        "p95": 0.004853255583862211,
+        "max": 0.03903985804727486,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "torrejon",
+      "b": "sotoh",
+      "from": "Torrejón de Ardoz",
+      "to": "Soto del Henares",
+      "type": "OSM",
+      "length": 3423.671084818415,
+      "samples": 65,
+      "metres": 3225.197398741983,
+      "mean": 0.0024729925155223455,
+      "p95": 0.015522192329156474,
+      "max": 0.04083097474024973,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.455197991718364,
+          -3.47726202721019
+        ],
+        "way": 141626596,
+        "referenceLL": [
+          40.455198344553814,
+          -3.4772621607624012
+        ]
+      },
+      "corridor": {
+        "samples": 65,
+        "metres": 3225.197398741983,
+        "mean": 0.0024729925155223455,
+        "p95": 0.015522192329156474,
+        "max": 0.04083097474024973,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "sotoh",
+      "b": "garena",
+      "from": "Soto del Henares",
+      "to": "La Garena",
+      "type": "OSM",
+      "length": 4509.530026951067,
+      "samples": 87,
+      "metres": 4311.3089268653,
+      "mean": 0.04575652672914449,
+      "p95": 0.0023316219590802044,
+      "max": 3.9536211770082206,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.46456970626565,
+          -3.4401800708164947
+        ],
+        "way": 841402944,
+        "referenceLL": [
+          40.464602265382396,
+          -3.4401988312064056
+        ]
+      },
+      "corridor": {
+        "samples": 87,
+        "metres": 4311.3089268653,
+        "mean": 0.04575652672914449,
+        "p95": 0.0023316219590802044,
+        "max": 3.9536211770082206,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "garena",
+      "b": "alcala",
+      "from": "La Garena",
+      "to": "Alcalá de Henares",
+      "type": "OSM",
+      "length": 2478.404272451123,
+      "samples": 46,
+      "metres": 2280.1319306550317,
+      "mean": 0.0020173788802476445,
+      "p95": 0.01569919322268358,
+      "max": 0.04392848141119109,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.488323760416364,
+          -3.36906275927892
+        ],
+        "way": 215655198,
+        "referenceLL": [
+          40.488323398715764,
+          -3.36906255064756
+        ]
+      },
+      "corridor": {
+        "samples": 46,
+        "metres": 2280.1319306550317,
+        "mean": 0.0020173788802476445,
+        "p95": 0.01569919322268358,
+        "max": 0.04392848141119109,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "alcala",
+      "b": "alcalau",
+      "from": "Alcalá de Henares",
+      "to": "Alcalá de Henares-Universidad",
+      "type": "OSM",
+      "length": 3245.9396688130655,
+      "samples": 61,
+      "metres": 3046.1895353476457,
+      "mean": 0.002077693217508953,
+      "p95": 0.004297823018392579,
+      "max": 0.08246981418250995,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.49141167343991,
+          -3.3596138729529303
+        ],
+        "way": 215655186,
+        "referenceLL": [
+          40.491410993035,
+          -3.3596134853686803
+        ]
+      },
+      "corridor": {
+        "samples": 61,
+        "metres": 3046.1895353476457,
+        "mean": 0.002077693217508953,
+        "p95": 0.004297823018392579,
+        "max": 0.08246981418250995,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "alcalau",
+      "b": "meco",
+      "from": "Alcalá de Henares-Universidad",
+      "to": "Meco",
+      "type": "OSM",
+      "length": 4509.756252527036,
+      "samples": 87,
+      "metres": 4311.525208459914,
+      "mean": 0.15029740199357092,
+      "p95": 0.3457916006570172,
+      "max": 4.872140216959589,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.50621817619413,
+          -3.3342918493299942
+        ],
+        "way": 194005015,
+        "referenceLL": [
+          40.50618792155013,
+          -3.334250231210548
+        ]
+      },
+      "corridor": {
+        "samples": 87,
+        "metres": 4311.525208459914,
+        "mean": 0.15029740199357092,
+        "p95": 0.3457916006570172,
+        "max": 4.872140216959589,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "meco",
+      "b": "azuqueca",
+      "from": "Meco",
+      "to": "Azuqueca",
+      "type": "OSM",
+      "length": 4080.6103040982016,
+      "samples": 78,
+      "metres": 3881.556142922673,
+      "mean": 0.00005134203566778013,
+      "p95": 0.0000055336347537814455,
+      "max": 0.002249068528562934,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.55828501986426,
+          -3.2686594690520896
+        ],
+        "way": 841402937,
+        "referenceLL": [
+          40.55828503380174,
+          -3.268659488299564
+        ]
+      },
+      "corridor": {
+        "samples": 78,
+        "metres": 3881.556142922673,
+        "mean": 0.00005134203566778013,
+        "p95": 0.0000055336347537814455,
+        "max": 0.002249068528562934,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    },
+    {
+      "scene": "Propuesta completa incluida",
+      "line": "CIVIS",
+      "a": "azuqueca",
+      "b": "guadalajara",
+      "from": "Azuqueca",
+      "to": "Guadalajara",
+      "type": "OSM",
+      "length": 11627.306746460396,
+      "samples": 229,
+      "metres": 11427.696330212126,
+      "mean": 0.00545641240341877,
+      "p95": 0.03416708058053276,
+      "max": 0.06340088795287016,
+      "within50": 1,
+      "within100": 1,
+      "worst": {
+        "ll": [
+          40.59348057166235,
+          -3.2323839648281245
+        ],
+        "way": 194005013,
+        "referenceLL": [
+          40.59348091595517,
+          -3.2323845616333498
+        ]
+      },
+      "corridor": {
+        "samples": 229,
+        "metres": 11427.696330212126,
+        "mean": 0.6119354697888607,
+        "p95": 0.05659620741819535,
+        "max": 20.250949553175708,
+        "within50": 1,
+        "within100": 1
+      },
+      "alternativeRefs": [
+        "C-2",
+        "C-8b",
+        "C-8a",
+        "C-2 (CIVIS)"
+      ],
+      "referenceUnderConstruction": false,
+      "diagnosis": "",
+      "status": "Alineado"
+    }
+  ]
+}

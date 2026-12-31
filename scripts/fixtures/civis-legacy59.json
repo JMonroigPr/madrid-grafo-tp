@@ -1,0 +1,58 @@
+{
+  "route": {
+    "id": "CIVIS",
+    "name": "Chamartín – Guadalajara (vía contorno)",
+    "color": "#D43EC6",
+    "group": "CIVIS",
+    "nodeIds": [
+      "chamartin",
+      "mora",
+      "torrejon",
+      "sotoh",
+      "garena",
+      "alcala",
+      "alcalau",
+      "meco",
+      "azuqueca",
+      "guadalajara"
+    ],
+    "stops": [
+      "chamartin",
+      "mora",
+      "torrejon",
+      "sotoh",
+      "garena",
+      "alcala",
+      "alcalau",
+      "meco",
+      "azuqueca",
+      "guadalajara"
+    ]
+  },
+  "edge": {
+    "id": "mora~torrejon",
+    "a": "mora",
+    "b": "torrejon",
+    "handles": [],
+    "mode": "octi",
+    "corner": "diag",
+    "radius": 8,
+    "routes": [
+      "CIVIS"
+    ],
+    "railHandles": [
+      [
+        1005,
+        581
+      ],
+      [
+        1120,
+        696
+      ],
+      [
+        1140,
+        716
+      ]
+    ]
+  }
+}

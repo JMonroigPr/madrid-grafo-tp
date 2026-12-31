@@ -1,0 +1,247 @@
+{
+  "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "catalogue": "https://data.renfe.com/dataset/horarios-cercanias/resource/6f1523c6-a9e3-48e3-9ace-bb107a762be6",
+  "license": "Renfe Operadora · CC BY 4.0",
+  "sha256": "d1a32bfe5cdab93bfee442c8c32c91341056a20d285f2a8b337f4e112831fcd3",
+  "routes": [
+    "10T0105C2c",
+    "10T0106C2c"
+  ],
+  "trips": 44,
+  "patterns": [
+    {
+      "route": {
+        "route_id": "10T0105C2c",
+        "route_short_name": "C2c",
+        "route_long_name": "Guadalajara                             -Chamartín - Clara Campoamor",
+        "route_type": "2",
+        "route_color": "00943D",
+        "route_text_color": "FFFFFF"
+      },
+      "stops": [
+        {
+          "id": "70200",
+          "name": "Guadalajara"
+        },
+        {
+          "id": "70105",
+          "name": "Azuqueca"
+        },
+        {
+          "id": "70104",
+          "name": "Meco"
+        },
+        {
+          "id": "70107",
+          "name": "Alcalá de Henares-Universidad"
+        },
+        {
+          "id": "70103",
+          "name": "Alcalá de Henares"
+        },
+        {
+          "id": "70102",
+          "name": "Torrejón de Ardoz"
+        },
+        {
+          "id": "70101",
+          "name": "San Fernando de Henares"
+        },
+        {
+          "id": "98003",
+          "name": "Fuente de la Mora"
+        },
+        {
+          "id": "17000",
+          "name": "Madrid-Chamartín-Clara Campoamor"
+        }
+      ],
+      "trips": 22,
+      "example": [
+        {
+          "id": "70200",
+          "seq": 1,
+          "arrival": "06:33:00",
+          "departure": "06:33:00"
+        },
+        {
+          "id": "70105",
+          "seq": 2,
+          "arrival": "06:41:00",
+          "departure": "06:41:00"
+        },
+        {
+          "id": "70104",
+          "seq": 3,
+          "arrival": "06:45:00",
+          "departure": "06:45:00"
+        },
+        {
+          "id": "70107",
+          "seq": 4,
+          "arrival": "06:49:00",
+          "departure": "06:49:00"
+        },
+        {
+          "id": "70103",
+          "seq": 5,
+          "arrival": "06:55:00",
+          "departure": "06:56:00"
+        },
+        {
+          "id": "70102",
+          "seq": 6,
+          "arrival": "07:04:00",
+          "departure": "07:04:00"
+        },
+        {
+          "id": "70101",
+          "seq": 7,
+          "arrival": "07:10:00",
+          "departure": "07:10:00"
+        },
+        {
+          "id": "98003",
+          "seq": 8,
+          "arrival": "07:23:00",
+          "departure": "07:23:00"
+        },
+        {
+          "id": "17000",
+          "seq": 9,
+          "arrival": "07:30:00",
+          "departure": "07:30:00"
+        }
+      ],
+      "calendar": {
+        "service_id": "1075L",
+        "monday": "1",
+        "tuesday": "0",
+        "wednesday": "0",
+        "thursday": "0",
+        "friday": "0",
+        "saturday": "0",
+        "sunday": "0",
+        "start_date": "20270111",
+        "end_date": "20270111"
+      }
+    },
+    {
+      "route": {
+        "route_id": "10T0106C2c",
+        "route_short_name": "C2c",
+        "route_long_name": "Chamartín - Clara Campoamor             -Guadalajara",
+        "route_type": "2",
+        "route_color": "00943D",
+        "route_text_color": "FFFFFF"
+      },
+      "stops": [
+        {
+          "id": "17000",
+          "name": "Madrid-Chamartín-Clara Campoamor"
+        },
+        {
+          "id": "98003",
+          "name": "Fuente de la Mora"
+        },
+        {
+          "id": "70101",
+          "name": "San Fernando de Henares"
+        },
+        {
+          "id": "70102",
+          "name": "Torrejón de Ardoz"
+        },
+        {
+          "id": "70103",
+          "name": "Alcalá de Henares"
+        },
+        {
+          "id": "70107",
+          "name": "Alcalá de Henares-Universidad"
+        },
+        {
+          "id": "70104",
+          "name": "Meco"
+        },
+        {
+          "id": "70105",
+          "name": "Azuqueca"
+        },
+        {
+          "id": "70200",
+          "name": "Guadalajara"
+        }
+      ],
+      "trips": 22,
+      "example": [
+        {
+          "id": "17000",
+          "seq": 1,
+          "arrival": "14:15:00",
+          "departure": "14:15:00"
+        },
+        {
+          "id": "98003",
+          "seq": 2,
+          "arrival": "14:20:00",
+          "departure": "14:20:00"
+        },
+        {
+          "id": "70101",
+          "seq": 3,
+          "arrival": "14:32:00",
+          "departure": "14:32:00"
+        },
+        {
+          "id": "70102",
+          "seq": 4,
+          "arrival": "14:38:00",
+          "departure": "14:38:00"
+        },
+        {
+          "id": "70103",
+          "seq": 5,
+          "arrival": "14:49:00",
+          "departure": "14:50:00"
+        },
+        {
+          "id": "70107",
+          "seq": 6,
+          "arrival": "14:52:00",
+          "departure": "14:52:00"
+        },
+        {
+          "id": "70104",
+          "seq": 7,
+          "arrival": "14:56:00",
+          "departure": "14:56:00"
+        },
+        {
+          "id": "70105",
+          "seq": 8,
+          "arrival": "15:01:00",
+          "departure": "15:01:00"
+        },
+        {
+          "id": "70200",
+          "seq": 9,
+          "arrival": "15:12:00",
+          "departure": "15:12:00"
+        }
+      ],
+      "calendar": {
+        "service_id": "1075L",
+        "monday": "1",
+        "tuesday": "0",
+        "wednesday": "0",
+        "thursday": "0",
+        "friday": "0",
+        "saturday": "0",
+        "sunday": "0",
+        "start_date": "20270111",
+        "end_date": "20270111"
+      }
+    }
+  ]
+}
