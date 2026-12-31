@@ -66,3 +66,7 @@ Revisión en una dirección de despliegue aislada: inspector, búsqueda, apertur
 Verificación adicional de inclusión en cálculos: importación de un proyecto sintético con L11 norte/sur, estación intermedia de L9 y línea nueva. Se verificaron exclusiones independientes, mapa idéntico tras cambiar solo la inclusión, ampliación sur oculta e incluida, resultados de Analizar y Planificar, deshacer y recuperación tras recargar. Una modificación de frecuencia de L11 persistió usando el modelo derivado. El proyecto de prueba se abrió únicamente en el dominio aislado del despliegue.
 
 Quedan para fases posteriores los objetos persistentes de actuación, recorridos guiados, paneles redimensionables y ampliaciones del análisis y la publicación.
+
+### Corrección de horarios en comparaciones (53)
+
+La comparación conserva la fase del servicio existente en ambos sentidos al ampliar una cabecera. Los tramos nuevos se añaden alrededor del horario base sin reprogramar las estaciones existentes. Se mantienen los tiempos de referencia de Cercanías en tramos comunes. No se modifican proyectos ni datos guardados. Regresión Colombia–Santiago Bernabéu: 15,289984 minutos en ambas redes; prueba inversa y ampliaciones en ambos extremos.

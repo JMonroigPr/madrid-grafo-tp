@@ -589,7 +589,7 @@ function accessibilityRow49(id,actual,proposed,origin){
  return {id,actual:a,proposed:b,savings,reduction,changesActual:transfers49(actual,origin,id),changesProposed:transfers49(proposed,origin,id),status}
 }
 function compareAccessibility49(scene,settings,engine){
- const models=comparisonModels49(scene),actual=engine(scene,settings,models.actual),proposed=engine(scene,settings,models.proposed)
+ const models=comparisonModels49(scene),config={...settings,timingReference49:models.actual},actual=engine(scene,config,models.actual),proposed=engine(scene,config,models.proposed)
  const ids=[...new Set([...actual.routes,...proposed.routes].flatMap(r=>r.stops))]
  const rows=ids.map(id=>accessibilityRow49(id,actual,proposed,settings.origin))
  const common=rows.filter(r=>r.id!==settings.origin&&r.savings!==null),sum=common.reduce((n,r)=>n+r.savings,0)
@@ -2562,13 +2562,35 @@ function simulateModel49(s,config,fast=false,m=s.model){
  for(let k=1;k<order.length;k++){
  const a=order[k-1],b=order[k]
  const guess=60*60*intervals.slice(Math.min(a.j,b.j),Math.max(a.j,b.j)).reduce((x,y)=>x+y,0)/op.speed
- const ref=medians&&!r.proposal&&!r.metro?samples.get((r.id==='C8s'?'C8a':r.id)+'|'+a.id+'|'+b.id):null
+ const referenceRoute=config.timingReference49?.routes.find(t=>t.id===r.id)
+ const referenceNodes=referenceRoute?.nodeIds.filter(id=>!m.nodes[id]?.junction)||[]
+ const ai=referenceNodes.indexOf(a.id),bi=referenceNodes.indexOf(b.id)
+ const existingPair=referenceRoute&&ai>=0&&bi>=0&&Math.abs(ai-bi)===Math.abs(a.j-b.j)&&referenceNodes.slice(Math.min(ai,bi),Math.max(ai,bi)+1).join('|')===nodes.slice(Math.min(a.j,b.j),Math.max(a.j,b.j)+1).join('|')
+ const ref=medians&&!r.metro&&(!r.proposal||existingPair)?samples.get((r.id==='C8s'?'C8a':r.id)+'|'+a.id+'|'+b.id):null
  segmentsTotal++;if(ref)matched++
  const time=ref||guess
  segments.push({a:a.id,b:b.id,time,offset})
  offset+=time
  }
  if(!isFinite(offset))continue
+ // Keep the existing service's phase in each direction. New terminal sections
+ // depart earlier/later around that anchor rather than resetting every train.
+ let phase=0
+ const reference=config.timingReference49?.routes.find(t=>t.id===r.id)
+ if(reference){
+ const refOrder=reference.nodeIds.filter(id=>!config.timingReference49.nodes[id]?.junction&&reference.stops.includes(id))
+ if(rev)refOrder.reverse()
+ const anchor=refOrder.find(id=>segments.some(e=>e.a===id))
+ if(anchor){
+ let referenceOffset=0
+ for(let j=1;j<refOrder.length&&refOrder[j-1]!==anchor;j++){
+ const a=refOrder[j-1],b=refOrder[j],ids=reference.nodeIds,ai=ids.indexOf(a),bi=ids.indexOf(b),path=ids.slice(Math.min(ai,bi),Math.max(ai,bi)+1).filter(id=>!config.timingReference49.nodes[id]?.junction)
+ const distance=path.slice(1).reduce((sum,id,i)=>sum+km(coord44(path[i],config.timingReference49),coord44(id,config.timingReference49))*1.15,0)
+ referenceOffset+=(medians&&!reference.proposal&&!reference.metro?samples.get((reference.id==='C8s'?'C8a':reference.id)+'|'+a+'|'+b):0)||3600*distance/op.speed
+ }
+ phase=referenceOffset-segments.find(e=>e.a===anchor).offset
+ }
+ }
  for(let k=0;k<segments.length;k++){
  const {a,offset:o}=segments[k]
  if(!adj.has(a))adj.set(a,[])
@@ -2576,7 +2598,7 @@ function simulateModel49(s,config,fast=false,m=s.model){
  for(let j=0;j<(loop?segments.length-1:segments.length-k);j++){
  const e=segments[(k+j)%segments.length]
  duration+=e.time
- adj.get(a).push({to:e.b,r,h,duration,first:sec(op.start)+o,last:sec(op.end)+o})
+ adj.get(a).push({to:e.b,r,h,duration,first:sec(op.start)+o+phase,last:sec(op.end)+o+phase})
  }
  }
  }
