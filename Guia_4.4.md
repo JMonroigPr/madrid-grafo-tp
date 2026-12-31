@@ -91,3 +91,5 @@ Las herramientas anteriores permanecen en **Análisis avanzado**: **Analizar** m
 - El inspector de línea tiene **Resumen / Paradas / Geometría**. Paradas y orden cambia la secuencia del servicio. Geometría permite buscar un par de estaciones y editar puntos intermedios sin tapar el mapa.
 - En geografía y publicación, los tramos rectos sin geometría de referencia usan puntos; las propuestas y discontinuos configurados usan guiones. Consulta la fuente del tramo y la leyenda en Capas.
 
+
+La comparación y el análisis avanzado conservan el mismo horario de referencia de la red existente al añadir ampliaciones. Una estación intermedia reparte el tiempo del intervalo original entre los nuevos subtramos; el modelo no añade por defecto un tiempo de parada adicional. Los tiempos siguen siendo estimaciones.

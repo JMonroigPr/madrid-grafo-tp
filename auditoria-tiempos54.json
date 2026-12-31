@@ -1,0 +1,130 @@
+{
+  "scope": "344 estaciones existentes del modelo incluido en el editor; propuestas incluidas y ampliaciones sintéticas de todas las líneas abiertas. No lee ni escribe proyectos del navegador.",
+  "toleranceMinutes": 1e-8,
+  "walking": "Mismos enlaces peatonales del modelo en ambas redes",
+  "cases": [
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "08:00",
+      "peak": true,
+      "medians": false,
+      "network": "all",
+      "transfer": 5,
+      "pairs": 117992,
+      "violations": 0
+    },
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "13:17",
+      "peak": false,
+      "medians": false,
+      "network": "all",
+      "transfer": 5,
+      "pairs": 117992,
+      "violations": 0
+    },
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "08:00",
+      "peak": true,
+      "medians": true,
+      "network": "rail",
+      "transfer": 5,
+      "pairs": 9120,
+      "violations": 0
+    },
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "13:17",
+      "peak": false,
+      "medians": true,
+      "network": "rail",
+      "transfer": 2,
+      "pairs": 9120,
+      "violations": 0
+    },
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "23:20",
+      "peak": false,
+      "medians": false,
+      "network": "metro",
+      "transfer": 5,
+      "pairs": 75900,
+      "violations": 0
+    },
+    {
+      "fixture": "propuestas incluidas",
+      "hour": "05:30",
+      "peak": true,
+      "medians": false,
+      "network": "metro",
+      "transfer": 0,
+      "pairs": 75900,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "08:00",
+      "peak": true,
+      "medians": false,
+      "network": "all",
+      "transfer": 5,
+      "pairs": 117992,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "13:17",
+      "peak": false,
+      "medians": false,
+      "network": "all",
+      "transfer": 5,
+      "pairs": 117992,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "08:00",
+      "peak": true,
+      "medians": true,
+      "network": "rail",
+      "transfer": 5,
+      "pairs": 9120,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "13:17",
+      "peak": false,
+      "medians": true,
+      "network": "rail",
+      "transfer": 2,
+      "pairs": 9120,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "23:20",
+      "peak": false,
+      "medians": false,
+      "network": "metro",
+      "transfer": 5,
+      "pairs": 75900,
+      "violations": 0
+    },
+    {
+      "fixture": "ampliaciones en ambos extremos de todas las líneas abiertas",
+      "hour": "05:30",
+      "peak": true,
+      "medians": false,
+      "network": "metro",
+      "transfer": 0,
+      "pairs": 75900,
+      "violations": 0
+    }
+  ],
+  "violations": [],
+  "unchangedJourneys": 661482,
+  "checkedPairs": 812048
+}

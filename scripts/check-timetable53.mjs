@@ -21,10 +21,13 @@ for(const [origin,dest] of [['metro139','metro179'],['metro179','metro139'],['nm
 const config={...settings,origin},scene={model:alt,visible:[]},a=simulateModel49(scene,config,true,base),b=simulateModel49(scene,config,true,alt);
 assert.ok(Number.isFinite(a.minutes(dest)));assert.ok(Math.abs(a.minutes(dest)-b.minutes(dest))<1e-9,origin+' → '+dest);
 assert.deepEqual(journey49(a,origin,dest),journey49(b,origin,dest));
+const {timingReference49,...implicit}=config;const advanced=simulateModel49(scene,implicit,true,alt);assert.ok(Math.abs(a.minutes(dest)-advanced.minutes(dest))<1e-9,'Advanced analysis must share the same service clock: '+origin+' → '+dest);
 console.log(origin+' → '+dest+': '+a.minutes(dest).toFixed(6)+' = '+b.minutes(dest).toFixed(6));
 }
 assert.equal(JSON.stringify(alt),before,'No mutation of saved project');
 const scene={model:alt,visible:[]},result=compareAccessibility49(scene,settings,(s,c,m)=>simulateModel49(s,c,true,m));
 const row=result.rows.find(r=>r.id==='metro179');assert.ok(Math.abs(row.savings)<1e-9);assert.equal(row.status,'Sin cambio');
+const boundary=clone(base);boundary.routes=[{...boundary.routes.find(r=>r.id==='L10'),nodeIds:['nm','metro179'],stops:['nm','metro179']}];boundary.ops4={L10:{start:'08:00'}};rebuild(boundary);
+const nearDeparture=simulateModel49({model:boundary,visible:[]},{...settings,timingReference49:boundary,origin:'nm',hour:'08:00:0.000000001'},true,boundary);assert.ok(nearDeparture.minutes('metro179')<2,'Numerical noise cannot miss a train at the same departure');
 console.log('OK: Colombia–Santiago Bernabéu, ambos sentidos, ampliaciones en ambos extremos, comparación y proyecto intacto');
 `,{assert,console});

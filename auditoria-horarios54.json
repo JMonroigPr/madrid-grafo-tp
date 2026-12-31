@@ -1,0 +1,66 @@
+{
+  "scope": "Duración y primera/última salida de los arcos de servicio existentes, con ampliaciones en ambos extremos e inserciones intermedias simultáneas; punta/valle y medianas de Cercanías. No modifica proyectos.",
+  "toleranceMinutes": 1e-8,
+  "walking": "Mismos enlaces peatonales del modelo en ambas redes",
+  "cases": [
+    {
+      "insertionSide": "first",
+      "medians": false,
+      "peak": false,
+      "checked": 11258,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "first",
+      "medians": false,
+      "peak": true,
+      "checked": 11258,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "first",
+      "medians": true,
+      "peak": false,
+      "checked": 11258,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "first",
+      "medians": true,
+      "peak": true,
+      "checked": 11258,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "last",
+      "medians": false,
+      "peak": false,
+      "checked": 11474,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "last",
+      "medians": false,
+      "peak": true,
+      "checked": 11474,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "last",
+      "medians": true,
+      "peak": false,
+      "checked": 11474,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    },
+    {
+      "insertionSide": "last",
+      "medians": true,
+      "peak": true,
+      "checked": 11474,
+      "maxClockDriftSeconds": 3.637978807091713e-12
+    }
+  ],
+  "violations": [],
+  "unchangedJourneys": 0,
+  "checkedPairs": 0
+}

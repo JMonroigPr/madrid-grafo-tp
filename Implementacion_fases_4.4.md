@@ -70,3 +70,13 @@ Quedan para fases posteriores los objetos persistentes de actuación, recorridos
 ### Corrección de horarios en comparaciones (53)
 
 La comparación conserva la fase del servicio existente en ambos sentidos al ampliar una cabecera. Los tramos nuevos se añaden alrededor del horario base sin reprogramar las estaciones existentes. Se mantienen los tiempos de referencia de Cercanías en tramos comunes. No se modifican proyectos ni datos guardados. Regresión Colombia–Santiago Bernabéu: 15,289984 minutos en ambas redes; prueba inversa y ampliaciones en ambos extremos.
+
+### Auditoría de tiempos en toda la red (54)
+
+Se revisan todos los pares origen–destino de la red incluida, con propuestas y con ampliaciones sintéticas en los dos extremos de todas las líneas abiertas, en punta/valle, con medianas de Cercanías y cerca de la apertura/cierre. Se comparan los nodos y paradas intermedias, coordenadas y parámetros operativos de cada itinerario.
+
+La auditoría detectó y corrigió dos casos adicionales: el motor avanzado no recibía el reloj común; la inserción de una estación podía desplazar las esperas posteriores. El motor usa ahora la misma referencia por defecto en todas las vistas y reparte el tiempo del intervalo existente entre las nuevas estaciones intermedias, sin inventar cambios de velocidad o parada. No cambia la distancia usada en las métricas de oferta ni añade penalizaciones de parada no configuradas.
+
+Las pruebas contrastan también la primera/última salida y duración de cada arco de servicio existente con ampliaciones e inserciones simultáneas. Proyectos, propuestas, visibilidad, inclusión y accesos manuales se conservan. Auditoría exhaustiva: `node --run test:network-times`. Regresiones rápidas: `node --run test`.
+
+Se comprueban además inserciones en el inicio y cierre de las líneas circulares (L6/L12). Se corrige el seguimiento de la estación repetida al cerrar el bucle y se ignoran errores de acumulación menores de 0,1 microsegundos al alcanzar exactamente una salida, evitando perder un tren por redondeo numérico.

@@ -1,0 +1,20 @@
+{
+  "scope": "344 estaciones existentes del modelo incluido en el editor; propuestas incluidas y ampliaciones sintéticas de todas las líneas abiertas. No lee ni escribe proyectos del navegador.",
+  "toleranceMinutes": 1e-8,
+  "walking": "Mismos enlaces peatonales del modelo en ambas redes",
+  "cases": [
+    {
+      "fixture": "estación intermedia en L9",
+      "hour": "08:00",
+      "peak": true,
+      "medians": false,
+      "network": "metro",
+      "transfer": 5,
+      "pairs": 825,
+      "violations": 0
+    }
+  ],
+  "violations": [],
+  "unchangedJourneys": 822,
+  "checkedPairs": 825
+}
