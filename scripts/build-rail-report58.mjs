@@ -30,5 +30,5 @@ Fuente: [OpenRailwayMap](https://www.openrailwaymap.org/) y [© OpenStreetMap co
 
 Reproducción: scripts/build-rail-reference58.mjs (extracción en caché), scripts/audit-railways58.mjs, scripts/build-rail-report58.mjs y scripts/check-rail-reference58.mjs.
 `);
-const template=fs.readFileSync('scripts/rail-viewer57.template.html','utf8');fs.writeFileSync('Revision_trazados58.html',template.replace('/* DATA57 */',JSON.stringify(viewer).replaceAll('<','\\u003c')));
+const template=fs.readFileSync('scripts/rail-viewer57.template.html','utf8');fs.writeFileSync('Revision_trazados58.html',template.replaceAll('Auditoria_recorridos57.md','Revision_trazados58.md').replaceAll('Auditoria_recorridos57.csv','Auditoria_recorridos58.csv').replace('/* DATA57 */',JSON.stringify(viewer).replaceAll('<','\\u003c')));
 console.log('Informe y visor posterior generados: 16 tramos de Red actual, 19 con propuestas');

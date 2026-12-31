@@ -14,6 +14,7 @@ for (const [source, target] of [
   ['population-density56.json','population-density56.json'],
   ['roads56.json','roads56.json'],
   ['Revision_trazados58.html','Revision_trazados58.html'],
+  ['Revision_trazados58.md','Revision_trazados58.md'],
   ['Auditoria_recorridos58.csv','Auditoria_recorridos58.csv'],
   ['rail-reference58.json','rail-reference58.json'],
 ]) {

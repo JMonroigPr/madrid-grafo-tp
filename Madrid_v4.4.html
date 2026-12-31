@@ -3577,7 +3577,7 @@ function draw44(){
  const scale=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(k=>k*10/z<100).at(-1)||.01
  $('scale44').innerHTML='N ↑ · '+(scale<1?scale*1000+' m':scale+' km')+'<i style="width:'+scale*10/z+'px"></i>'
  $('zoomNum').textContent=Math.round(100*500/v.w)+'%'
- $('info44').textContent=geoEdit44?'Recorrido · Pulsa para añadir puntos; arrastra los cuadrados para moverlos':placing?'Pulsa el mapa para crear la estación':tool44==='move'?'Pulsa la nueva ubicación o arrastra la estación':tool44==='measure'?fmt44(km44(measure44))+' · Pulsa para añadir puntos':(shapes?'CRTM · Puntos: aproximado · Guiones: propuesta / estilo':'Rectas entre estaciones')+(missing?' · '+missing+' tramos sin ubicación':'')
+ $('info44').textContent=geoEdit44?'Recorrido · Pulsa para añadir puntos; arrastra los cuadrados para moverlos':placing?'Pulsa el mapa para crear la estación':tool44==='move'?'Pulsa la nueva ubicación o arrastra la estación':tool44==='measure'?fmt44(km44(measure44))+' · Pulsa para añadir puntos':(shapes?'CRTM / OSM · Puntos: aproximado · Guiones: propuesta / estilo':'Rectas entre estaciones')+(missing?' · '+missing+' tramos sin ubicación':'')
 }
 function setTool44(t){
  if(geoEdit44&&t!=='path'){geoEdit44=null;showToast('Edición del recorrido cancelada')}
