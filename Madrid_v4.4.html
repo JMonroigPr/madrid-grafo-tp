@@ -618,11 +618,15 @@ function accessibilityRows49(comparison,scene,settings,name){
 // Pure routing functions, embedded in the standalone editor by build-pedestrian.
 function pedestrianGraph51(data){
  if(data?.schema!==1||!Array.isArray(data.nodes)||!Array.isArray(data.edges))throw Error('Formato de red peatonal no compatible');
- const adjacency=Array.from(data.nodes,()=>[]),byId=new Map();
- data.nodes.forEach((n,i)=>{if(!Array.isArray(n)||n.length<3||!n.every(Number.isFinite))throw Error('Coordenadas peatonales inválidas');byId.set(String(n[0]),i)});
- data.edges.forEach(([a,b,time,direction=0],edge)=>{if(!Number.isInteger(a)||!Number.isInteger(b)||!adjacency[a]||!adjacency[b]||!Number.isFinite(time)||time<=0)throw Error('Arista peatonal inválida');adjacency[a].push({to:b,time,edge});if(!direction)adjacency[b].push({to:a,time,edge})});
- return {data,adjacency,byId,cache:new Map()};
+ const offsets=new Uint32Array(data.nodes.length+1),byId=new Map();
+ data.nodes.forEach((n,i)=>{if(!Array.isArray(n)||n.length<3||!n.every(Number.isFinite))throw Error('Coordenadas peatonales inválidas');byId.set(n[0],i)});
+ let count=0;data.edges.forEach(([a,b,time,direction=0])=>{if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>=data.nodes.length||b>=data.nodes.length||!Number.isFinite(time)||time<=0)throw Error('Arista peatonal inválida');offsets[a+1]++;count++;if(!direction){offsets[b+1]++;count++}});
+ for(let i=1;i<offsets.length;i++)offsets[i]+=offsets[i-1];
+ const targets=new Uint32Array(count),weights=new Float64Array(count),edgeIds=new Uint32Array(count),cursor=offsets.slice();
+ data.edges.forEach(([a,b,time,direction=0],edge)=>{let i=cursor[a]++;targets[i]=b;weights[i]=time;edgeIds[i]=edge;if(!direction){i=cursor[b]++;targets[i]=a;weights[i]=time;edgeIds[i]=edge}});
+ return {data,offsets,targets,weights,edgeIds,byId:{get:id=>byId.get(Number(id))},cache:new Map(),cacheBytes55:0};
 }
+function pedestrianDegree55(graph,node){return Number.isInteger(node)&&node>=0&&node+1<graph.offsets.length?graph.offsets[node+1]-graph.offsets[node]:0}
 function pedestrianAccess51(graph,id,node,ll){
  const explicit=node?.walkAccess51;
  if(Array.isArray(explicit))return explicit.slice(0,32).flatMap(a=>{const index=graph.byId.get(String(a?.osm)),p=index!==undefined?graph.data.nodes[index]:null;return p&&Array.isArray(a.station)&&a.station.length===2&&a.station.every(Number.isFinite)&&ll&&Math.hypot((a.station[0]-ll[0])*111.195,(a.station[1]-ll[1])*84.68)<.04&&Math.hypot(p[1]-(ll[1]+3.7)*846.8,p[2]-(40.42-ll[0])*1111.95)<=20?[{node:index,delay:2,kind:'manual'}]:[]});
@@ -631,26 +635,27 @@ function pedestrianAccess51(graph,id,node,ll){
  let source=Object.hasOwn(graph.data.stations,id)?graph.data.stations[id]:null;
  if(!source&&ll&&(node?.name||node?.alias)){const names=new Set([node.name,node.alias].filter(Boolean).map(normalize)),matches=Object.values(graph.data.stations).filter(s=>names.has(normalize(s.name))&&samePlace(s));if(matches.length===1)source=matches[0]}
  if(!source||!samePlace(source))return [];
- return source.access.filter(a=>graph.adjacency[a.node]?.length&&(a.kind!=='provisional'||node?.allowProvisional52!==false));
+ return source.access.filter(a=>pedestrianDegree55(graph,a.node)&&(a.kind!=='provisional'||node?.allowProvisional52!==false));
 }
 function pedestrianHeap51(){
  const queue=[];return {get length(){return queue.length},push(node,time){let i=queue.length;queue.push([node,time]);while(i){const p=(i-1)>>1;if(queue[p][1]<=time)break;queue[i]=queue[p];i=p}queue[i]=[node,time]},pop(){const head=queue[0],last=queue.pop();if(queue.length){let i=0;while(i*2+1<queue.length){let c=i*2+1;if(c+1<queue.length&&queue[c+1][1]<queue[c][1])c++;if(queue[c][1]>=last[1])break;queue[i]=queue[c];i=c}queue[i]=last}return head}};
 }
 function pedestrianCatchment51(graph,access){
- const key=access.map(a=>a.node+':'+a.delay).sort().join(','),cached=graph.cache.get(key);if(cached)return cached;
+ const key=access.map(a=>a.node+':'+a.delay).sort().join(','),cached=graph.cache.get(key);if(cached){graph.cache.delete(key);graph.cache.set(key,cached);return cached;}
  const times=new Map(),heap=pedestrianHeap51(),limit=15+Math.min(...access.map(a=>a.delay));
- for(const a of access)if(graph.adjacency[a.node]&&Number.isFinite(a.delay)&&a.delay>=0){if(a.delay<(times.get(a.node)??Infinity)){times.set(a.node,a.delay);heap.push(a.node,a.delay)}}
- while(heap.length){const [from,time]=heap.pop();if(time!==times.get(from)||time>limit)continue;for(const edge of graph.adjacency[from]){const next=time+edge.time;if(next<=limit&&next<(times.get(edge.to)??Infinity)){times.set(edge.to,next);heap.push(edge.to,next)}}}
+ for(const a of access)if(pedestrianDegree55(graph,a.node)&&Number.isFinite(a.delay)&&a.delay>=0){if(a.delay<(times.get(a.node)??Infinity)){times.set(a.node,a.delay);heap.push(a.node,a.delay)}}
+ while(heap.length){const [from,time]=heap.pop();if(time!==times.get(from)||time>limit)continue;for(let i=graph.offsets[from];i<graph.offsets[from+1];i++){const to=graph.targets[i],next=time+graph.weights[i];if(next<=limit&&next<(times.get(to)??Infinity)){times.set(to,next);heap.push(to,next)}}}
  // Keep directed edge start labels. Partially reached edges are clipped later.
- const reached=[];for(const [from,time] of times)for(const e of graph.adjacency[from])reached.push({from,to:e.to,edge:e.edge,walk:time,duration:e.time,limit});
- if(graph.cache.size>500)graph.cache.clear();graph.cache.set(key,reached);return reached;
+ const reached=[];for(const [from,time] of times)for(let i=graph.offsets[from];i<graph.offsets[from+1];i++)reached.push({from,to:graph.targets[i],edge:graph.edgeIds[i],walk:time,duration:graph.weights[i],limit});
+ // Bound station catchments; retaining hundreds of object graphs can exhaust a tab.
+ const bytes=reached.length*96;if(bytes<=16777216){while(graph.cacheBytes55+bytes>16777216&&graph.cache.size){const first=graph.cache.keys().next().value;graph.cacheBytes55-=graph.cache.get(first).length*96;graph.cache.delete(first)}graph.cache.set(key,reached);graph.cacheBytes55+=bytes}return reached;
 }
 function pedestrianAreas51(graph,rows,view,stops,origin,model,coordinates,target=null){
  const field=view==='actual'?'actual':'proposed',limits=[60,45,30,15],{areas,missing,used,provisional}=target||{areas:limits.map(minutes=>({minutes,edges:new Map()})),missing:[],used:[],provisional:[]};
  for(const row of rows){const arrival=row.id===origin?0:row[field];if(arrival===null||!Number.isFinite(arrival)||arrival>=60||(row.id!==origin&&!stops.has(row.id)))continue;
  const ll=coordinates(row.id,model),access=pedestrianAccess51(graph,row.id,model.nodes[row.id],ll);if(!access.length){missing.push(row.id);continue}used.push(row.id);if(access.some(a=>a.kind==='provisional'))provisional.push(row.id);
  for(const segment of pedestrianCatchment51(graph,access))for(const area of areas){const remaining=Math.min(segment.limit-segment.walk,area.minutes-arrival-segment.walk);if(remaining<=0)continue;const fraction=Math.min(1,remaining/segment.duration);if(fraction<=0)continue;
- const raw=graph.data.edges[segment.edge],start=raw[0]===segment.from?0:1,end=start===0?fraction:1-fraction,lo=Math.min(start,end),hi=Math.max(start,end),ranges=area.edges.get(segment.edge)||[];ranges.push([lo,hi]);ranges.sort((a,b)=>a[0]-b[0]);const merged=[];for(const range of ranges){const previous=merged.at(-1);if(previous&&range[0]<=previous[1])previous[1]=Math.max(previous[1],range[1]);else merged.push(range)}area.edges.set(segment.edge,merged);
+ const raw=graph.data.edges[segment.edge],start=raw[0]===segment.from?0:1,end=start===0?fraction:1-fraction,lo=Math.min(start,end),hi=Math.max(start,end),ranges=area.edges.get(segment.edge)||[];if(!ranges.length)ranges.push([lo,hi]);else if(start===0){if(ranges[0][0]===0)ranges[0][1]=Math.max(ranges[0][1],hi);else ranges.unshift([lo,hi])}else{const last=ranges.at(-1);if(last[1]===1)last[0]=Math.min(last[0],lo);else ranges.push([lo,hi])}if(ranges.length===2&&ranges[0][1]>=ranges[1][0]){ranges[0][1]=ranges[1][1];ranges.pop()}area.edges.set(segment.edge,ranges);
  }
  }
  return {areas,missing,used,provisional};
@@ -664,6 +669,19 @@ function pedestrianTransfers51(graph,model,id,coordinates,links){
  const labels=new Map();for(const segment of pedestrianCatchment51(graph,access))labels.set(segment.from,Math.min(labels.get(segment.from)??Infinity,segment.walk));
  return candidates.flatMap(to=>{const target=pedestrianAccess51(graph,to,model.nodes[to],coordinates(to,model));let time=Infinity;for(const entrance of target)time=Math.min(time,(labels.get(entrance.node)??Infinity)+entrance.delay);return Number.isFinite(time)?[[to,time]]:[]});
 }
+// Dense endpoint labels replace millions of Map entries during whole-network areas.
+// A reached interval always starts at an edge endpoint, so two maxima are sufficient.
+function pedestrianAreas55(graph,rows,view,stops,origin,model,coordinates,target=null){
+ const field=view==='actual'?'actual':'proposed',result=target||{areas:[60,45,30,15].map(minutes=>({minutes,left:new Float64Array(graph.data.edges.length),right:new Float64Array(graph.data.edges.length)})),missing:[],used:[],provisional:[]};
+ for(const row of rows){const arrival=row.id===origin?0:row[field];if(arrival===null||!Number.isFinite(arrival)||arrival>=60||(row.id!==origin&&!stops.has(row.id)))continue;
+ const access=pedestrianAccess51(graph,row.id,model.nodes[row.id],coordinates(row.id,model));if(!access.length){result.missing.push(row.id);continue}result.used.push(row.id);if(access.some(a=>a.kind==='provisional'))result.provisional.push(row.id);
+ for(const segment of pedestrianCatchment51(graph,access)){
+ const raw=graph.data.edges[segment.edge],fromLeft=raw[0]===segment.from;
+ for(const area of result.areas){const remaining=Math.min(segment.limit-segment.walk,area.minutes-arrival-segment.walk);if(remaining<=0)continue;const fraction=Math.min(1,remaining/segment.duration),side=fromLeft?area.left:area.right;if(fraction>side[segment.edge])side[segment.edge]=fraction}
+ }
+ }return result;
+}
+function pedestrianDenseRanges55(area,index){const a=area.left[index],b=area.right[index];return a+b>=1?[[0,1]]:a>0?(b>0?[[0,a],[1-b,1]]:[[0,a]]):b>0?[[1-b,1]]:[]}
 
 /* PEDESTRIAN51_END */
 function validImport(m){
@@ -3946,18 +3964,22 @@ function initializeAccessibility49(){
 
  const walkSnapshot51=()=>({nodes:Object.fromEntries(Object.entries(scene.model.nodes).map(([id,n])=>[id,{ll44:coord44(id,scene.model)?.slice(0,2),walkAccess51:n.walkAccess51,name:n.name,alias:n.alias,allowProvisional52:state.provisional52!==false}]))});
  const walkKey51=()=>JSON.stringify([state.scene,walkSnapshot51(),walkLinks(scene.model)]);
- let walkRenderTimer51=null,walkRenderToken51=0,walkRenderedBox51='',walkWorker51=null,walkTransfers51=new Map(),walkAccessCounts51={},walkAccessInfo52={},walkPrepKey51='',walkPendingKey51='',walkRequest51=0,walkPendingComparison51=null,walkPickerData51=null,walkBusy51=false;
+ let walkRenderTimer51=null,walkRenderToken51=0,walkRenderedBox51='',walkWorker51=null,walkTransfers51=new Map(),walkAccessCounts51={},walkAccessInfo52={},walkPrepKey51='',walkPendingKey51='',walkRequest51=0,walkPendingComparison51=null,walkPickerData51=null,walkBusy51=false,walkProgress55='',walkRequestedBox55='';
+ const walkSize55=()=>{const svg=$('accessMaps49').querySelector('svg'),scale=Math.min(2,window.devicePixelRatio||1);return {width:Math.min(1536,Math.max(384,Math.ceil((svg?.clientWidth||512)*scale))),height:Math.min(1536,Math.max(384,Math.ceil((svg?.clientHeight||320)*scale)))}};
+ function walkImages55(views){const previous=walkViews51;for(const view of ['actual','proposed']){if(views[view].image instanceof Blob)views[view].image=URL.createObjectURL(views[view].image)}requestAnimationFrame(()=>{for(const view of ['actual','proposed']){const old=previous?.[view]?.image;if(old?.startsWith('blob:')&&old!==views[view].image)URL.revokeObjectURL(old)}});return views}
+ function refreshWalkImages55(){for(const image of $('accessMaps49').querySelectorAll('[data-isochrone51]')){const view=image.closest('[data-map-view49]')?.dataset.mapView49,p=walkViews51?.[view];if(p){image.setAttribute('href',p.image);image.setAttribute('x',p.box.x);image.setAttribute('y',p.box.y);image.setAttribute('width',p.box.w);image.setAttribute('height',p.box.h)}}}
  function loadPedestrian51(){
- if(walkLoading51)return;walkLoading51=true;walkError51='';walkControls51();
+ if(walkLoading51)return;walkLoading51=true;walkError51='';walkProgress55='';walkGraph51=null;walkPrepKey51='';walkPendingKey51='';walkPendingComparison51=null;walkBusy51=false;walkRequestedBox55='';walkControls51();
  if(walkWorker51)walkWorker51.terminate();
- try{walkWorker51=new Worker(new URL('pedestrian-worker51.js',document.baseURI));
+ try{walkWorker51=new Worker(new URL('pedestrian-worker51.js?v=55',document.baseURI));
  walkWorker51.onerror=()=>{walkError51='No se pudo iniciar el cálculo peatonal. Abre el editor publicado o recarga la red.';walkLoading51=false;walkBusy51=false;if(dlg.open)walkControls51()};
  walkWorker51.onmessage=({data})=>{
- if(data.type==='error'){if(data.request!==undefined&&data.request!==walkRequest51)return;walkError51='No se pudo calcular la red peatonal: '+data.message;walkLoading51=false;walkBusy51=false;if(dlg.open)walkControls51();return}
- if(data.type==='loaded'){walkGraph51={timestamp:data.timestamp,coverage:data.coverage};walkLoading51=false;walkPrepKey51='';walkPendingKey51='';if(dlg.open)update(true);return}
- if(data.type==='prepared'){if(data.key!==walkKey51())return;walkAccessCounts51=data.access;walkAccessInfo52=data.accessInfo||{};walkTransfers51=new Map(data.transfers);walkPrepKey51=data.key;walkPendingKey51='';walkPendingComparison51=null;walkComparison51=null;if(dlg.open)update(true);return}
- if(data.type==='areas'){if(data.request!==walkRequest51||walkPendingComparison51!==comparison)return;walkViews51=data.views;walkRenderedBox51=JSON.stringify(data.views.actual.box);walkComparison51=comparison;walkBusy51=false;walkPendingComparison51=null;if(dlg.open){walkControls51();drawMaps()}return}
- if(data.type==='render'){if(data.request!==walkRequest51||data.token!==walkRenderToken51||walkComparison51!==comparison)return;for(const view of ['actual','proposed'])walkViews51[view]={...walkViews51[view],image:data.images[view],box:data.box};walkRenderedBox51=JSON.stringify(data.box);if(dlg.open)drawMaps();return}
+ if(data.type==='progress55'){if((data.phase==='load'&&walkLoading51)||(data.request===walkRequest51&&walkBusy51)){walkProgress55=data.text;if(dlg.open)$('accessWalkStatus51').textContent=data.text}return}
+ if(data.type==='error'){if(data.request!==undefined&&data.request!==walkRequest51)return;walkError51='No se pudo calcular la red peatonal: '+data.message;walkLoading51=false;walkBusy51=false;walkRequestedBox55='';if(dlg.open)walkControls51();return}
+ if(data.type==='loaded'){walkProgress55='';walkGraph51={timestamp:data.timestamp,coverage:data.coverage};walkLoading51=false;walkPrepKey51='';walkPendingKey51='';if(dlg.open)update(true);return}
+ if(data.type==='prepared'){if(data.key!==walkKey51())return;walkProgress55='';walkAccessCounts51=data.access;walkAccessInfo52=data.accessInfo||{};walkTransfers51=new Map(data.transfers);walkPrepKey51=data.key;walkPendingKey51='';walkPendingComparison51=null;walkComparison51=null;if(dlg.open)update(true);return}
+ if(data.type==='areas'){if(data.request!==walkRequest51||walkPendingComparison51!==comparison)return;walkViews51=walkImages55(data.views);walkProgress55='';walkRequestedBox55='';walkRenderedBox51=JSON.stringify(data.views.actual.box);walkComparison51=comparison;walkBusy51=false;walkPendingComparison51=null;if(dlg.open){walkControls51();drawMaps()}return}
+ if(data.type==='render'){if(data.request!==walkRequest51||data.token!==walkRenderToken51||walkComparison51!==comparison)return;walkViews51=walkImages55(Object.fromEntries(['actual','proposed'].map(view=>[view,{...walkViews51[view],image:data.images[view],box:data.box}])));walkRenderedBox51=JSON.stringify(data.box);walkRequestedBox55='';walkError51='';if(dlg.open){refreshWalkImages55();walkControls51()}return}
  if(data.type==='streets'){if(!walkPick51||data.station!==walkStation51||data.key!==walkKey51())return;walkPickerData51=data;if(dlg.open)drawMaps()}
  };walkWorker51.postMessage({type:'load'});
  }catch(error){walkError51=error.message;walkLoading51=false;walkControls51()}
@@ -3965,12 +3987,13 @@ function initializeAccessibility49(){
  function walking51(){
  if(!walkGraph51||!comparison)return null;
  const key=walkKey51();if(walkPrepKey51!==key){if(walkPendingKey51!==key){walkPendingKey51=key;walkTransfers51=new Map();walkBusy51=true;walkWorker51.postMessage({type:'prepare',request:++walkRequest51,key,model:walkSnapshot51(),links:walkLinks(scene.model)})}return null}
+ if(!state.areas||state.view==='savings')return null;
  if(walkComparison51===comparison)return walkViews51;
- if(walkPendingComparison51!==comparison){walkPendingComparison51=comparison;walkBusy51=true;walkWorker51.postMessage({type:'areas',request:++walkRequest51,rows:comparison.rows,actualStops:[...comparison.actual.stops],proposedStops:[...comparison.proposed.stops],origin:state.origin,model:walkSnapshot51(),box:fullBox})}return null;
+ if(walkPendingComparison51!==comparison){walkPendingComparison51=comparison;walkBusy51=true;walkWorker51.postMessage({type:'areas',request:++walkRequest51,rows:comparison.rows,actualStops:[...comparison.actual.stops],proposedStops:[...comparison.proposed.stops],origin:state.origin,model:walkSnapshot51(),box:{...(mapBox||fullBox)},size:walkSize55()})}return null;
  }
  function walkControls51(){
  const views=walking51(),missing=new Set(views?[...views.actual.missing,...views.proposed.missing]:[]),provisional=new Set(views?[...(views.actual.provisional||[]),...(views.proposed.provisional||[])]:[]);const disabledFuture=[...missing].filter(id=>state.provisional52===false&&walkAccessInfo52[id]?.provisionalAvailable&&!Array.isArray(scene.model.nodes[id]?.walkAccess51));disabledFuture.forEach(id=>missing.delete(id));
- $('accessWalkStatus51').textContent=walkLoading51?'Cargando red de calles y accesos…':walkBusy51?'Calculando por calles y accesos… Puedes seguir explorando.':(!walkGraph51?'Red peatonal pendiente de carga.':missing.size?'Cobertura parcial: '+missing.size+' estaciones alcanzables sin acceso peatonal confirmado; no generan área. Revisa Accesos peatonales y cobertura.':provisional.size?'Red existente cubierta · '+provisional.size+' acceso(s) provisional(es) para estaciones futuras, editables.':'Áreas calculadas sobre calles conectadas y accesos asociados a OSM / CRTM.');
+ $('accessWalkStatus51').textContent=walkLoading51?(walkProgress55||'Cargando red de calles y accesos…'):walkBusy51?(walkProgress55||'Calculando por calles y accesos… Puedes seguir explorando.'):(!walkGraph51?'Red peatonal pendiente de carga.':missing.size?'Cobertura parcial: '+missing.size+' estaciones alcanzables sin acceso peatonal confirmado; no generan área. Revisa Accesos peatonales y cobertura.':provisional.size?'Red existente cubierta · '+provisional.size+' acceso(s) provisional(es) para estaciones futuras, editables.':'Áreas calculadas sobre calles conectadas y accesos asociados a OSM / CRTM.');
  if(walkError51)$('accessWalkStatus51').textContent=walkError51;else if(walkGraph51?.timestamp&&!walkBusy51){if(disabledFuture.length)$('accessWalkStatus51').textContent+=' · '+disabledFuture.length+' accesos futuros provisionales desactivados';$('accessWalkStatus51').textContent+=' · OSM '+walkGraph51.timestamp.slice(0,10);}
  $('accessWalkStatus51').classList.toggle('access-warning49',!!walkError51||missing.size>0||provisional.size>0);
  if(!walkStation51||!names.has(walkStation51))walkStation51=state.origin;
@@ -4028,7 +4051,7 @@ function initializeAccessibility49(){
  const items=state.view==='savings'?[["#00664f",state.metric==='percent'?'≥ 30 %':'≥ 15 min'],['#3c9b73',state.metric==='percent'?'10–30 %':'5–15 min'],['#a0cdb6',state.metric==='percent'?'0–10 %':'0–5 min'],['#b8c5c6','Sin cambio'],['#148dab','Nueva conexión'],['#b44343','Empeora / pierde conexión'],['#aab5bc','Sin conexión o sin porcentaje']]:state.areas?[['#65b99a','≤ 15 min'],['#a0c96d','≤ 30 min'],['#dfc264','≤ 45 min'],['#e2a56d','≤ 60 min'],['#87518b','Estación > 60 min'],['#aab5bc','Estación sin conexión']]:bandColors.map((c,i)=>[c,['≤ 15 min','15–30 min','30–45 min','45–60 min','> 60 min'][i]]).concat([['#aab5bc','Sin conexión']]);$('accessLegend49').innerHTML=items.map(([c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('')+ (state.view==='savings'?'<span>Ahorro por estación.</span>':state.areas?'<span class="access-area-note50">Calles alcanzables desde accesos confirmados · Paseo final ≤ 15 min. Puntos: llegada a la estación.</span>':'<span>Color por tiempo de llegada a cada estación.</span>');applyMapView();
  }
  function applyMapView(){
- if(!mapBox)return;clearTimeout(walkRenderTimer51);const boxKey=JSON.stringify(mapBox);if(walkComparison51===comparison&&walkViews51&&!walkBusy51&&state.areas&&state.view!=='savings'&&boxKey!==walkRenderedBox51)walkRenderTimer51=setTimeout(()=>{if(dlg.open&&walkComparison51===comparison){walkRenderedBox51=JSON.stringify(mapBox);walkWorker51.postMessage({type:'render',request:walkRequest51,token:++walkRenderToken51,box:{...mapBox}})}},150);for(const svg of $('accessMaps49').querySelectorAll('svg')){svg.setAttribute('viewBox',[mapBox.x,mapBox.y,mapBox.w,mapBox.h].join(' '));const unit=Math.max(mapBox.w/Math.max(1,svg.clientWidth),mapBox.h/Math.max(1,svg.clientHeight));svg.querySelectorAll('[data-radius49]').forEach(c=>c.setAttribute('r',unit*+c.dataset.radius49));svg.querySelectorAll('[data-map-label49]').forEach(t=>{t.setAttribute('font-size',unit*11);t.setAttribute('dx',unit*9);t.setAttribute('dy',-unit*8)})}
+ if(!mapBox)return;clearTimeout(walkRenderTimer51);const boxKey=JSON.stringify(mapBox);if(walkComparison51===comparison&&walkViews51&&!walkBusy51&&state.areas&&state.view!=='savings'&&boxKey!==walkRenderedBox51&&boxKey!==walkRequestedBox55)walkRenderTimer51=setTimeout(()=>{if(dlg.open&&walkComparison51===comparison){walkRequestedBox55=JSON.stringify(mapBox);$('accessWalkStatus51').textContent='Actualizando el área visible…';walkWorker51.postMessage({type:'render',request:walkRequest51,token:++walkRenderToken51,box:{...mapBox},size:walkSize55()})}},150);for(const svg of $('accessMaps49').querySelectorAll('svg')){svg.setAttribute('viewBox',[mapBox.x,mapBox.y,mapBox.w,mapBox.h].join(' '));const unit=Math.max(mapBox.w/Math.max(1,svg.clientWidth),mapBox.h/Math.max(1,svg.clientHeight));svg.querySelectorAll('[data-radius49]').forEach(c=>c.setAttribute('r',unit*+c.dataset.radius49));svg.querySelectorAll('[data-map-label49]').forEach(t=>{t.setAttribute('font-size',unit*11);t.setAttribute('dx',unit*9);t.setAttribute('dy',-unit*8)})}
  }
  function renderTable(){
  const list=comparison.rows.filter(r=>normal(name(r.id)).includes(normal(state.search))),value=(r,key)=>r[key]===null?Infinity:r[key];list.sort((a,b)=>{if(state.sort==='name')return name(a.id).localeCompare(name(b.id),'es');if(state.sort==='actual'||state.sort==='proposed')return value(a,state.sort)-value(b,state.sort)||name(a.id).localeCompare(name(b.id),'es');if(state.sort==='savings'||state.sort==='reduction'){const fresh=Number(b.status==='Nueva conexión')-Number(a.status==='Nueva conexión');if(fresh)return fresh;const x=a[state.sort]??-Infinity,y=b[state.sort]??-Infinity;return y-x||name(a.id).localeCompare(name(b.id),'es')}const x=a.changesActual===null||a.changesProposed===null?-Infinity:a.changesActual-a.changesProposed,y=b.changesActual===null||b.changesProposed===null?-Infinity:b.changesActual-b.changesProposed;return y-x||name(a.id).localeCompare(name(b.id),'es')});

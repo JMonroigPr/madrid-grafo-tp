@@ -1,0 +1,45 @@
+{
+  "method": "Prueba local Node; mismo grafo completo y 346 estaciones, tiempos sintéticos por distancia desde Atocha; sin descarga ni rasterización del navegador.",
+  "before": {
+    "downloadBytes": 21414746,
+    "decodedMs": 694,
+    "graphMs": 1857,
+    "areasMs": 21870,
+    "heapMB": 2102,
+    "rssMB": 2825,
+    "cachedStations": 326,
+    "areaEdges": [
+      728185,
+      609681,
+      277110,
+      12297
+    ],
+    "proposalEdges": [
+      740855,
+      655538,
+      351590,
+      20359
+    ]
+  },
+  "after": {
+    "downloadBytes": 11786266,
+    "decodedMs": 1226,
+    "graphMs": 1087,
+    "areasMs": 6788,
+    "heapMB": 237,
+    "rssMB": 1189,
+    "cachedStations": 26,
+    "areaEdges": [
+      728185,
+      609681,
+      277110,
+      12297
+    ],
+    "proposalEdges": [
+      740855,
+      655538,
+      351590,
+      20359
+    ]
+  }
+}

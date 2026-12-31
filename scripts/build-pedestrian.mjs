@@ -49,3 +49,5 @@ if(html.includes(start))html=html.slice(0,html.indexOf(start))+start+'\n'+core+'
 await fs.writeFile(new URL('Madrid_v4.4.html',root),html);
 await fs.writeFile(new URL('pedestrian-worker51.js',root),core+'\n'+await fs.readFile(new URL('scripts/pedestrian-worker-handler51.js',root),'utf8'));
 console.log(JSON.stringify({nodes:nodes.length,edges:edges.length,stations:Object.keys(stationData).length,withAccess:Object.values(stationData).filter(s=>s.access.length).length,bytes:JSON.stringify(output).length}));
+
+await import('./pack-pedestrian55.mjs');

@@ -80,3 +80,11 @@ La auditoría detectó y corrigió dos casos adicionales: el motor avanzado no r
 Las pruebas contrastan también la primera/última salida y duración de cada arco de servicio existente con ampliaciones e inserciones simultáneas. Proyectos, propuestas, visibilidad, inclusión y accesos manuales se conservan. Auditoría exhaustiva: `node --run test:network-times`. Regresiones rápidas: `node --run test`.
 
 Se comprueban además inserciones en el inicio y cierre de las líneas circulares (L6/L12). Se corrige el seguimiento de la estación repetida al cerrar el bucle y se ignoran errores de acumulación menores de 0,1 microsegundos al alcanzar exactamente una salida, evitando perder un tren por redondeo numérico.
+
+### Rendimiento de isócronas (55)
+
+La descarga pasa de 21.414.746 a 11.786.266 bytes (-45 %). El formato compacto restaura exactamente todos los identificadores OSM, coordenadas, tiempos, sentidos y accesos; no elimina calles ni barreras. Los datos se descargan en paralelo y se guardan en la caché del navegador con versión. El grafo usa índices tipados; la caché de recorridos se limita a 16 MiB de presupuesto estimado. Ambas alternativas se procesan por estación para reutilizar su recorrido.
+
+Se evita crear grandes cadenas SVG para las áreas, se compacta la geometría resultante en arrays y se dibuja solo lo visible con una resolución adaptada a la pantalla. Las imágenes viajan como Blob, con revocación de las URL anteriores. Las solicitudes antiguas de cálculo/zoom se cancelan y solo se publica un par completo actual/propuesto. Los cambios de zoom actualizan las imágenes sin reconstruir todas las líneas y estaciones. Se muestra progreso y no se calculan áreas cuando están desactivadas o en la vista de ahorro.
+
+Pruebas: igualdad exacta del formato sobre 986.457 nodos y 1.138.535 aristas; mismos resultados en 50 redes/alternativas con sentidos y recortes; corrupción/truncado; cancelación y pares atómicos; descarte de calles fuera de pantalla. Se conservan proyectos y accesos manuales.

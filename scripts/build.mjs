@@ -7,6 +7,7 @@ for (const [source, target] of [
   ['Madrid_v4.4.html', 'index.html'],
   ['Plantilla_territorio.csv', 'Plantilla_territorio.csv'],
   ['pedestrian-manifest51.json', 'pedestrian-manifest51.json'],
+  ['pedestrian-manifest55.json', 'pedestrian-manifest55.json'],
   ['pedestrian-worker51.js', 'pedestrian-worker51.js'],
   ['pedestrian-coverage52.json', 'pedestrian-coverage52.json'],
 ]) {
@@ -14,4 +15,5 @@ for (const [source, target] of [
 }
 const manifest=JSON.parse(await readFile(new URL('pedestrian-manifest51.json',root),'utf8'));
 for(const name of manifest.chunks){if(!/^pedestrian-network51-\d+\.part$/.test(name))throw Error('Invalid pedestrian data filename');await copyFile(new URL(name,root),new URL(name,output))}
+const compact=JSON.parse(await readFile(new URL('pedestrian-manifest55.json',root),'utf8'));for(const name of compact.chunks){if(!/^pedestrian-network55-\d+\.part$/.test(name))throw Error('Invalid compact filename');await copyFile(new URL(name,root),new URL(name,output))}
 console.log('Editor preparado en public/index.html');

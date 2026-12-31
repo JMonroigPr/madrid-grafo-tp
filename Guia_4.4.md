@@ -93,3 +93,5 @@ Las herramientas anteriores permanecen en **Análisis avanzado**: **Analizar** m
 
 
 La comparación y el análisis avanzado conservan el mismo horario de referencia de la red existente al añadir ampliaciones. Una estación intermedia reparte el tiempo del intervalo original entre los nuevos subtramos; el modelo no añade por defecto un tiempo de parada adicional. Los tiempos siguen siendo estimaciones.
+
+Las áreas peatonales usan datos compactos y caché local de calles. La primera apertura descarga unos 11,8 MB; las siguientes reutilizan la descarga si el navegador conserva su caché. Los cambios de origen muestran progreso; las áreas actuales y propuestas se actualizan juntas al terminar. Al mover o ampliar el mapa se reutiliza el cálculo y solo se vuelve a dibujar el área visible. Desactivar «Áreas de color» evita cálculos de superficies adicionales, conservando los tiempos y transbordos.

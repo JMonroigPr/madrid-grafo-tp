@@ -1,42 +1,69 @@
-let graph51=null,latest51=0,painted51=null;
-const coords51=(id,m)=>m.nodes[id]?.ll44;
-async function paint51(paths,box){
- const size=2048,canvas=new OffscreenCanvas(size,size),context=canvas.getContext('2d'),colors={15:'#65b99a',30:'#a0c96d',45:'#dfc264',60:'#e2a56d'};
- context.setTransform(size/box.w,0,0,size/box.h,-box.x*size/box.w,-box.y*size/box.h);context.lineWidth=.08;context.lineCap='round';context.lineJoin='round';
- for(const area of paths){context.strokeStyle=colors[area.minutes];context.stroke(new Path2D(area.path));await new Promise(r=>setTimeout(r,0))}
- const blob=await canvas.convertToBlob({type:'image/png'}),bytes=new Uint8Array(await blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return 'data:image/png;base64,'+btoa(binary);
+let graph51=null,latest51=0,painted51=null,renderGeneration55=0;
+const coords51=(id,m)=>m.nodes[id]?.ll44,pause55=()=>new Promise(resolve=>setTimeout(resolve,0));
+function compactAreas55(result){
+ return result.areas.map(area=>{let count=0;for(let i=0;i<area.left.length;i++){const a=area.left[i],b=area.right[i];if(a>0||b>0)count+=(a>0&&b>0&&a+b<1)?2:1}const edges=new Uint32Array(count),ranges=new Float64Array(count*2);let n=0;const put=(i,lo,hi)=>{edges[n]=i;ranges[n*2]=lo;ranges[n*2+1]=hi;n++};for(let i=0;i<area.left.length;i++){const a=area.left[i],b=area.right[i];if(a+b>=1)put(i,0,1);else{if(a>0)put(i,0,a);if(b>0)put(i,1-b,1)}}area.left=area.right=null;return{minutes:area.minutes,edges,ranges}});
+}
+async function paint51(areas,box,size={},current=()=>true){
+ const width=Math.max(256,Math.min(1536,Math.round(size.width||1024))),height=Math.max(256,Math.min(1536,Math.round(size.height||720))),canvas=new OffscreenCanvas(width,height),context=canvas.getContext('2d'),colors={15:'#65b99a',30:'#a0c96d',45:'#dfc264',60:'#e2a56d'};
+ context.setTransform(width/box.w,0,0,height/box.h,-box.x*width/box.w,-box.y*height/box.h);context.lineWidth=.08;context.lineCap='round';context.lineJoin='round';
+ for(const area of areas){context.strokeStyle=colors[area.minutes];context.beginPath();let batch=0;
+ for(let i=0;i<area.edges.length;i++){
+ if(i%8192===0){context.stroke();context.beginPath();await pause55();if(!current())return null}
+ const[a,b]=graph51.data.edges[area.edges[i]],u=graph51.data.nodes[a],v=graph51.data.nodes[b];
+ if(Math.max(u[1],v[1])<box.x-.08||Math.min(u[1],v[1])>box.x+box.w+.08||Math.max(u[2],v[2])<box.y-.08||Math.min(u[2],v[2])>box.y+box.h+.08)continue;
+ const lo=area.ranges[i*2],hi=area.ranges[i*2+1],dx=v[1]-u[1],dy=v[2]-u[2];context.moveTo(u[1]+dx*lo,u[2]+dy*lo);context.lineTo(u[1]+dx*hi,u[2]+dy*hi);batch++;
+ }context.stroke();if(!current())return null;
+ }
+ const blob=await canvas.convertToBlob({type:'image/png'});return current()?blob:null;
+}
+async function load55(){
+ postMessage({type:'progress55',phase:'load',text:'Descargando red peatonal compacta…'});
+ const response=await fetch('pedestrian-manifest55.json',{signal:AbortSignal.timeout(60000)});if(!response.ok)throw Error('Descarga HTTP '+response.status);const manifest=await response.json();
+ if(manifest.schema!==1||manifest.format!=='compact55'||!Array.isArray(manifest.chunks)||manifest.chunks.length>20||!/^\w{16}$/.test(manifest.version))throw Error('Manifest peatonal inválido');
+ let cache=null;try{cache=await caches.open('madrid-pedestrian55')}catch{}
+ let done=0;const chunks=await Promise.all(manifest.chunks.map(async name=>{
+ if(!/^pedestrian-network55-\d+\.part$/.test(name))throw Error('Archivo peatonal inválido');const url=new URL(name+'?v='+manifest.version,location.href).href;
+ let part=null;try{part=await cache?.match(url)}catch{}if(!part){part=await fetch(url,{signal:AbortSignal.timeout(60000)});if(!part.ok)throw Error('Descarga HTTP '+part.status);try{await cache?.put(url,part.clone())}catch{}}
+ const bytes=await part.arrayBuffer();done+=bytes.byteLength;postMessage({type:'progress55',phase:'load',text:'Red peatonal: '+(done/1000000).toFixed(1)+' / '+(manifest.bytes/1000000).toFixed(1)+' MB'});return bytes;
+ }));
+ if(done!==manifest.bytes)throw Error('Descarga peatonal incompleta');
+ const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')),buffer=await new Response(stream).arrayBuffer();
+ if(buffer.byteLength!==manifest.unpackedBytes)throw Error('Datos peatonales incompletos');
+ postMessage({type:'progress55',phase:'load',text:'Preparando calles y accesos…'});const data=pedestrianDecode55(buffer);graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp,coverage:data.coverageSummary52});
 }
 onmessage=async({data:message})=>{
  try{
- if(message.type==='load'){
- const response=await fetch('pedestrian-manifest51.json',{signal:AbortSignal.timeout(60000)});if(!response.ok)throw Error('Descarga HTTP '+response.status);const manifest=await response.json();if(manifest.schema!==1||!Array.isArray(manifest.chunks)||manifest.chunks.length>20)throw Error('Manifest peatonal inválido');
- const chunks=[];for(const name of manifest.chunks){if(!/^pedestrian-network51-\d+\.part$/.test(name))throw Error('Archivo peatonal inválido');const part=await fetch(name,{signal:AbortSignal.timeout(60000)});if(!part.ok)throw Error('Descarga HTTP '+part.status);chunks.push(await part.arrayBuffer())}
- const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')),data=JSON.parse(await new Response(stream).text());
- graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp,coverage:data.coverageSummary52});return;
- }
+ if(message.type==='load'){await load55();return}
  if(!graph51)throw Error('Red peatonal pendiente');
  if(message.type==='render'){
- if(!painted51||painted51.request!==message.request)return;const images={};for(const view of ['actual','proposed'])images[view]=await paint51(painted51[view],message.box);if(painted51.request===message.request)postMessage({type:'render',request:message.request,token:message.token,box:message.box,images});return;
+ if(!painted51||painted51.request!==message.request)return;const job=++renderGeneration55,snapshot=painted51,current=()=>job===renderGeneration55&&painted51===snapshot&&latest51===message.request,images={};
+ for(const view of['actual','proposed']){images[view]=await paint51(snapshot[view],message.box,message.size,current);if(!images[view])return}
+ if(current())postMessage({type:'render',request:message.request,token:message.token,box:message.box,images});return;
  }
  if(message.type==='prepare'){
- latest51=message.request;
- const access=Object.fromEntries(Object.keys(message.model.nodes).map(id=>[id,pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model)).length])),accessInfo=Object.fromEntries(Object.keys(message.model.nodes).map(id=>{const a=pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model));return[id,{provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]}]}));
+ latest51=message.request;renderGeneration55++;
+ const access={},accessInfo={};for(const[id,node]of Object.entries(message.model.nodes)){const a=pedestrianAccess51(graph51,id,node,coords51(id,message.model));access[id]=a.length;accessInfo[id]={provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]}}
  const links=new Set(message.links.flatMap(([a,b])=>[a,b])),transfers=[...links].map(id=>[id,pedestrianTransfers51(graph51,message.model,id,coords51,message.links)]);
  postMessage({type:'prepared',key:message.key,access,accessInfo,transfers});return;
  }
  if(message.type==='streets'){
  const p=[(message.ll[1]+3.7)*846.8,(40.42-message.ll[0])*1111.95],near=new Set(),paths=[];
- graph51.data.nodes.forEach((n,i)=>{if(Math.abs(n[1]-p[0])<15&&Math.abs(n[2]-p[1])<15&&graph51.adjacency[i].length)near.add(i)});
- for(const [a,b] of graph51.data.edges)if(near.has(a)&&near.has(b)){const u=graph51.data.nodes[a],v=graph51.data.nodes[b];paths.push('M'+u[1]+','+u[2]+'L'+v[1]+','+v[2])}
+ graph51.data.nodes.forEach((n,i)=>{if(Math.abs(n[1]-p[0])<15&&Math.abs(n[2]-p[1])<15&&pedestrianDegree55(graph51,i))near.add(i)});
+ for(const[a,b]of graph51.data.edges)if(near.has(a)&&near.has(b)){const u=graph51.data.nodes[a],v=graph51.data.nodes[b];paths.push('M'+u[1]+','+u[2]+'L'+v[1]+','+v[2])}
  postMessage({type:'streets',station:message.station,key:message.key,path:paths.join(''),nodes:[...near].map(i=>graph51.data.nodes[i])});return;
  }
  if(message.type==='areas'){
- const request=message.request;latest51=request;const output={},paths={request};
- for(const view of ['actual','proposed']){let result=null;const stops=new Set(message[view+'Stops']);
- for(let offset=0;offset<message.rows.length;offset+=12){if(request!==latest51)return;result=pedestrianAreas51(graph51,message.rows.slice(offset,offset+12),view,stops,message.origin,message.model,coords51,result);await new Promise(r=>setTimeout(r,0))}
- if(request!==latest51)return;paths[view]=result.areas.map(area=>({minutes:area.minutes,path:pedestrianAreaPath51(graph51,area)}));output[view]={missing:result.missing,used:result.used,provisional:result.provisional,image:await paint51(paths[view],message.box),box:message.box};
+ const request=message.request;latest51=request;renderGeneration55++;let actual=null,proposed=null;const aStops=new Set(message.actualStops),pStops=new Set(message.proposedStops),current=()=>latest51===request;
+ // Process both alternatives for each station while its bounded catchment is hot.
+ for(let i=0;i<message.rows.length;i++){
+ if(!current())return;const row=[message.rows[i]];actual=pedestrianAreas55(graph51,row,'actual',aStops,message.origin,message.model,coords51,actual);proposed=pedestrianAreas55(graph51,row,'proposed',pStops,message.origin,message.model,coords51,proposed);
+ if(i%4===0){postMessage({type:'progress55',request,phase:'areas',text:'Calculando áreas: '+Math.round((i+1)/message.rows.length*100)+' %'});await pause55()}
  }
- if(request===latest51){painted51=paths;postMessage({type:'areas',request,views:output})}
+ if(!actual)actual=pedestrianAreas55(graph51,[],'actual',aStops,message.origin,message.model,coords51);if(!proposed)proposed=pedestrianAreas55(graph51,[],'proposed',pStops,message.origin,message.model,coords51);
+ const output={},snapshot={request};for(const[view,result]of[['actual',actual],['proposed',proposed]]){snapshot[view]=compactAreas55(result);output[view]={missing:result.missing,used:result.used,provisional:result.provisional,box:message.box};result.areas=null}
+ actual=proposed=null;if(!current())return;
+ for(const view of['actual','proposed']){output[view].image=await paint51(snapshot[view],message.box,message.size,current);if(!output[view].image)return}
+ if(current()){painted51=snapshot;postMessage({type:'areas',request,views:output})}
  }
  }catch(error){postMessage({type:'error',request:message.request,message:error.message})}
 };
