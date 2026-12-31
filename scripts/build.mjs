@@ -13,6 +13,9 @@ for (const [source, target] of [
   ['population-density56.png','population-density56.png'],
   ['population-density56.json','population-density56.json'],
   ['roads56.json','roads56.json'],
+  ['Revision_trazados58.html','Revision_trazados58.html'],
+  ['Auditoria_recorridos58.csv','Auditoria_recorridos58.csv'],
+  ['rail-reference58.json','rail-reference58.json'],
 ]) {
   await copyFile(new URL(source, root), new URL(target, output));
 }
