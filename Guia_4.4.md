@@ -95,3 +95,9 @@ Las herramientas anteriores permanecen en **Análisis avanzado**: **Analizar** m
 La comparación y el análisis avanzado conservan el mismo horario de referencia de la red existente al añadir ampliaciones. Una estación intermedia reparte el tiempo del intervalo original entre los nuevos subtramos; el modelo no añade por defecto un tiempo de parada adicional. Los tiempos siguen siendo estimaciones.
 
 Las áreas peatonales usan datos compactos y caché local de calles. La primera apertura descarga unos 11,8 MB; las siguientes reutilizan la descarga si el navegador conserva su caché. Los cambios de origen muestran progreso; las áreas actuales y propuestas se actualizan juntas al terminar. Al mover o ampliar el mapa se reutiliza el cálculo y solo se vuelve a dibujar el área visible. Desactivar «Áreas de color» evita cálculos de superficies adicionales, conservando los tiempos y transbordos.
+
+En Geográfico → Capas → Fondo se puede elegir Sin fondo, PNOA, OpenStreetMap (Mapnik), OpenStreetMap gris o Densidad de población GHSL 2020. La opacidad afecta solo al fondo. La densidad muestra habitantes/km² con una leyenda desplegable; procede de un recorte local de GHSL R2023A a 3 segundos de arco (~70 × 93 m en Madrid), con fuente y año visibles. No depende del servidor de Luminocity.
+
+En el mismo panel, «Autovías y autopistas» activa M-30, M-40, M-50, M-607, A-1 a A-6, A-42 y R-5. Sus ejes grises y etiquetas son referencias visuales OSM y no alteran rutas ni accesos peatonales. La capa está desactivada por defecto en proyectos anteriores.
+
+Las áreas peatonales adaptan automáticamente su resolución al zoom y usan un índice espacial al acercarse. La simplificación es solo de dibujo: no cambia la red, no rellena huecos entre orillas, no traza nuevos atajos y conserva los intervalos parciales alcanzados.

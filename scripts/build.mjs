@@ -10,6 +10,9 @@ for (const [source, target] of [
   ['pedestrian-manifest55.json', 'pedestrian-manifest55.json'],
   ['pedestrian-worker51.js', 'pedestrian-worker51.js'],
   ['pedestrian-coverage52.json', 'pedestrian-coverage52.json'],
+  ['population-density56.png','population-density56.png'],
+  ['population-density56.json','population-density56.json'],
+  ['roads56.json','roads56.json'],
 ]) {
   await copyFile(new URL(source, root), new URL(target, output));
 }

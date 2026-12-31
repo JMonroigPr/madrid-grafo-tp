@@ -1,0 +1,3 @@
+import fs from'node:fs/promises';
+const query='[out:json][timeout:90];way[highway~"^(motorway|trunk|motorway_link|trunk_link|primary)$"][ref~"^(M-?30|M-?40|M-?50|M-?607|A-?1|A-?2|A-?3|A-?4|A-?5|A-?6|A-?42|R-?5)(;|$)"](39.8,-4.5,41.2,-2.8);out geom;';
+const r=await fetch('https://overpass.private.coffee/api/interpreter?'+new URLSearchParams({data:query}),{headers:{'User-Agent':'MadridGrafoTP/1.0 (https://github.com/JMonroigPr/madrid-grafo-tp)'},signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();await fs.writeFile('.pedestrian-cache/roads56.json',JSON.stringify(data));console.log(JSON.stringify({ways:data.elements.length,bytes:JSON.stringify(data).length}));

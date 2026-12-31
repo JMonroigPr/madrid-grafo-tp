@@ -3,15 +3,34 @@ const coords51=(id,m)=>m.nodes[id]?.ll44,pause55=()=>new Promise(resolve=>setTim
 function compactAreas55(result){
  return result.areas.map(area=>{let count=0;for(let i=0;i<area.left.length;i++){const a=area.left[i],b=area.right[i];if(a>0||b>0)count+=(a>0&&b>0&&a+b<1)?2:1}const edges=new Uint32Array(count),ranges=new Float64Array(count*2);let n=0;const put=(i,lo,hi)=>{edges[n]=i;ranges[n*2]=lo;ranges[n*2+1]=hi;n++};for(let i=0;i<area.left.length;i++){const a=area.left[i],b=area.right[i];if(a+b>=1)put(i,0,1);else{if(a>0)put(i,0,a);if(b>0)put(i,1-b,1)}}area.left=area.right=null;return{minutes:area.minutes,edges,ranges}});
 }
+// Display-only LOD: no snapped geometry, filled cells, bridge removal or routing changes.
+function pedestrianLod56(box,size={}){
+ const requestedWidth=Math.max(256,Math.min(1536,Math.round(size.width||1024))),requestedHeight=Math.max(256,Math.min(1536,Math.round(size.height||720))),metresPerPixel=100*Math.max(box.w/requestedWidth,box.h/requestedHeight);
+ const factor=metresPerPixel>60?.6:metresPerPixel>20?.8:1;
+ return {width:Math.max(256,Math.round(requestedWidth*factor)),height:Math.max(256,Math.round(requestedHeight*factor)),coarse:metresPerPixel>20,metresPerPixel};
+}
+function indexArea56(area){
+ if(area.tiles56||area.edges.length<1024)return;
+ const tiles=new Map(),large=[];for(let i=0;i<area.edges.length;i++){const[a,b]=graph51.data.edges[area.edges[i]],u=graph51.data.nodes[a],v=graph51.data.nodes[b],x0=Math.floor(Math.min(u[1],v[1])/20),x1=Math.floor(Math.max(u[1],v[1])/20),y0=Math.floor(Math.min(u[2],v[2])/20),y1=Math.floor(Math.max(u[2],v[2])/20);
+ if((x1-x0+1)*(y1-y0+1)>64){large.push(i);continue}for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const key=x+','+y;if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push(i)}}
+ area.tiles56=new Map([...tiles].map(([key,list])=>[key,new Uint32Array(list)]));area.large56=new Uint32Array(large);
+}
+function visibleArea56(area,box){
+ indexArea56(area);if(!area.tiles56)return null;
+ const x0=Math.floor((box.x-.08)/20),x1=Math.floor((box.x+box.w+.08)/20),y0=Math.floor((box.y-.08)/20),y1=Math.floor((box.y+box.h+.08)/20);
+ if((x1-x0+1)*(y1-y0+1)>area.tiles56.size*.6)return null;
+ const indices=new Set(area.large56);for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)for(const i of area.tiles56.get(x+','+y)||[])indices.add(i);return Uint32Array.from(indices);
+}
 async function paint51(areas,box,size={},current=()=>true){
- const width=Math.max(256,Math.min(1536,Math.round(size.width||1024))),height=Math.max(256,Math.min(1536,Math.round(size.height||720))),canvas=new OffscreenCanvas(width,height),context=canvas.getContext('2d'),colors={15:'#65b99a',30:'#a0c96d',45:'#dfc264',60:'#e2a56d'};
+ const {width,height,coarse}=pedestrianLod56(box,size),canvas=new OffscreenCanvas(width,height),context=canvas.getContext('2d'),colors={15:'#65b99a',30:'#a0c96d',45:'#dfc264',60:'#e2a56d'};
  context.setTransform(width/box.w,0,0,height/box.h,-box.x*width/box.w,-box.y*height/box.h);context.lineWidth=.08;context.lineCap='round';context.lineJoin='round';
- for(const area of areas){context.strokeStyle=colors[area.minutes];context.beginPath();let batch=0;
- for(let i=0;i<area.edges.length;i++){
- if(i%8192===0){context.stroke();context.beginPath();await pause55();if(!current())return null}
+ for(const area of areas){context.strokeStyle=colors[area.minutes];context.beginPath();const visible=visibleArea56(area,box),count=visible?visible.length:area.edges.length,occupied=coarse?new Set():null;
+ for(let n=0;n<count;n++){
+ const i=visible?visible[n]:n;
+ if(n%8192===0){context.stroke();context.beginPath();await pause55();if(!current())return null}
  const[a,b]=graph51.data.edges[area.edges[i]],u=graph51.data.nodes[a],v=graph51.data.nodes[b];
  if(Math.max(u[1],v[1])<box.x-.08||Math.min(u[1],v[1])>box.x+box.w+.08||Math.max(u[2],v[2])<box.y-.08||Math.min(u[2],v[2])>box.y+box.h+.08)continue;
- const lo=area.ranges[i*2],hi=area.ranges[i*2+1],dx=v[1]-u[1],dy=v[2]-u[2];context.moveTo(u[1]+dx*lo,u[2]+dy*lo);context.lineTo(u[1]+dx*hi,u[2]+dy*hi);batch++;
+ const lo=area.ranges[i*2],hi=area.ranges[i*2+1],dx=v[1]-u[1],dy=v[2]-u[2];const x=u[1]+dx*lo,y=u[2]+dy*lo,endX=u[1]+dx*hi,endY=u[2]+dy*hi;if(occupied){const px=Math.floor((x-box.x)*width/box.w),py=Math.floor((y-box.y)*height/box.h),qx=Math.floor((endX-box.x)*width/box.w),qy=Math.floor((endY-box.y)*height/box.h);if(px===qx&&py===qy&&px>=0&&px<width&&py>=0&&py<height){const key=py*width+px;if(occupied.has(key))continue;occupied.add(key)}}context.moveTo(x,y);context.lineTo(endX,endY);
  }context.stroke();if(!current())return null;
  }
  const blob=await canvas.convertToBlob({type:'image/png'});return current()?blob:null;

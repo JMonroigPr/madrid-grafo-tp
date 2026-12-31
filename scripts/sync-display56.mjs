@@ -1,0 +1,4 @@
+import fs from'node:fs/promises';
+const root=new URL('../',import.meta.url),file=new URL('Madrid_v4.4.html',root);let html=await fs.readFile(file,'utf8');
+for(const[start,end,text]of[['/* BACKGROUND56_START */','/* BACKGROUND56_END */','const populationMeta56='+await fs.readFile(new URL('population-density56.json',root),'utf8')+';\n'+await fs.readFile(new URL('scripts/background56.js',root),'utf8')],['/* PEDESTRIAN51_START */','/* PEDESTRIAN51_END */',await fs.readFile(new URL('scripts/pedestrian-core51.js',root),'utf8')]]){const a=html.indexOf(start),b=html.indexOf(end,a);if(a<0||b<a)throw Error('Missing display marker');html=html.slice(0,a)+start+'\n'+text+'\n'+html.slice(b)}
+await fs.writeFile(file,html);await fs.writeFile(new URL('pedestrian-worker51.js',root),(await Promise.all(['scripts/pedestrian-core51.js','scripts/pedestrian-codec55.js','scripts/pedestrian-worker-handler51.js'].map(p=>fs.readFile(new URL(p,root),'utf8')))).join('\n'));

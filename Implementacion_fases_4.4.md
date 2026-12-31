@@ -88,3 +88,15 @@ La descarga pasa de 21.414.746 a 11.786.266 bytes (-45 %). El formato compacto r
 Se evita crear grandes cadenas SVG para las áreas, se compacta la geometría resultante en arrays y se dibuja solo lo visible con una resolución adaptada a la pantalla. Las imágenes viajan como Blob, con revocación de las URL anteriores. Las solicitudes antiguas de cálculo/zoom se cancelan y solo se publica un par completo actual/propuesto. Los cambios de zoom actualizan las imágenes sin reconstruir todas las líneas y estaciones. Se muestra progreso y no se calculan áreas cuando están desactivadas o en la vista de ahorro.
 
 Pruebas: igualdad exacta del formato sobre 986.457 nodos y 1.138.535 aristas; mismos resultados en 50 redes/alternativas con sentidos y recortes; corrupción/truncado; cancelación y pares atómicos; descarte de calles fuera de pantalla. Se conservan proyectos y accesos manuales.
+
+### Fondos, carreteras y detalle por zoom (56)
+
+Se añaden OSM Mapnik y gris, con peticiones solo de las teselas visibles, caché HTTP normal, atribución y reproyección por 32 franjas de Mercator a la proyección local. El fondo se mueve en el mismo ciclo que la red, reutilizando la imagen mientras se actualiza. Se conserva PNOA y la selección anterior de cada proyecto.
+
+La densidad es un PNG indexado local de 274.574 bytes generado desde el COG público GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0.tif (JRC/CIESIN, CC BY 4.0). La población por celda se divide por la superficie geográfica de cada celda para expresar hab./km². Recorte [-4.5004,39.7996,-2.7996,41.2004] aproximado; año, resolución, cita y umbrales figuran en population-density56.json. No se reutiliza el servidor de teselas ni el diseño de Luminocity.
+
+roads56.json contiene los ejes OSM solicitados, simplificados visualmente a 8 m, con etiquetas que evitan cajas de estaciones. Es una capa independiente, inactiva por defecto en proyectos antiguos. El cálculo peatonal no utiliza estos ejes simplificados.
+
+El dibujo de isócronas introduce niveles de resolución por escala, deduplicación de segmentos subpíxel y un índice espacial sobre los intervalos ya calculados. Nunca se unen calles distintas, se rellenan celdas, se suavizan barreras ni se modifican tiempos o proyectos. Los bordes de intervalos se dibujan en sus coordenadas reales.
+
+Pruebas: proyección y continuidad de teselas; clasificación y ámbito de densidad; doce referencias de carretera; restauración compatible; niveles de detalle; descarte espacial sin perder segmentos visibles; pruebas previas de ríos, sentidos, cancelación y conservación de proyectos.
