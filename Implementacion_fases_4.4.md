@@ -1,5 +1,13 @@
 # Fases implementadas
 
+## Cobertura completa del modelo (52)
+
+- 344/344 estaciones existentes con acceso conectado al grafo público; 2 accesos de estudio separados para estaciones futuras, etiquetados y desactivables. Informe de cobertura y procedencia por estación.
+- Accesos oficiales de Metro, Cercanías y Metro Ligero del CRTM; entradas y andenes OSM completos. Calles añadidas en las zonas pendientes, incluida La Fortuna.
+- Conexiones locales comprobadas contra barreras y salidas por pasos ferroviarios cartografiados. Los recintos de entradas de Metro se distinguen de edificios ajenos; no se confunden niveles de estación del CRTM con capas OSM.
+- Los accesos manuales y sus exclusiones tienen prioridad. Los proyectos importados con IDs distintos pueden reconocer la misma estación por nombre y ubicación, también con coordenadas oficiales. Sin cambios en modelos, recorridos, propuestas ni geometría guardada.
+- check-coverage52 verifica totalidad, grafo comprimido, referencias, barreras, pasos, hipótesis separadas y conservación de decisiones manuales.
+
 ## Red peatonal real
 
 - Copia local de calles, caminos, accesos y relaciones de estaciones de OpenStreetMap, con atribución y licencia ODbL. Consulta reanudable fuera de la aplicación; no hay peticiones a Overpass durante el uso.

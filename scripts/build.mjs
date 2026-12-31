@@ -8,6 +8,7 @@ for (const [source, target] of [
   ['Plantilla_territorio.csv', 'Plantilla_territorio.csv'],
   ['pedestrian-manifest51.json', 'pedestrian-manifest51.json'],
   ['pedestrian-worker51.js', 'pedestrian-worker51.js'],
+  ['pedestrian-coverage52.json', 'pedestrian-coverage52.json'],
 ]) {
   await copyFile(new URL(source, root), new URL(target, output));
 }

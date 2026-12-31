@@ -9,9 +9,12 @@ function pedestrianGraph51(data){
 function pedestrianAccess51(graph,id,node,ll){
  const explicit=node?.walkAccess51;
  if(Array.isArray(explicit))return explicit.slice(0,32).flatMap(a=>{const index=graph.byId.get(String(a?.osm)),p=index!==undefined?graph.data.nodes[index]:null;return p&&Array.isArray(a.station)&&a.station.length===2&&a.station.every(Number.isFinite)&&ll&&Math.hypot((a.station[0]-ll[0])*111.195,(a.station[1]-ll[1])*84.68)<.04&&Math.hypot(p[1]-(ll[1]+3.7)*846.8,p[2]-(40.42-ll[0])*1111.95)<=20?[{node:index,delay:2,kind:'manual'}]:[]});
- const source=Object.hasOwn(graph.data.stations,id)?graph.data.stations[id]:null;
- if(!source||!ll||Math.hypot((source.ll[0]-ll[0])*111.195,(source.ll[1]-ll[1])*84.68)>.04)return [];
- return source.access.filter(a=>graph.adjacency[a.node]?.length);
+ const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const samePlace=s=>ll&&[s.ll,...s.officialLL||[]].some(p=>Math.hypot((p[0]-ll[0])*111.195,(p[1]-ll[1])*84.68)<.04);
+ let source=Object.hasOwn(graph.data.stations,id)?graph.data.stations[id]:null;
+ if(!source&&ll&&(node?.name||node?.alias)){const names=new Set([node.name,node.alias].filter(Boolean).map(normalize)),matches=Object.values(graph.data.stations).filter(s=>names.has(normalize(s.name))&&samePlace(s));if(matches.length===1)source=matches[0]}
+ if(!source||!samePlace(source))return [];
+ return source.access.filter(a=>graph.adjacency[a.node]?.length&&(a.kind!=='provisional'||node?.allowProvisional52!==false));
 }
 function pedestrianHeap51(){
  const queue=[];return {get length(){return queue.length},push(node,time){let i=queue.length;queue.push([node,time]);while(i){const p=(i-1)>>1;if(queue[p][1]<=time)break;queue[i]=queue[p];i=p}queue[i]=[node,time]},pop(){const head=queue[0],last=queue.pop();if(queue.length){let i=0;while(i*2+1<queue.length){let c=i*2+1;if(c+1<queue.length&&queue[c+1][1]<queue[c][1])c++;if(queue[c][1]>=last[1])break;queue[i]=queue[c];i=c}queue[i]=last}return head}};
@@ -26,14 +29,14 @@ function pedestrianCatchment51(graph,access){
  if(graph.cache.size>500)graph.cache.clear();graph.cache.set(key,reached);return reached;
 }
 function pedestrianAreas51(graph,rows,view,stops,origin,model,coordinates,target=null){
- const field=view==='actual'?'actual':'proposed',limits=[60,45,30,15],{areas,missing,used}=target||{areas:limits.map(minutes=>({minutes,edges:new Map()})),missing:[],used:[]};
+ const field=view==='actual'?'actual':'proposed',limits=[60,45,30,15],{areas,missing,used,provisional}=target||{areas:limits.map(minutes=>({minutes,edges:new Map()})),missing:[],used:[],provisional:[]};
  for(const row of rows){const arrival=row.id===origin?0:row[field];if(arrival===null||!Number.isFinite(arrival)||arrival>=60||(row.id!==origin&&!stops.has(row.id)))continue;
- const ll=coordinates(row.id,model),access=pedestrianAccess51(graph,row.id,model.nodes[row.id],ll);if(!access.length){missing.push(row.id);continue}used.push(row.id);
+ const ll=coordinates(row.id,model),access=pedestrianAccess51(graph,row.id,model.nodes[row.id],ll);if(!access.length){missing.push(row.id);continue}used.push(row.id);if(access.some(a=>a.kind==='provisional'))provisional.push(row.id);
  for(const segment of pedestrianCatchment51(graph,access))for(const area of areas){const remaining=Math.min(segment.limit-segment.walk,area.minutes-arrival-segment.walk);if(remaining<=0)continue;const fraction=Math.min(1,remaining/segment.duration);if(fraction<=0)continue;
  const raw=graph.data.edges[segment.edge],start=raw[0]===segment.from?0:1,end=start===0?fraction:1-fraction,lo=Math.min(start,end),hi=Math.max(start,end),ranges=area.edges.get(segment.edge)||[];ranges.push([lo,hi]);ranges.sort((a,b)=>a[0]-b[0]);const merged=[];for(const range of ranges){const previous=merged.at(-1);if(previous&&range[0]<=previous[1])previous[1]=Math.max(previous[1],range[1]);else merged.push(range)}area.edges.set(segment.edge,merged);
  }
  }
- return {areas,missing,used};
+ return {areas,missing,used,provisional};
 }
 function pedestrianAreaPath51(graph,area){
  const paths=[];for(const [index,ranges] of area.edges){const [a,b]=graph.data.edges[index],u=graph.data.nodes[a],v=graph.data.nodes[b],point=t=>[(u[1]+(v[1]-u[1])*t).toFixed(4),(u[2]+(v[2]-u[2])*t).toFixed(4)].join(',');for(const [lo,hi] of ranges)paths.push('M'+point(lo)+'L'+point(hi))}return paths.join('');
@@ -59,7 +62,7 @@ onmessage=async({data:message})=>{
  const response=await fetch('pedestrian-manifest51.json',{signal:AbortSignal.timeout(60000)});if(!response.ok)throw Error('Descarga HTTP '+response.status);const manifest=await response.json();if(manifest.schema!==1||!Array.isArray(manifest.chunks)||manifest.chunks.length>20)throw Error('Manifest peatonal inválido');
  const chunks=[];for(const name of manifest.chunks){if(!/^pedestrian-network51-\d+\.part$/.test(name))throw Error('Archivo peatonal inválido');const part=await fetch(name,{signal:AbortSignal.timeout(60000)});if(!part.ok)throw Error('Descarga HTTP '+part.status);chunks.push(await part.arrayBuffer())}
  const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')),data=JSON.parse(await new Response(stream).text());
- graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp});return;
+ graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp,coverage:data.coverageSummary52});return;
  }
  if(!graph51)throw Error('Red peatonal pendiente');
  if(message.type==='render'){
@@ -67,9 +70,9 @@ onmessage=async({data:message})=>{
  }
  if(message.type==='prepare'){
  latest51=message.request;
- const access=Object.fromEntries(Object.keys(message.model.nodes).map(id=>[id,pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model)).length]));
+ const access=Object.fromEntries(Object.keys(message.model.nodes).map(id=>[id,pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model)).length])),accessInfo=Object.fromEntries(Object.keys(message.model.nodes).map(id=>{const a=pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model));return[id,{provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]}]}));
  const links=new Set(message.links.flatMap(([a,b])=>[a,b])),transfers=[...links].map(id=>[id,pedestrianTransfers51(graph51,message.model,id,coords51,message.links)]);
- postMessage({type:'prepared',key:message.key,access,transfers});return;
+ postMessage({type:'prepared',key:message.key,access,accessInfo,transfers});return;
  }
  if(message.type==='streets'){
  const p=[(message.ll[1]+3.7)*846.8,(40.42-message.ll[0])*1111.95],near=new Set(),paths=[];
@@ -81,7 +84,7 @@ onmessage=async({data:message})=>{
  const request=message.request;latest51=request;const output={},paths={request};
  for(const view of ['actual','proposed']){let result=null;const stops=new Set(message[view+'Stops']);
  for(let offset=0;offset<message.rows.length;offset+=12){if(request!==latest51)return;result=pedestrianAreas51(graph51,message.rows.slice(offset,offset+12),view,stops,message.origin,message.model,coords51,result);await new Promise(r=>setTimeout(r,0))}
- if(request!==latest51)return;paths[view]=result.areas.map(area=>({minutes:area.minutes,path:pedestrianAreaPath51(graph51,area)}));output[view]={missing:result.missing,used:result.used,image:await paint51(paths[view],message.box),box:message.box};
+ if(request!==latest51)return;paths[view]=result.areas.map(area=>({minutes:area.minutes,path:pedestrianAreaPath51(graph51,area)}));output[view]={missing:result.missing,used:result.used,provisional:result.provisional,image:await paint51(paths[view],message.box),box:message.box};
  }
  if(request===latest51){painted51=paths;postMessage({type:'areas',request,views:output})}
  }

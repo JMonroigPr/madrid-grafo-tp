@@ -12,7 +12,7 @@ onmessage=async({data:message})=>{
  const response=await fetch('pedestrian-manifest51.json',{signal:AbortSignal.timeout(60000)});if(!response.ok)throw Error('Descarga HTTP '+response.status);const manifest=await response.json();if(manifest.schema!==1||!Array.isArray(manifest.chunks)||manifest.chunks.length>20)throw Error('Manifest peatonal inválido');
  const chunks=[];for(const name of manifest.chunks){if(!/^pedestrian-network51-\d+\.part$/.test(name))throw Error('Archivo peatonal inválido');const part=await fetch(name,{signal:AbortSignal.timeout(60000)});if(!part.ok)throw Error('Descarga HTTP '+part.status);chunks.push(await part.arrayBuffer())}
  const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')),data=JSON.parse(await new Response(stream).text());
- graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp});return;
+ graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp,coverage:data.coverageSummary52});return;
  }
  if(!graph51)throw Error('Red peatonal pendiente');
  if(message.type==='render'){
@@ -20,9 +20,9 @@ onmessage=async({data:message})=>{
  }
  if(message.type==='prepare'){
  latest51=message.request;
- const access=Object.fromEntries(Object.keys(message.model.nodes).map(id=>[id,pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model)).length]));
+ const access=Object.fromEntries(Object.keys(message.model.nodes).map(id=>[id,pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model)).length])),accessInfo=Object.fromEntries(Object.keys(message.model.nodes).map(id=>{const a=pedestrianAccess51(graph51,id,message.model.nodes[id],coords51(id,message.model));return[id,{provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]}]}));
  const links=new Set(message.links.flatMap(([a,b])=>[a,b])),transfers=[...links].map(id=>[id,pedestrianTransfers51(graph51,message.model,id,coords51,message.links)]);
- postMessage({type:'prepared',key:message.key,access,transfers});return;
+ postMessage({type:'prepared',key:message.key,access,accessInfo,transfers});return;
  }
  if(message.type==='streets'){
  const p=[(message.ll[1]+3.7)*846.8,(40.42-message.ll[0])*1111.95],near=new Set(),paths=[];
@@ -34,7 +34,7 @@ onmessage=async({data:message})=>{
  const request=message.request;latest51=request;const output={},paths={request};
  for(const view of ['actual','proposed']){let result=null;const stops=new Set(message[view+'Stops']);
  for(let offset=0;offset<message.rows.length;offset+=12){if(request!==latest51)return;result=pedestrianAreas51(graph51,message.rows.slice(offset,offset+12),view,stops,message.origin,message.model,coords51,result);await new Promise(r=>setTimeout(r,0))}
- if(request!==latest51)return;paths[view]=result.areas.map(area=>({minutes:area.minutes,path:pedestrianAreaPath51(graph51,area)}));output[view]={missing:result.missing,used:result.used,image:await paint51(paths[view],message.box),box:message.box};
+ if(request!==latest51)return;paths[view]=result.areas.map(area=>({minutes:area.minutes,path:pedestrianAreaPath51(graph51,area)}));output[view]={missing:result.missing,used:result.used,provisional:result.provisional,image:await paint51(paths[view],message.box),box:message.box};
  }
  if(request===latest51){painted51=paths;postMessage({type:'areas',request,views:output})}
  }
