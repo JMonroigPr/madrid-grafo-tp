@@ -1,11 +1,11 @@
-# Revisión 61.1 · fases de mejora del producto
+# Revisión 61.2 · fases de mejora del producto
 
 ## Fase 1 · P0
 
 - **Referencia explícita:** «Base del proyecto» sustituye la presentación ambigua de «Actual» en los controles principales. La comparación conserva las ediciones del usuario; «Referencia y método» detecta y enumera servicios omitidos y cambios de parada compartidos. El CSV documenta este alcance. No se convierte el catálogo inicial en una referencia oficial inmutable ni se restauran paradas sobre los proyectos del usuario.
 - **Estados de cálculo:** provisional hasta preparar las conexiones a pie, preparado o parcial por coordenadas/accesos incompletos. El dibujo de áreas tiene un estado independiente. El CSV queda bloqueado mientras falten conexiones o haya un error peatonal. Se corrige el estado ocupado persistente al terminar la preparación con las áreas desactivadas.
 - **Método visible:** estimación del modelo junto al título, supuestos accesibles sin buscar en análisis avanzado y desglose aditivo del itinerario en minutos a bordo, a pie y esperas/márgenes. Las horas se redondean para mostrar; los totales conservan segundos.
-- **Revisión identificable:** distintivo 61.1, procedencia resumida y manifiesto de actualización. Una actualización posterior se ofrece al usuario, sin recarga automática; bloquea borradores pendientes y exige un guardado correcto antes de recargar.
+- **Revisión identificable:** distintivo 61.2, procedencia resumida y manifiesto de actualización. Una actualización posterior se ofrece al usuario, sin recarga automática; bloquea borradores pendientes y exige un guardado correcto antes de recargar.
 
 ## Fase 2 · disposición y UX
 
@@ -26,4 +26,4 @@ La batería previa de 15 scripts finaliza correctamente; se añade `check-produc
 
 ## Fases posteriores de la auditoría
 
-Quedan como evoluciones separadas: referencia congelada/versionada elegible por proyecto, alternativas con menos transbordos, revisión cartográfica de corredores aún no contrastados, medición de rendimiento en dispositivos físicos, extracción progresiva de módulos y cobertura CI completa, onboarding, análisis de sensibilidad, ponderación territorial, origen por dirección y paquete reproducible. No se presentan esas capacidades como implementadas en 61.1. La cobertura peatonal conectada tampoco certifica accesibilidad universal ni apertura de accesos.
+Quedan como evoluciones separadas: referencia congelada/versionada elegible por proyecto, alternativas con menos transbordos, revisión cartográfica de corredores aún no contrastados, medición de rendimiento en dispositivos físicos, extracción progresiva de módulos y cobertura CI completa, onboarding, análisis de sensibilidad, ponderación territorial, origen por dirección y paquete reproducible. No se presentan esas capacidades como implementadas en 61.2. La cobertura peatonal conectada tampoco certifica accesibilidad universal ni apertura de accesos.

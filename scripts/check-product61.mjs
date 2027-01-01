@@ -30,5 +30,6 @@ assert.ok(h.includes("if(error43||pending43)return showToast"),'No recarga tras 
 assert.ok(h.includes("if(geoEdit44||picking)return showToast('Guarda o cancela la edición en curso antes de actualizar.')"),'No recarga un borrador');
 const release=JSON.parse(fs.readFileSync(new URL('../release61.json',import.meta.url),'utf8'));
 assert.ok(h.includes("const RELEASE61='"+release.revision+"'"));
+assert.ok(h.indexOf('/* PRODUCT61:')>h.indexOf('function initializeAccessibility49(){'),'Los ajustes de disposición siguen al estilo original de accesibilidad');
 for(const m of h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 console.log('OK: referencia explícita, omisiones, no mutación, estados provisionales/parciales, desglose aditivo y revisión segura');

@@ -31,7 +31,7 @@ Con Node.js 22 o superior: `node --run test`. Para revisar de forma exhaustiva l
 
 Los scripts `Pruebas_*.py` existentes verifican el editor con Python 3, Playwright y Chromium. Consulta sus cabeceras para los requisitos.
 
-## Tiempos y accesibilidad · revisión 61.1
+## Tiempos y accesibilidad · revisión 61.2
 
 La **Base del proyecto** deriva del escenario seleccionado excluyendo las propuestas. Conserva sus ediciones manuales y operación; no representa una instantánea oficial inmutable. «Referencia y método» enumera las omisiones y cambios de parada compartidos respecto al catálogo. Los tiempos se estiman con distancias, velocidades e intervalos; consultar GTFS es una herramienta independiente.
 
