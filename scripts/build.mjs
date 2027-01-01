@@ -1,10 +1,15 @@
 import { mkdir, copyFile, readFile } from 'node:fs/promises';
+import './check-product61.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('public/', root);
+const release=JSON.parse(await readFile(new URL('release61.json',root),'utf8'));
+const editor=await readFile(new URL('Madrid_v4.4.html',root),'utf8');
+if(!editor.includes("const RELEASE61='"+release.revision+"'"))throw Error('La revisión del editor no coincide con release61.json');
 await mkdir(output, { recursive: true });
 for (const [source, target] of [
   ['Madrid_v4.4.html', 'index.html'],
+  ['release61.json', 'release61.json'],
   ['Plantilla_territorio.csv', 'Plantilla_territorio.csv'],
   ['pedestrian-manifest51.json', 'pedestrian-manifest51.json'],
   ['pedestrian-manifest55.json', 'pedestrian-manifest55.json'],

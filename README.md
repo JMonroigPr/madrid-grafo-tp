@@ -4,7 +4,7 @@ Editor ferroviario 4.4 para explorar la red de Madrid, modificar estaciones y se
 
 ## Uso
 
-Abre `Madrid_v4.4.html` directamente en un navegador de escritorio actualizado. Las capas y los datos están incluidos en el HTML. Consulta [la guía de uso](Guia_4.4.md).
+Usa el [editor publicado](https://madrid-grafo-tp.vercel.app/) o sirve esta carpeta por HTTP en un navegador actualizado. El HTML conserva el núcleo autónomo, pero las calles peatonales, su trabajador, la densidad de población y las carreteras necesitan archivos externos de esta carpeta. Abrir únicamente el HTML con `file://` no permite todas las funciones. Consulta [la guía de uso](Guia_4.4.md).
 
 Los proyectos se guardan en el almacenamiento local de cada navegador. No se sincronizan entre dispositivos ni se suben a un servidor. Usa **Exportar JSON** para conservar una copia y **Importar** para recuperarla. Al pasar de un archivo local a la web, exporta primero el proyecto e impórtalo en la nueva dirección.
 
@@ -27,7 +27,17 @@ node scripts/build.mjs
 
 ## Verificación
 
+Con Node.js 22 o superior: `node --run test`. Para revisar de forma exhaustiva la consistencia de tiempos: `node --run test:network-times`. La compilación comprueba la revisión declarada antes de preparar los recursos.
+
 Los scripts `Pruebas_*.py` existentes verifican el editor con Python 3, Playwright y Chromium. Consulta sus cabeceras para los requisitos.
+
+## Tiempos y accesibilidad · revisión 61.1
+
+La **Base del proyecto** deriva del escenario seleccionado excluyendo las propuestas. Conserva sus ediciones manuales y operación; no representa una instantánea oficial inmutable. «Referencia y método» enumera las omisiones y cambios de parada compartidos respecto al catálogo. Los tiempos se estiman con distancias, velocidades e intervalos; consultar GTFS es una herramienta independiente.
+
+La comparación inicial es provisional hasta preparar las conexiones a pie, incluso con las áreas desactivadas. El CSV se habilita tras esa preparación y registra revisión y estado; una cobertura incompleta se indica como parcial. Las áreas tienen su propio estado de dibujo. Los informes de trazados de la fase 58 son históricos, anteriores a las correcciones de paradas de las fases 59/60.
+
+Los mapas ocupan una fila completa; «Destinos e itinerarios» se puede plegar. Los anchos de red e inspector se ajustan en «Espacio de trabajo», al pie del panel izquierdo, y se guardan por navegador. El botón de revisión avisa de nuevas versiones; antes de recargar exige terminar el borrador y guardar correctamente el proyecto.
 
 ## Datos
 

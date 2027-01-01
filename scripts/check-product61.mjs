@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const h=fs.readFileSync(new URL('../Madrid_v4.4.html',import.meta.url),'utf8');
+const helpers=h.slice(h.indexOf('function sharedReferenceChanges61('),h.indexOf('function comparisonModels49('));
+const context={assert};
+vm.runInNewContext(`
+const INITIAL={routes:[{id:'C2',nodeIds:['a','s','b','p'],stops:['a','s','b'],proposal:false}]};
+const existingRoute60=id=>INITIAL.routes.find(r=>r.id===id);
+${helpers}
+const m={nodes:{s:{name:'San Fernando'},p:{name:'Paso'}},routes:JSON.parse(JSON.stringify(INITIAL.routes)),paths44:{'a~s':[[40,-3],[40.1,-3.1]]},ops4:{C2:{peak:15}}};
+assert.equal(sharedReferenceChanges61(m).length,0);
+m.routes[0].stops=['a','b','p'];const before=JSON.stringify(m);
+assert.equal(sharedReferenceChanges61(m).length,2);
+assert.ok(sharedReferenceChanges61(m).some(t=>t.includes('sin parada en San Fernando')));
+assert.ok(sharedReferenceChanges61(m).some(t=>t.includes('parada añadida en Paso')));
+assert.equal(JSON.stringify(m),before,'El diagnóstico conserva trazados manuales, operación y paradas');
+assert.equal(sharedReferenceChanges61({...m,routes:[]})[0],'C2: servicio omitido');
+assert.match(calculationReadiness61(false,'',0),/^Provisional/);
+assert.match(calculationReadiness61(true,'Fallo',0),/^Parcial/);
+assert.match(calculationReadiness61(true,'',1),/^Parcial/);
+assert.match(calculationReadiness61(true,'',0),/^Preparado/);
+const b=journeyBreakdown61([{dep:60,arr:180},{dep:180,arr:240,walk:true},{dep:360,arr:600}],0);
+assert.equal(b.ride,6);assert.equal(b.walk,1);assert.equal(b.wait,3);
+assert.equal(b.ride+b.walk+b.wait,10,'Desglose suma el tiempo total sin redondear');
+`,context);
+assert.ok(h.includes("walkPrepKey51=data.key;walkBusy51=false;"),'Preparar sin áreas termina el estado ocupado');
+assert.ok(h.includes("if(!walkGraph51||walkPrepKey51!==walkKey51()||walkError51)return;accessibilityExport49"),'CSV bloqueado con tiempos provisionales');
+assert.ok(h.includes("if(error43||pending43)return showToast"),'No recarga tras fallo de guardado');
+assert.ok(h.includes("if(geoEdit44||picking)return showToast('Guarda o cancela la edición en curso antes de actualizar.')"),'No recarga un borrador');
+const release=JSON.parse(fs.readFileSync(new URL('../release61.json',import.meta.url),'utf8'));
+assert.ok(h.includes("const RELEASE61='"+release.revision+"'"));
+for(const m of h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+console.log('OK: referencia explícita, omisiones, no mutación, estados provisionales/parciales, desglose aditivo y revisión segura');
