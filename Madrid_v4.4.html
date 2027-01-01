@@ -421,10 +421,20 @@ function routeSegments44(r,m){
  const keys=ids=>ids.slice(1).map((b,i)=>keyOf(ids[i],b))
  return [...new Set([...keys(r.nodeIds),...keys(r.nodeIds.filter(id=>!m.nodes[id]?.junction))])]
 }
+// BEGIN EXISTING_CERCANIAS60
+// INITIAL also carries proposal presets. The existing rail service must exclude
+// the proposed Cercanías stop at Alonso Martínez; its Metro services stay intact.
+function existingRoute60(id){
+ const r=INITIAL.routes.find(t=>t.id===id&&!t.proposal)
+ if(!r||!['C3','C4a','C4b'].includes(id)||!r.nodeIds.includes('alonso'))return r
+ return {...r,nodeIds:r.nodeIds.filter(id=>id!=='alonso'),stops:r.stops.filter(id=>id!=='alonso')}
+}
+// END EXISTING_CERCANIAS60
+
 function extensionSource44(r,m){
  const sequence='|'+r.nodeIds.join('|')+'|'
  const candidates=scenarios.flatMap(s=>s.model.routes.filter(t=>t.id===r.id&&!t.extension44&&!t.proposal).map(t=>({r:t,m:s.model})))
- const initial=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal)
+ const initial=existingRoute60(r.id)
  if(initial)candidates.push({r:initial,m:INITIAL})
  return candidates.filter(s=>{let i=0;for(const id of r.nodeIds)if(id===s.r.nodeIds[i])i++;return i===s.r.nodeIds.length}).sort((a,b)=>b.r.nodeIds.length-a.r.nodeIds.length)[0]
 }
@@ -470,7 +480,7 @@ function setExtensionsVisible44(shown,m=model){
  for(const r of m.routes){const cs=routeChanges44(r,m);if(cs.length){r.changeVisibility44||={};for(const c of cs)r.changeVisibility44[c.id]=!!shown}if(r.extension44)r.extensionVisible44=!!shown}
 }
 function routeChanges44(r,m=model){
- const base=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal)
+ const base=existingRoute60(r.id)
  if(!base)return []
  const known=new Set(base.nodeIds),ids=r.nodeIds,changes=[]
  const name=id=>m.nodes[id]?.alias||m.nodes[id]?.name||id
@@ -518,7 +528,7 @@ function calculationModel46(m){
  const disabled=excluded.filter(p=>p.r===r)
  if(!disabled.length)return [r]
  if(disabled.some(p=>!p.c))return []
- const base=INITIAL.routes.find(t=>t.id===r.id&&!t.proposal),known=new Set(base?.nodeIds||[])
+ const base=existingRoute60(r.id),known=new Set(base?.nodeIds||[])
  const removed=new Set(disabled.flatMap(({c})=>c.nodes).filter(id=>!known.has(id)))
  let nodeIds=r.nodeIds.filter(id=>!removed.has(id)),stops=r.stops.filter(id=>!removed.has(id))
  // Degenerate legacy replacements can contain none of their original stops.
@@ -3652,7 +3662,7 @@ function geoInspector44(){
  const excluded=model.routes.filter(r=>ids44(r).some(i=>missing.includes(i)))
  if(excluded.length)html+='<h3>Fuera de la simulación</h3>'+excluded.map(badge).join(' ')+'<small>Completa las ubicaciones pendientes para incluir estos servicios.</small>'
  if(missing.length)html+='<h3>Sin ubicar · '+missing.length+'</h3>'+missing.map(k=>'<button data-absent44="'+k+'">'+xml(name44(k))+'</button>').join('')
- html+='<details><summary>Fuentes y precisión</summary><small>Proyección local en Madrid · WGS84. Recorridos simplificados del CRTM (GTFS y M4_Red), municipios del IGN y tramos del Manzanares del SCNE. CIVIS, C3/C4, C2/C7/C10 y L8 incluyen correcciones de OpenStreetMap contrastadas con OpenRailwayMap (© OpenStreetMap contributors, ODbL). Los trazados personalizados tienen prioridad. CIVIS: nueve paradas verificadas con el GTFS de Renfe; Soto del Henares y La Garena son puntos de paso. <a href="Revision_CIVIS59.md" target="_blank" rel="noopener">Ver revisión de paradas</a>. <a href="Revision_trazados58.html" target="_blank" rel="noopener">Ver contraste de trazados</a>. Los enlaces entre puntos sin geometría son aproximaciones. El cálculo de tiempos mantiene el modelo de distancia y velocidad de la simulación.</small></details>'
+ html+='<details><summary>Fuentes y precisión</summary><small>Proyección local en Madrid · WGS84. Recorridos simplificados del CRTM (GTFS y M4_Red), municipios del IGN y tramos del Manzanares del SCNE. CIVIS, C3/C4, C2/C7/C10 y L8 incluyen correcciones de OpenStreetMap contrastadas con OpenRailwayMap (© OpenStreetMap contributors, ODbL). Los trazados personalizados tienen prioridad. CIVIS: nueve paradas verificadas con el GTFS de Renfe; Soto del Henares y La Garena son puntos de paso. <a href="Revision_CIVIS59.md" target="_blank" rel="noopener">Ver revisión de paradas</a>. <a href="Revision_Cercanias60.md" target="_blank" rel="noopener">Contraste de todas las líneas con Renfe</a>. <a href="Revision_trazados58.html" target="_blank" rel="noopener">Ver contraste de trazados</a>. Los enlaces entre puntos sin geometría son aproximaciones. El cálculo de tiempos mantiene el modelo de distancia y velocidad de la simulación.</small></details>'
  host.innerHTML='<section class="section g44">'+html+'</section>'
  for(const el of host.querySelectorAll('[data-geoedit44]'))el.onclick=()=>beginPath44(rBy(routeId),+el.dataset.geoedit44)
  bindClick('pathSave44',savePath44)

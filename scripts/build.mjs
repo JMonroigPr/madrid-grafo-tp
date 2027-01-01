@@ -19,6 +19,9 @@ for (const [source, target] of [
   ['rail-reference58.json','rail-reference58.json'],
   ['Revision_CIVIS59.md','Revision_CIVIS59.md'],
   ['auditoria-civis59.json','auditoria-civis59.json'],
+  ['Revision_Cercanias60.md','Revision_Cercanias60.md'],
+  ['auditoria-cercanias60.json','auditoria-cercanias60.json'],
+  ['auditoria-tiempos60.json','auditoria-tiempos60.json'],
 ]) {
   await copyFile(new URL(source, root), new URL(target, output));
 }

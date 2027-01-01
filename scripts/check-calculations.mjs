@@ -101,7 +101,7 @@ assert.ok(!globalDerived.routes.some(r=>r.id==='NEW'));assert.ok(validImport(JSO
 assert.equal(calculationStatus46(JSON.parse(undoGlobal)).mixed,true,'Deshacer recupera la selección parcial anterior');
 setAllProposalsIncluded46(true,globalModel);assert.equal(calculationStatus46(globalModel).checked,true);assert.equal(strip(globalModel),graphBefore);
 assert.equal(calculationModel46(globalModel),globalModel,'Incluir todas recupera los cálculos completos');
-const empty=clone(INITIAL);empty.routes=empty.routes.filter(r=>!r.proposal);rebuild(empty);const emptyBefore=JSON.stringify(empty);
+const empty=clone(INITIAL);empty.routes=empty.routes.filter(r=>!r.proposal).map(r=>clone(existingRoute60(r.id)));rebuild(empty);const emptyBefore=JSON.stringify(empty);
 assert.equal(calculationStatus46(empty).total,0);assert.equal(calculationStatus46(empty).checked,false);assert.equal(calculationStatus46(empty).mixed,false);
 setAllProposalsIncluded46(false,empty);assert.equal(JSON.stringify(empty),emptyBefore,'Escenario sin propuestas intacto');
 console.log('OK: modelo derivado, norte/sur independientes, línea nueva, estación intermedia, red base y geometría');
@@ -114,4 +114,3 @@ if(process.argv.includes('--fixture')){
  fs.writeFileSync(new URL('calculation-project.json',dir),scope.fixture);
  console.log('Fixture de revisión: scripts/fixtures/calculation-project.json');
 }
-

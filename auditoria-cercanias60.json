@@ -1,0 +1,4605 @@
+{
+  "source": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "catalogue": "https://data.renfe.com/dataset/horarios-cercanias/resource/6f1523c6-a9e3-48e3-9ace-bb107a762be6",
+  "license": "Renfe Operadora · CC BY 4.0",
+  "sha256": "d1a32bfe5cdab93bfee442c8c32c91341056a20d285f2a8b337f4e112831fcd3",
+  "totalTrips": 32832,
+  "patterns": 100,
+  "usablePatterns": 98,
+  "discarded": {
+    "trips": 171,
+    "patterns": [
+      {
+        "route": "10T0097C8b",
+        "stops": 0,
+        "trips": 111
+      },
+      {
+        "route": "10T0098C8b",
+        "stops": 1,
+        "trips": 60
+      }
+    ],
+    "reason": "Sin dos paradas no se puede contrastar un recorrido; no se interpreta como cierre ni se elimina el servicio."
+  },
+  "sharedTrunk": [
+    {
+      "route": "10T0011C4",
+      "trips": 57,
+      "codes": [
+        "18000",
+        "60100",
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0011C4",
+      "trips": 48,
+      "codes": [
+        "17000",
+        "18002",
+        "18101",
+        "18000",
+        "60100",
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0011C4",
+      "trips": 8,
+      "codes": [
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0011C4",
+      "trips": 12,
+      "codes": [
+        "17004",
+        "17003",
+        "17009",
+        "17001",
+        "17000",
+        "18002",
+        "18101",
+        "18000",
+        "60100",
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0012C4",
+      "trips": 96,
+      "codes": [
+        "37012",
+        "37011",
+        "37002",
+        "37010",
+        "37001",
+        "60100",
+        "18000",
+        "18101",
+        "18002",
+        "17000"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0012C4",
+      "trips": 12,
+      "codes": [
+        "37012",
+        "37011",
+        "37002",
+        "37010",
+        "37001",
+        "60100",
+        "18000",
+        "18101",
+        "18002",
+        "17000",
+        "17001",
+        "17009",
+        "17003",
+        "17004"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    },
+    {
+      "route": "10T0012C4",
+      "trips": 6,
+      "codes": [
+        "37012",
+        "37011",
+        "37002",
+        "37010",
+        "37001",
+        "60100",
+        "18000"
+      ],
+      "representedBy": [
+        "C4a",
+        "C4b"
+      ]
+    }
+  ],
+  "method": "Concordancia espacial de estaciones revisada por nombre; comparación exacta del orden de paradas en ambos sentidos. Servicios parciales y expresos permanecen como variantes, no se unen ni sustituyen todos los servicios. La propuesta de Alonso Martínez no forma parte del patrón actual.",
+  "concordance": [
+    {
+      "code": "18000",
+      "name": "Madrid-Atocha Cercanías",
+      "model": "atocha",
+      "modelName": "Atocha Renfe",
+      "metres": 0
+    },
+    {
+      "code": "18001",
+      "name": "Madrid-Recoletos",
+      "model": "recoletos",
+      "modelName": "Recoletos",
+      "metres": 0
+    },
+    {
+      "code": "18002",
+      "name": "Madrid-Nuevos Ministerios",
+      "model": "nm",
+      "modelName": "Nuevos Ministerios",
+      "metres": 0
+    },
+    {
+      "code": "17000",
+      "name": "Madrid-Chamartín-Clara Campoamor",
+      "model": "chamartin",
+      "modelName": "Chamartín",
+      "metres": 0
+    },
+    {
+      "code": "98003",
+      "name": "Fuente de la Mora",
+      "model": "mora",
+      "modelName": "Fuente de la Mora",
+      "metres": 0
+    },
+    {
+      "code": "98304",
+      "name": "Valdebebas",
+      "model": "valdebebas",
+      "modelName": "Valdebebas",
+      "metres": 0
+    },
+    {
+      "code": "98305",
+      "name": "Madrid-Aeropuerto T4",
+      "model": "aeropuerto",
+      "modelName": "Aeropuerto T4",
+      "metres": 0
+    },
+    {
+      "code": "10200",
+      "name": "Villalba de Guadarrama",
+      "model": "villalba",
+      "modelName": "Villalba de Guadarrama",
+      "metres": 0
+    },
+    {
+      "code": "10104",
+      "name": "Galapagar-La Navata",
+      "model": "navata",
+      "modelName": "Galapagar-La Navata",
+      "metres": 0
+    },
+    {
+      "code": "10103",
+      "name": "Torrelodones",
+      "model": "torrelodones",
+      "modelName": "Torrelodones",
+      "metres": 0
+    },
+    {
+      "code": "10101",
+      "name": "Las Matas",
+      "model": "matas",
+      "modelName": "Las Matas",
+      "metres": 0
+    },
+    {
+      "code": "10100",
+      "name": "Pinar de las Rozas",
+      "model": "pinar",
+      "modelName": "Pinar de las Rozas",
+      "metres": 0
+    },
+    {
+      "code": "10005",
+      "name": "Las Rozas",
+      "model": "lasrozas",
+      "modelName": "Las Rozas",
+      "metres": 0
+    },
+    {
+      "code": "10007",
+      "name": "Majadahonda",
+      "model": "majadahonda",
+      "modelName": "Majadahonda",
+      "metres": 0
+    },
+    {
+      "code": "10010",
+      "name": "El Barrial-Centro Comercial Pozuelo",
+      "model": "barrial",
+      "modelName": "El Barrial-Centro Comercial-Pozuelo",
+      "metres": 0
+    },
+    {
+      "code": "10002",
+      "name": "Pozuelo",
+      "model": "pozuelo",
+      "modelName": "Pozuelo",
+      "metres": 0
+    },
+    {
+      "code": "10001",
+      "name": "Aravaca",
+      "model": "aravaca",
+      "modelName": "Aravaca",
+      "metres": 0
+    },
+    {
+      "code": "10000",
+      "name": "Madrid-Príncipe Pío",
+      "model": "ppio",
+      "modelName": "Príncipe Pío",
+      "metres": 0
+    },
+    {
+      "code": "18005",
+      "name": "Pirámides",
+      "model": "piramides",
+      "modelName": "Pirámides",
+      "metres": 0
+    },
+    {
+      "code": "18004",
+      "name": "Delicias",
+      "model": "delicias",
+      "modelName": "Delicias",
+      "metres": 0
+    },
+    {
+      "code": "18003",
+      "name": "Méndez Álvaro P.V.",
+      "model": "mendez",
+      "modelName": "Méndez Álvaro",
+      "metres": 0
+    },
+    {
+      "code": "10203",
+      "name": "El Escorial",
+      "model": "escorial",
+      "modelName": "El Escorial",
+      "metres": 0
+    },
+    {
+      "code": "10202",
+      "name": "Las Zorreras-Navalquejigo",
+      "model": "zorreras",
+      "modelName": "Las Zorreras-Navalquejigo",
+      "metres": 0
+    },
+    {
+      "code": "10201",
+      "name": "San Yago",
+      "model": "yago",
+      "modelName": "San Yago",
+      "metres": 0
+    },
+    {
+      "code": "70200",
+      "name": "Guadalajara",
+      "model": "guadalajara",
+      "modelName": "Guadalajara",
+      "metres": 0
+    },
+    {
+      "code": "70105",
+      "name": "Azuqueca",
+      "model": "azuqueca",
+      "modelName": "Azuqueca",
+      "metres": 0
+    },
+    {
+      "code": "70104",
+      "name": "Meco",
+      "model": "meco",
+      "modelName": "Meco",
+      "metres": 0
+    },
+    {
+      "code": "70107",
+      "name": "Alcalá de Henares-Universidad",
+      "model": "alcalau",
+      "modelName": "Alcalá de Henares-Universidad",
+      "metres": 0
+    },
+    {
+      "code": "70103",
+      "name": "Alcalá de Henares",
+      "model": "alcala",
+      "modelName": "Alcalá de Henares",
+      "metres": 0
+    },
+    {
+      "code": "70111",
+      "name": "La Garena",
+      "model": "garena",
+      "modelName": "La Garena",
+      "metres": 0
+    },
+    {
+      "code": "70112",
+      "name": "Soto del Henares",
+      "model": "sotoh",
+      "modelName": "Soto del Henares",
+      "metres": 0
+    },
+    {
+      "code": "70102",
+      "name": "Torrejón de Ardoz",
+      "model": "torrejon",
+      "modelName": "Torrejón de Ardoz",
+      "metres": 0
+    },
+    {
+      "code": "70101",
+      "name": "San Fernando de Henares",
+      "model": "sanfer",
+      "modelName": "San Fernando de Henares",
+      "metres": 0
+    },
+    {
+      "code": "70108",
+      "name": "Coslada",
+      "model": "coslada",
+      "modelName": "Coslada Central",
+      "metres": 0
+    },
+    {
+      "code": "70100",
+      "name": "Vicálvaro",
+      "model": "vicalvaro",
+      "modelName": "Puerta de Arganda / Vicálvaro",
+      "metres": 0
+    },
+    {
+      "code": "70109",
+      "name": "Santa Eugenia",
+      "model": "santae",
+      "modelName": "Santa Eugenia",
+      "metres": 0
+    },
+    {
+      "code": "70005",
+      "name": "Vallecas",
+      "model": "vallecas",
+      "modelName": "Sierra de Guadalupe / Vallecas",
+      "metres": 0
+    },
+    {
+      "code": "70003",
+      "name": "El Pozo",
+      "model": "pozo",
+      "modelName": "El Pozo",
+      "metres": 0
+    },
+    {
+      "code": "70002",
+      "name": "Asamblea de Madrid-Entrevías",
+      "model": "asamblea",
+      "modelName": "Asamblea de Madrid-Entrevías",
+      "metres": 0
+    },
+    {
+      "code": "18101",
+      "name": "Sol",
+      "model": "sol",
+      "modelName": "Sol",
+      "metres": 0
+    },
+    {
+      "code": "60100",
+      "name": "Madrid-Villaverde Bajo",
+      "model": "v-bajo",
+      "modelName": "Villaverde Bajo",
+      "metres": 0
+    },
+    {
+      "code": "60107",
+      "name": "San Cristóbal de los Ángeles",
+      "model": "cristobal",
+      "modelName": "San Cristóbal de los Ángeles",
+      "metres": 0
+    },
+    {
+      "code": "60101",
+      "name": "San Cristóbal Industrial",
+      "model": "cristobalind",
+      "modelName": "San Cristóbal Industrial",
+      "metres": 0
+    },
+    {
+      "code": "60109",
+      "name": "El Casar",
+      "model": "casar",
+      "modelName": "El Casar",
+      "metres": 0
+    },
+    {
+      "code": "60102",
+      "name": "Getafe-Industrial",
+      "model": "getafeind",
+      "modelName": "Getafe Industrial",
+      "metres": 0
+    },
+    {
+      "code": "60103",
+      "name": "Pinto",
+      "model": "pinto",
+      "modelName": "Pinto",
+      "metres": 0
+    },
+    {
+      "code": "60104",
+      "name": "Valdemoro",
+      "model": "valdemoro",
+      "modelName": "Valdemoro",
+      "metres": 0
+    },
+    {
+      "code": "60105",
+      "name": "Ciempozuelos",
+      "model": "ciem",
+      "modelName": "Ciempozuelos",
+      "metres": 0
+    },
+    {
+      "code": "60200",
+      "name": "Aranjuez",
+      "model": "aranjuez",
+      "modelName": "Aranjuez",
+      "metres": 0
+    },
+    {
+      "code": "37001",
+      "name": "Madrid-Villaverde Alto",
+      "model": "v-alto",
+      "modelName": "Villaverde Alto",
+      "metres": 0
+    },
+    {
+      "code": "37010",
+      "name": "Las Margaritas",
+      "model": "margaritas",
+      "modelName": "Las Margaritas",
+      "metres": 0
+    },
+    {
+      "code": "37002",
+      "name": "Getafe-Centro",
+      "model": "getafe",
+      "modelName": "Getafe Central",
+      "metres": 0
+    },
+    {
+      "code": "37011",
+      "name": "Getafe-Sector 3",
+      "model": "sector3",
+      "modelName": "Getafe Sector 3",
+      "metres": 0
+    },
+    {
+      "code": "37012",
+      "name": "Parla",
+      "model": "parla",
+      "modelName": "Parla",
+      "metres": 0
+    },
+    {
+      "code": "17004",
+      "name": "Tres Cantos",
+      "model": "tres",
+      "modelName": "Tres Cantos",
+      "metres": 0
+    },
+    {
+      "code": "17003",
+      "name": "El Goloso",
+      "model": "goloso",
+      "modelName": "El Goloso",
+      "metres": 0
+    },
+    {
+      "code": "17009",
+      "name": "Universidad-Cantoblanco",
+      "model": "cantoblanco",
+      "modelName": "Universidad-Cantoblanco",
+      "metres": 0
+    },
+    {
+      "code": "17001",
+      "name": "Fuencarral",
+      "model": "fuencarral",
+      "modelName": "Fuencarral",
+      "metres": 0
+    },
+    {
+      "code": "19003",
+      "name": "Alcobendas-San Sebastián de los Reyes",
+      "model": "alcobendas",
+      "modelName": "Alcobendas-San Sebastián de los Reyes",
+      "metres": 0
+    },
+    {
+      "code": "19002",
+      "name": "Valdelasfuentes",
+      "model": "valdelas",
+      "modelName": "Valdelasfuentes",
+      "metres": 0
+    },
+    {
+      "code": "19001",
+      "name": "Universidad Pontificia de Comillas",
+      "model": "pontificia",
+      "modelName": "Universidad Pontificia de Comillas",
+      "metres": 0
+    },
+    {
+      "code": "17005",
+      "name": "Colmenar Viejo",
+      "model": "colmenar",
+      "modelName": "Colmenar Viejo",
+      "metres": 0
+    },
+    {
+      "code": "35607",
+      "name": "Móstoles-El Soto",
+      "model": "soto",
+      "modelName": "Móstoles-El Soto",
+      "metres": 0
+    },
+    {
+      "code": "35606",
+      "name": "Móstoles",
+      "model": "mostoles",
+      "modelName": "Móstoles Central",
+      "metres": 0
+    },
+    {
+      "code": "35610",
+      "name": "Las Retamas",
+      "model": "retamas",
+      "modelName": "Las Retamas",
+      "metres": 0
+    },
+    {
+      "code": "35605",
+      "name": "Alcorcón",
+      "model": "alcorcon",
+      "modelName": "Alcorcón Central",
+      "metres": 0
+    },
+    {
+      "code": "35604",
+      "name": "San José de Valderas",
+      "model": "valderas",
+      "modelName": "San José de Valderas",
+      "metres": 0
+    },
+    {
+      "code": "35603",
+      "name": "Cuatro Vientos",
+      "model": "cuatro",
+      "modelName": "Cuatro Vientos",
+      "metres": 0
+    },
+    {
+      "code": "35602",
+      "name": "Las Águilas",
+      "model": "aguilas",
+      "modelName": "Las Águilas",
+      "metres": 0
+    },
+    {
+      "code": "35601",
+      "name": "Maestra Justa Freire-Polidep. Aluche",
+      "model": "maestra",
+      "modelName": "Maestra Justa Freire-Polideportivo Aluche",
+      "metres": 0
+    },
+    {
+      "code": "35600",
+      "name": "Aluche",
+      "model": "aluche",
+      "modelName": "Aluche",
+      "metres": 0
+    },
+    {
+      "code": "35608",
+      "name": "Laguna",
+      "model": "laguna",
+      "modelName": "Laguna",
+      "metres": 0
+    },
+    {
+      "code": "35609",
+      "name": "Embajadores",
+      "model": "embajadores",
+      "modelName": "Embajadores",
+      "metres": 0
+    },
+    {
+      "code": "35702",
+      "name": "Doce de Octubre",
+      "model": "doce",
+      "modelName": "Doce de Octubre",
+      "metres": 0
+    },
+    {
+      "code": "35703",
+      "name": "Orcasitas",
+      "model": "orcasitas",
+      "modelName": "Orcasitas",
+      "metres": 0
+    },
+    {
+      "code": "35704",
+      "name": "Puente Alcocer",
+      "model": "puente",
+      "modelName": "Puente Alcocer",
+      "metres": 0
+    },
+    {
+      "code": "35009",
+      "name": "Zarzaquemada",
+      "model": "zarza",
+      "modelName": "Zarzaquemada",
+      "metres": 0
+    },
+    {
+      "code": "35001",
+      "name": "Leganés",
+      "model": "leganes",
+      "modelName": "Leganés Central",
+      "metres": 0
+    },
+    {
+      "code": "35011",
+      "name": "Parque Polvoranca",
+      "model": "parquep",
+      "modelName": "Parque Polvoranca",
+      "metres": 0
+    },
+    {
+      "code": "35010",
+      "name": "La Serna-Fuenlabrada",
+      "model": "serna",
+      "modelName": "La Serna-Fuenlabrada",
+      "metres": 0
+    },
+    {
+      "code": "35002",
+      "name": "Fuenlabrada",
+      "model": "fuenla",
+      "modelName": "Fuenlabrada Central",
+      "metres": 0
+    },
+    {
+      "code": "35012",
+      "name": "Humanes",
+      "model": "humanes",
+      "modelName": "Humanes",
+      "metres": 0
+    },
+    {
+      "code": "10206",
+      "name": "Santa María de la Alameda-Peguerinos",
+      "model": "santa",
+      "modelName": "Santa María de la Alameda-Peguerinos",
+      "metres": 0
+    },
+    {
+      "code": "10205",
+      "name": "Robledo de Chavela",
+      "model": "robledo",
+      "modelName": "Robledo de Chavela",
+      "metres": 0
+    },
+    {
+      "code": "10204",
+      "name": "Zarzalejo",
+      "model": "zarzalejo",
+      "modelName": "Zarzalejo",
+      "metres": 0
+    },
+    {
+      "code": "97100",
+      "name": "Pitis",
+      "model": "pitis",
+      "modelName": "Pitis",
+      "metres": 0
+    },
+    {
+      "code": "97200",
+      "name": "Mirasierra-Paco de Lucía",
+      "model": "mirasierra",
+      "modelName": "Paco de Lucía",
+      "metres": 0
+    },
+    {
+      "code": "97201",
+      "name": "Madrid-Ramón y Cajal",
+      "model": "ramon",
+      "modelName": "Ramón y Cajal",
+      "metres": 0
+    },
+    {
+      "code": "12001",
+      "name": "Los Negrales",
+      "model": "negrales",
+      "modelName": "Los Negrales",
+      "metres": 0
+    },
+    {
+      "code": "12002",
+      "name": "Alpedrete",
+      "model": "alpedrete",
+      "modelName": "Alpedrete",
+      "metres": 0
+    },
+    {
+      "code": "12004",
+      "name": "Collado Mediano",
+      "model": "collado",
+      "modelName": "Collado Mediano",
+      "metres": 0
+    },
+    {
+      "code": "12005",
+      "name": "Los Molinos-Guadarrama",
+      "model": "molinos",
+      "modelName": "Los Molinos-Guadarrama",
+      "metres": 0
+    },
+    {
+      "code": "12006",
+      "name": "Cercedilla",
+      "model": "cercedilla",
+      "modelName": "Cercedilla",
+      "metres": 0
+    },
+    {
+      "code": "12020",
+      "name": "Puerto de Navacerrada",
+      "model": "navacerrada",
+      "modelName": "Puerto de Navacerrada",
+      "metres": 0
+    },
+    {
+      "code": "12023",
+      "name": "Los Cotos",
+      "model": "cotos",
+      "modelName": "Los Cotos",
+      "metres": 0
+    }
+  ],
+  "lines": [
+    {
+      "line": "C1",
+      "reference": "C1",
+      "stops": [
+        "chamartin",
+        "mora",
+        "valdebebas",
+        "aeropuerto"
+      ],
+      "stopCodes": [
+        "17000",
+        "98003",
+        "98304",
+        "98305"
+      ],
+      "count": 4,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 2116,
+      "reverseTrips": 2116,
+      "relations": [
+        "10T0001C1",
+        "10T0002C1"
+      ],
+      "patterns": [
+        {
+          "route": "10T0001C1",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18001",
+            "18002",
+            "17000",
+            "98003",
+            "98304",
+            "98305"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuente de la Mora",
+            "Valdebebas",
+            "Madrid-Aeropuerto T4"
+          ]
+        },
+        {
+          "route": "10T0001C1",
+          "trips": 2116,
+          "type": "2",
+          "codes": [
+            "17000",
+            "98003",
+            "98304",
+            "98305"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuente de la Mora",
+            "Valdebebas",
+            "Madrid-Aeropuerto T4"
+          ]
+        },
+        {
+          "route": "10T0002C1",
+          "trips": 2116,
+          "type": "2",
+          "codes": [
+            "98305",
+            "98304",
+            "98003",
+            "17000"
+          ],
+          "names": [
+            "Madrid-Aeropuerto T4",
+            "Valdebebas",
+            "Fuente de la Mora",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0002C1",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "98305",
+            "98304",
+            "98003",
+            "17000",
+            "18002",
+            "18001",
+            "18000"
+          ],
+          "names": [
+            "Madrid-Aeropuerto T4",
+            "Valdebebas",
+            "Fuente de la Mora",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C2",
+      "reference": "C2",
+      "stops": [
+        "chamartin",
+        "nm",
+        "recoletos",
+        "atocha",
+        "asamblea",
+        "pozo",
+        "vallecas",
+        "santae",
+        "vicalvaro",
+        "coslada",
+        "sanfer",
+        "torrejon",
+        "sotoh",
+        "garena",
+        "alcala",
+        "alcalau",
+        "meco",
+        "azuqueca",
+        "guadalajara"
+      ],
+      "stopCodes": [
+        "17000",
+        "18002",
+        "18001",
+        "18000",
+        "70002",
+        "70003",
+        "70005",
+        "70109",
+        "70100",
+        "70108",
+        "70101",
+        "70102",
+        "70112",
+        "70111",
+        "70103",
+        "70107",
+        "70104",
+        "70105",
+        "70200"
+      ],
+      "count": 19,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 1213,
+      "reverseTrips": 1108,
+      "relations": [
+        "10T0005C2",
+        "10T0006C2"
+      ],
+      "patterns": [
+        {
+          "route": "10T0005C2",
+          "trips": 1108,
+          "type": "2",
+          "codes": [
+            "70200",
+            "70105",
+            "70104",
+            "70107",
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Guadalajara",
+            "Azuqueca",
+            "Meco",
+            "Alcalá de Henares-Universidad",
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0005C2",
+          "trips": 78,
+          "type": "2",
+          "codes": [
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0005C2",
+          "trips": 380,
+          "type": "2",
+          "codes": [
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0005C2",
+          "trips": 5,
+          "type": "2",
+          "codes": [
+            "70200",
+            "70105",
+            "70104",
+            "70107",
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002"
+          ],
+          "names": [
+            "Guadalajara",
+            "Azuqueca",
+            "Meco",
+            "Alcalá de Henares-Universidad",
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios"
+          ]
+        },
+        {
+          "route": "10T0005C2",
+          "trips": 44,
+          "type": "2",
+          "codes": [
+            "70200",
+            "70105",
+            "70104",
+            "70107",
+            "70103",
+            "70102",
+            "70101",
+            "98003",
+            "17000"
+          ],
+          "names": [
+            "Guadalajara",
+            "Azuqueca",
+            "Meco",
+            "Alcalá de Henares-Universidad",
+            "Alcalá de Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Fuente de la Mora",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 1213,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 30,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 380,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 33,
+          "type": "2",
+          "codes": [
+            "17000",
+            "98003",
+            "70101",
+            "70102",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuente de la Mora",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        },
+        {
+          "route": "10T0006C2",
+          "trips": 7,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103",
+            "70107",
+            "70104",
+            "70105"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca"
+          ]
+        },
+        {
+          "route": "10T0050C2",
+          "trips": 1,
+          "type": "2",
+          "codes": [
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C3",
+      "reference": "C3",
+      "stops": [
+        "chamartin",
+        "nm",
+        "sol",
+        "atocha",
+        "v-bajo",
+        "cristobal",
+        "cristobalind",
+        "casar",
+        "getafeind",
+        "pinto",
+        "valdemoro",
+        "ciem",
+        "aranjuez"
+      ],
+      "stopCodes": [
+        "17000",
+        "18002",
+        "18101",
+        "18000",
+        "60100",
+        "60107",
+        "60101",
+        "60109",
+        "60102",
+        "60103",
+        "60104",
+        "60105",
+        "60200"
+      ],
+      "count": 13,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 1612,
+      "reverseTrips": 1606,
+      "relations": [
+        "10T0007C3",
+        "10T0008C3"
+      ],
+      "patterns": [
+        {
+          "route": "10T0007C3",
+          "trips": 1612,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60100",
+            "60107",
+            "60101",
+            "60109",
+            "60102",
+            "60103",
+            "60104",
+            "60105",
+            "60200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "San Cristóbal de los Ángeles",
+            "San Cristóbal Industrial",
+            "El Casar",
+            "Getafe-Industrial",
+            "Pinto",
+            "Valdemoro",
+            "Ciempozuelos",
+            "Aranjuez"
+          ]
+        },
+        {
+          "route": "10T0007C3",
+          "trips": 1,
+          "type": "2",
+          "codes": [
+            "18000",
+            "60100",
+            "60107",
+            "60101",
+            "60109",
+            "60102",
+            "60103",
+            "60104",
+            "60105",
+            "60200"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "San Cristóbal de los Ángeles",
+            "San Cristóbal Industrial",
+            "El Casar",
+            "Getafe-Industrial",
+            "Pinto",
+            "Valdemoro",
+            "Ciempozuelos",
+            "Aranjuez"
+          ]
+        },
+        {
+          "route": "10T0007C3",
+          "trips": 32,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60109",
+            "60103",
+            "60104",
+            "60105",
+            "60200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "El Casar",
+            "Pinto",
+            "Valdemoro",
+            "Ciempozuelos",
+            "Aranjuez"
+          ]
+        },
+        {
+          "route": "10T0008C3",
+          "trips": 1606,
+          "type": "2",
+          "codes": [
+            "60200",
+            "60105",
+            "60104",
+            "60103",
+            "60102",
+            "60109",
+            "60101",
+            "60107",
+            "60100",
+            "18000",
+            "18101",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Aranjuez",
+            "Ciempozuelos",
+            "Valdemoro",
+            "Pinto",
+            "Getafe-Industrial",
+            "El Casar",
+            "San Cristóbal Industrial",
+            "San Cristóbal de los Ángeles",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0008C3",
+          "trips": 2,
+          "type": "2",
+          "codes": [
+            "60200",
+            "60105",
+            "60104",
+            "60103",
+            "60102",
+            "60109",
+            "60101",
+            "60107",
+            "60100",
+            "18000"
+          ],
+          "names": [
+            "Aranjuez",
+            "Ciempozuelos",
+            "Valdemoro",
+            "Pinto",
+            "Getafe-Industrial",
+            "El Casar",
+            "San Cristóbal Industrial",
+            "San Cristóbal de los Ángeles",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías"
+          ]
+        },
+        {
+          "route": "10T0008C3",
+          "trips": 36,
+          "type": "2",
+          "codes": [
+            "60200",
+            "60105",
+            "60104",
+            "60103",
+            "60109",
+            "18000",
+            "18101",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Aranjuez",
+            "Ciempozuelos",
+            "Valdemoro",
+            "Pinto",
+            "El Casar",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        }
+      ],
+      "note": "Alonso Martínez se conserva como propuesta, excluida de la red actual."
+    },
+    {
+      "line": "C4a",
+      "reference": "C4a",
+      "stops": [
+        "alcobendas",
+        "valdelas",
+        "pontificia",
+        "cantoblanco",
+        "fuencarral",
+        "chamartin",
+        "nm",
+        "sol",
+        "atocha",
+        "v-bajo",
+        "v-alto",
+        "margaritas",
+        "getafe",
+        "sector3",
+        "parla"
+      ],
+      "stopCodes": [
+        "19003",
+        "19002",
+        "19001",
+        "17009",
+        "17001",
+        "17000",
+        "18002",
+        "18101",
+        "18000",
+        "60100",
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "count": 15,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 1118,
+      "reverseTrips": 1175,
+      "relations": [
+        "10T0013C4a",
+        "10T0014C4a"
+      ],
+      "patterns": [
+        {
+          "route": "10T0013C4a",
+          "trips": 1118,
+          "type": "2",
+          "codes": [
+            "19003",
+            "19002",
+            "19001",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60100",
+            "37001",
+            "37010",
+            "37002",
+            "37011",
+            "37012"
+          ],
+          "names": [
+            "Alcobendas-San Sebastián de los Reyes",
+            "Valdelasfuentes",
+            "Universidad Pontificia de Comillas",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Villaverde Alto",
+            "Las Margaritas",
+            "Getafe-Centro",
+            "Getafe-Sector 3",
+            "Parla"
+          ]
+        },
+        {
+          "route": "10T0013C4a",
+          "trips": 62,
+          "type": "2",
+          "codes": [
+            "19003",
+            "19002",
+            "19001",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000"
+          ],
+          "names": [
+            "Alcobendas-San Sebastián de los Reyes",
+            "Valdelasfuentes",
+            "Universidad Pontificia de Comillas",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías"
+          ]
+        },
+        {
+          "route": "10T0013C4a",
+          "trips": 22,
+          "type": "2",
+          "codes": [
+            "19003",
+            "19002",
+            "19001",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60100",
+            "37001",
+            "37010",
+            "37002"
+          ],
+          "names": [
+            "Alcobendas-San Sebastián de los Reyes",
+            "Valdelasfuentes",
+            "Universidad Pontificia de Comillas",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Villaverde Alto",
+            "Las Margaritas",
+            "Getafe-Centro"
+          ]
+        },
+        {
+          "route": "10T0013C4a",
+          "trips": 30,
+          "type": "2",
+          "codes": [
+            "19003",
+            "19002",
+            "19001",
+            "17009",
+            "17001",
+            "17000"
+          ],
+          "names": [
+            "Alcobendas-San Sebastián de los Reyes",
+            "Valdelasfuentes",
+            "Universidad Pontificia de Comillas",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0014C4a",
+          "trips": 44,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "19001",
+            "19002",
+            "19003"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "Universidad Pontificia de Comillas",
+            "Valdelasfuentes",
+            "Alcobendas-San Sebastián de los Reyes"
+          ]
+        },
+        {
+          "route": "10T0014C4a",
+          "trips": 1175,
+          "type": "2",
+          "codes": [
+            "37012",
+            "37011",
+            "37002",
+            "37010",
+            "37001",
+            "60100",
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "19001",
+            "19002",
+            "19003"
+          ],
+          "names": [
+            "Parla",
+            "Getafe-Sector 3",
+            "Getafe-Centro",
+            "Las Margaritas",
+            "Madrid-Villaverde Alto",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "Universidad Pontificia de Comillas",
+            "Valdelasfuentes",
+            "Alcobendas-San Sebastián de los Reyes"
+          ]
+        },
+        {
+          "route": "10T0014C4a",
+          "trips": 8,
+          "type": "2",
+          "codes": [
+            "37002",
+            "37010",
+            "37001",
+            "60100",
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "19001",
+            "19002",
+            "19003"
+          ],
+          "names": [
+            "Getafe-Centro",
+            "Las Margaritas",
+            "Madrid-Villaverde Alto",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "Universidad Pontificia de Comillas",
+            "Valdelasfuentes",
+            "Alcobendas-San Sebastián de los Reyes"
+          ]
+        },
+        {
+          "route": "10T0014C4a",
+          "trips": 5,
+          "type": "2",
+          "codes": [
+            "17000",
+            "17001",
+            "17009",
+            "19001",
+            "19002",
+            "19003"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "Universidad Pontificia de Comillas",
+            "Valdelasfuentes",
+            "Alcobendas-San Sebastián de los Reyes"
+          ]
+        }
+      ],
+      "note": "Alonso Martínez se conserva como propuesta, excluida de la red actual."
+    },
+    {
+      "line": "C4b",
+      "reference": "C4b",
+      "stops": [
+        "colmenar",
+        "tres",
+        "goloso",
+        "cantoblanco",
+        "fuencarral",
+        "chamartin",
+        "nm",
+        "sol",
+        "atocha",
+        "v-bajo",
+        "v-alto",
+        "margaritas",
+        "getafe",
+        "sector3",
+        "parla"
+      ],
+      "stopCodes": [
+        "17005",
+        "17004",
+        "17003",
+        "17009",
+        "17001",
+        "17000",
+        "18002",
+        "18101",
+        "18000",
+        "60100",
+        "37001",
+        "37010",
+        "37002",
+        "37011",
+        "37012"
+      ],
+      "count": 15,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 1155,
+      "reverseTrips": 1145,
+      "relations": [
+        "10T0015C4b",
+        "10T0016C4b"
+      ],
+      "patterns": [
+        {
+          "route": "10T0015C4b",
+          "trips": 1155,
+          "type": "2",
+          "codes": [
+            "17005",
+            "17004",
+            "17003",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60100",
+            "37001",
+            "37010",
+            "37002",
+            "37011",
+            "37012"
+          ],
+          "names": [
+            "Colmenar Viejo",
+            "Tres Cantos",
+            "El Goloso",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Villaverde Alto",
+            "Las Margaritas",
+            "Getafe-Centro",
+            "Getafe-Sector 3",
+            "Parla"
+          ]
+        },
+        {
+          "route": "10T0015C4b",
+          "trips": 8,
+          "type": "2",
+          "codes": [
+            "17005",
+            "17004",
+            "17003",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000",
+            "60100",
+            "37001",
+            "37010",
+            "37002"
+          ],
+          "names": [
+            "Colmenar Viejo",
+            "Tres Cantos",
+            "El Goloso",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Villaverde Alto",
+            "Las Margaritas",
+            "Getafe-Centro"
+          ]
+        },
+        {
+          "route": "10T0015C4b",
+          "trips": 48,
+          "type": "2",
+          "codes": [
+            "17005",
+            "17004",
+            "17003",
+            "17009",
+            "17001",
+            "17000",
+            "18002",
+            "18101",
+            "18000"
+          ],
+          "names": [
+            "Colmenar Viejo",
+            "Tres Cantos",
+            "El Goloso",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Sol",
+            "Madrid-Atocha Cercanías"
+          ]
+        },
+        {
+          "route": "10T0015C4b",
+          "trips": 9,
+          "type": "2",
+          "codes": [
+            "17005",
+            "17004",
+            "17003",
+            "17009",
+            "17001",
+            "17000",
+            "18101",
+            "18000",
+            "60100",
+            "37001",
+            "37010",
+            "37002",
+            "37011",
+            "37012"
+          ],
+          "names": [
+            "Colmenar Viejo",
+            "Tres Cantos",
+            "El Goloso",
+            "Universidad-Cantoblanco",
+            "Fuencarral",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Sol",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Villaverde Alto",
+            "Las Margaritas",
+            "Getafe-Centro",
+            "Getafe-Sector 3",
+            "Parla"
+          ]
+        },
+        {
+          "route": "10T0016C4b",
+          "trips": 16,
+          "type": "2",
+          "codes": [
+            "17000",
+            "17001",
+            "17009",
+            "17003",
+            "17004",
+            "17005"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "El Goloso",
+            "Tres Cantos",
+            "Colmenar Viejo"
+          ]
+        },
+        {
+          "route": "10T0016C4b",
+          "trips": 43,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "17003",
+            "17004",
+            "17005"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "El Goloso",
+            "Tres Cantos",
+            "Colmenar Viejo"
+          ]
+        },
+        {
+          "route": "10T0016C4b",
+          "trips": 1145,
+          "type": "2",
+          "codes": [
+            "37012",
+            "37011",
+            "37002",
+            "37010",
+            "37001",
+            "60100",
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "17003",
+            "17004",
+            "17005"
+          ],
+          "names": [
+            "Parla",
+            "Getafe-Sector 3",
+            "Getafe-Centro",
+            "Las Margaritas",
+            "Madrid-Villaverde Alto",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "El Goloso",
+            "Tres Cantos",
+            "Colmenar Viejo"
+          ]
+        },
+        {
+          "route": "10T0016C4b",
+          "trips": 16,
+          "type": "2",
+          "codes": [
+            "37002",
+            "37010",
+            "37001",
+            "60100",
+            "18000",
+            "18101",
+            "18002",
+            "17000",
+            "17001",
+            "17009",
+            "17003",
+            "17004",
+            "17005"
+          ],
+          "names": [
+            "Getafe-Centro",
+            "Las Margaritas",
+            "Madrid-Villaverde Alto",
+            "Madrid-Villaverde Bajo",
+            "Madrid-Atocha Cercanías",
+            "Sol",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuencarral",
+            "Universidad-Cantoblanco",
+            "El Goloso",
+            "Tres Cantos",
+            "Colmenar Viejo"
+          ]
+        }
+      ],
+      "note": "Alonso Martínez se conserva como propuesta, excluida de la red actual."
+    },
+    {
+      "line": "C5",
+      "reference": "C5",
+      "stops": [
+        "soto",
+        "mostoles",
+        "retamas",
+        "alcorcon",
+        "valderas",
+        "cuatro",
+        "aguilas",
+        "maestra",
+        "aluche",
+        "laguna",
+        "embajadores",
+        "atocha",
+        "mendez",
+        "doce",
+        "orcasitas",
+        "puente",
+        "v-alto",
+        "zarza",
+        "leganes",
+        "parquep",
+        "serna",
+        "fuenla",
+        "humanes"
+      ],
+      "stopCodes": [
+        "35607",
+        "35606",
+        "35610",
+        "35605",
+        "35604",
+        "35603",
+        "35602",
+        "35601",
+        "35600",
+        "35608",
+        "35609",
+        "18000",
+        "18003",
+        "35702",
+        "35703",
+        "35704",
+        "37001",
+        "35009",
+        "35001",
+        "35011",
+        "35010",
+        "35002",
+        "35012"
+      ],
+      "count": 23,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 1931,
+      "reverseTrips": 1895,
+      "relations": [
+        "10T0017C5",
+        "10T0018C5"
+      ],
+      "patterns": [
+        {
+          "route": "10T0017C5",
+          "trips": 1931,
+          "type": "2",
+          "codes": [
+            "35607",
+            "35606",
+            "35610",
+            "35605",
+            "35604",
+            "35603",
+            "35602",
+            "35601",
+            "35600",
+            "35608",
+            "35609",
+            "18000",
+            "18003",
+            "35702",
+            "35703",
+            "35704",
+            "37001",
+            "35009",
+            "35001",
+            "35011",
+            "35010",
+            "35002",
+            "35012"
+          ],
+          "names": [
+            "Móstoles-El Soto",
+            "Móstoles",
+            "Las Retamas",
+            "Alcorcón",
+            "San José de Valderas",
+            "Cuatro Vientos",
+            "Las Águilas",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Aluche",
+            "Laguna",
+            "Embajadores",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Doce de Octubre",
+            "Orcasitas",
+            "Puente Alcocer",
+            "Madrid-Villaverde Alto",
+            "Zarzaquemada",
+            "Leganés",
+            "Parque Polvoranca",
+            "La Serna-Fuenlabrada",
+            "Fuenlabrada",
+            "Humanes"
+          ]
+        },
+        {
+          "route": "10T0017C5",
+          "trips": 1447,
+          "type": "2",
+          "codes": [
+            "35607",
+            "35606",
+            "35610",
+            "35605",
+            "35604",
+            "35603",
+            "35602",
+            "35601",
+            "35600",
+            "35608",
+            "35609",
+            "18000",
+            "18003",
+            "35702",
+            "35703",
+            "35704",
+            "37001",
+            "35009",
+            "35001",
+            "35011",
+            "35010",
+            "35002"
+          ],
+          "names": [
+            "Móstoles-El Soto",
+            "Móstoles",
+            "Las Retamas",
+            "Alcorcón",
+            "San José de Valderas",
+            "Cuatro Vientos",
+            "Las Águilas",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Aluche",
+            "Laguna",
+            "Embajadores",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Doce de Octubre",
+            "Orcasitas",
+            "Puente Alcocer",
+            "Madrid-Villaverde Alto",
+            "Zarzaquemada",
+            "Leganés",
+            "Parque Polvoranca",
+            "La Serna-Fuenlabrada",
+            "Fuenlabrada"
+          ]
+        },
+        {
+          "route": "10T0017C5",
+          "trips": 8,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18003",
+            "35702",
+            "35703",
+            "35704",
+            "37001",
+            "35009",
+            "35001",
+            "35011",
+            "35010",
+            "35002",
+            "35012"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Doce de Octubre",
+            "Orcasitas",
+            "Puente Alcocer",
+            "Madrid-Villaverde Alto",
+            "Zarzaquemada",
+            "Leganés",
+            "Parque Polvoranca",
+            "La Serna-Fuenlabrada",
+            "Fuenlabrada",
+            "Humanes"
+          ]
+        },
+        {
+          "route": "10T0017C5",
+          "trips": 1,
+          "type": "2",
+          "codes": [
+            "35002",
+            "35012"
+          ],
+          "names": [
+            "Fuenlabrada",
+            "Humanes"
+          ]
+        },
+        {
+          "route": "10T0017C5",
+          "trips": 220,
+          "type": "2",
+          "codes": [
+            "35607",
+            "35606",
+            "35610",
+            "35605",
+            "35604",
+            "35603",
+            "35602",
+            "35601",
+            "35600",
+            "35608",
+            "35609",
+            "18000"
+          ],
+          "names": [
+            "Móstoles-El Soto",
+            "Móstoles",
+            "Las Retamas",
+            "Alcorcón",
+            "San José de Valderas",
+            "Cuatro Vientos",
+            "Las Águilas",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Aluche",
+            "Laguna",
+            "Embajadores",
+            "Madrid-Atocha Cercanías"
+          ]
+        },
+        {
+          "route": "10T0017C5",
+          "trips": 124,
+          "type": "2",
+          "codes": [
+            "37001",
+            "35009",
+            "35001",
+            "35011",
+            "35010",
+            "35002",
+            "35012"
+          ],
+          "names": [
+            "Madrid-Villaverde Alto",
+            "Zarzaquemada",
+            "Leganés",
+            "Parque Polvoranca",
+            "La Serna-Fuenlabrada",
+            "Fuenlabrada",
+            "Humanes"
+          ]
+        },
+        {
+          "route": "10T0018C5",
+          "trips": 1895,
+          "type": "2",
+          "codes": [
+            "35012",
+            "35002",
+            "35010",
+            "35011",
+            "35001",
+            "35009",
+            "37001",
+            "35704",
+            "35703",
+            "35702",
+            "18003",
+            "18000",
+            "35609",
+            "35608",
+            "35600",
+            "35601",
+            "35602",
+            "35603",
+            "35604",
+            "35605",
+            "35610",
+            "35606",
+            "35607"
+          ],
+          "names": [
+            "Humanes",
+            "Fuenlabrada",
+            "La Serna-Fuenlabrada",
+            "Parque Polvoranca",
+            "Leganés",
+            "Zarzaquemada",
+            "Madrid-Villaverde Alto",
+            "Puente Alcocer",
+            "Orcasitas",
+            "Doce de Octubre",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Embajadores",
+            "Laguna",
+            "Aluche",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Las Águilas",
+            "Cuatro Vientos",
+            "San José de Valderas",
+            "Alcorcón",
+            "Las Retamas",
+            "Móstoles",
+            "Móstoles-El Soto"
+          ]
+        },
+        {
+          "route": "10T0018C5",
+          "trips": 19,
+          "type": "2",
+          "codes": [
+            "35012",
+            "35002"
+          ],
+          "names": [
+            "Humanes",
+            "Fuenlabrada"
+          ]
+        },
+        {
+          "route": "10T0018C5",
+          "trips": 1483,
+          "type": "2",
+          "codes": [
+            "35002",
+            "35010",
+            "35011",
+            "35001",
+            "35009",
+            "37001",
+            "35704",
+            "35703",
+            "35702",
+            "18003",
+            "18000",
+            "35609",
+            "35608",
+            "35600",
+            "35601",
+            "35602",
+            "35603",
+            "35604",
+            "35605",
+            "35610",
+            "35606",
+            "35607"
+          ],
+          "names": [
+            "Fuenlabrada",
+            "La Serna-Fuenlabrada",
+            "Parque Polvoranca",
+            "Leganés",
+            "Zarzaquemada",
+            "Madrid-Villaverde Alto",
+            "Puente Alcocer",
+            "Orcasitas",
+            "Doce de Octubre",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Embajadores",
+            "Laguna",
+            "Aluche",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Las Águilas",
+            "Cuatro Vientos",
+            "San José de Valderas",
+            "Alcorcón",
+            "Las Retamas",
+            "Móstoles",
+            "Móstoles-El Soto"
+          ]
+        },
+        {
+          "route": "10T0018C5",
+          "trips": 220,
+          "type": "2",
+          "codes": [
+            "18000",
+            "35609",
+            "35608",
+            "35600",
+            "35601",
+            "35602",
+            "35603",
+            "35604",
+            "35605",
+            "35610",
+            "35606",
+            "35607"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Embajadores",
+            "Laguna",
+            "Aluche",
+            "Maestra Justa Freire-Polidep. Aluche",
+            "Las Águilas",
+            "Cuatro Vientos",
+            "San José de Valderas",
+            "Alcorcón",
+            "Las Retamas",
+            "Móstoles",
+            "Móstoles-El Soto"
+          ]
+        },
+        {
+          "route": "10T0018C5",
+          "trips": 126,
+          "type": "2",
+          "codes": [
+            "35012",
+            "35002",
+            "35010",
+            "35011",
+            "35001",
+            "35009",
+            "37001"
+          ],
+          "names": [
+            "Humanes",
+            "Fuenlabrada",
+            "La Serna-Fuenlabrada",
+            "Parque Polvoranca",
+            "Leganés",
+            "Zarzaquemada",
+            "Madrid-Villaverde Alto"
+          ]
+        },
+        {
+          "route": "10T0047C5",
+          "trips": 102,
+          "type": "2",
+          "codes": [
+            "37001",
+            "35009",
+            "35001",
+            "35011",
+            "35010",
+            "35002"
+          ],
+          "names": [
+            "Madrid-Villaverde Alto",
+            "Zarzaquemada",
+            "Leganés",
+            "Parque Polvoranca",
+            "La Serna-Fuenlabrada",
+            "Fuenlabrada"
+          ]
+        },
+        {
+          "route": "10T0048C5",
+          "trips": 100,
+          "type": "2",
+          "codes": [
+            "35002",
+            "35010",
+            "35011",
+            "35001",
+            "35009",
+            "37001"
+          ],
+          "names": [
+            "Fuenlabrada",
+            "La Serna-Fuenlabrada",
+            "Parque Polvoranca",
+            "Leganés",
+            "Zarzaquemada",
+            "Madrid-Villaverde Alto"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C7",
+      "reference": "C7",
+      "stops": [
+        "ppio",
+        "aravaca",
+        "pozuelo",
+        "barrial",
+        "majadahonda",
+        "lasrozas",
+        "pitis",
+        "mirasierra",
+        "ramon",
+        "chamartin",
+        "nm",
+        "recoletos",
+        "atocha",
+        "asamblea",
+        "pozo",
+        "vallecas",
+        "santae",
+        "vicalvaro",
+        "coslada",
+        "sanfer",
+        "torrejon",
+        "sotoh",
+        "garena",
+        "alcala"
+      ],
+      "stopCodes": [
+        "10000",
+        "10001",
+        "10002",
+        "10010",
+        "10007",
+        "10005",
+        "97100",
+        "97200",
+        "97201",
+        "17000",
+        "18002",
+        "18001",
+        "18000",
+        "70002",
+        "70003",
+        "70005",
+        "70109",
+        "70100",
+        "70108",
+        "70101",
+        "70102",
+        "70112",
+        "70111",
+        "70103"
+      ],
+      "count": 24,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 785,
+      "reverseTrips": 735,
+      "relations": [
+        "10T0051C7",
+        "10T0052C7"
+      ],
+      "patterns": [
+        {
+          "route": "10T0051C7",
+          "trips": 785,
+          "type": "2",
+          "codes": [
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "97100",
+            "97200",
+            "97201",
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares"
+          ]
+        },
+        {
+          "route": "10T0051C7",
+          "trips": 26,
+          "type": "2",
+          "codes": [
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0051C7",
+          "trips": 140,
+          "type": "2",
+          "codes": [
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "97100",
+            "97200",
+            "97201",
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        },
+        {
+          "route": "10T0051C7",
+          "trips": 5,
+          "type": "2",
+          "codes": [
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "97100",
+            "97200",
+            "97201",
+            "17000",
+            "18002"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios"
+          ]
+        },
+        {
+          "route": "10T0052C7",
+          "trips": 735,
+          "type": "2",
+          "codes": [
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000"
+          ],
+          "names": [
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío"
+          ]
+        },
+        {
+          "route": "10T0052C7",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío"
+          ]
+        },
+        {
+          "route": "10T0052C7",
+          "trips": 240,
+          "type": "2",
+          "codes": [
+            "70200",
+            "70105",
+            "70104",
+            "70107",
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000"
+          ],
+          "names": [
+            "Guadalajara",
+            "Azuqueca",
+            "Meco",
+            "Alcalá de Henares-Universidad",
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío"
+          ]
+        },
+        {
+          "route": "10T0052C7",
+          "trips": 2,
+          "type": "2",
+          "codes": [
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío"
+          ]
+        },
+        {
+          "route": "10T0053C7",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "97100",
+            "97200",
+            "97201",
+            "17000",
+            "18002",
+            "18001",
+            "18000"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías"
+          ]
+        },
+        {
+          "route": "10T0054C7",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18001",
+            "18002",
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío"
+          ]
+        },
+        {
+          "route": "10T0059C7",
+          "trips": 38,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "70002",
+            "70003",
+            "70005",
+            "70109",
+            "70100",
+            "70108",
+            "70101",
+            "70102",
+            "70112",
+            "70111",
+            "70103"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Asamblea de Madrid-Entrevías",
+            "El Pozo",
+            "Vallecas",
+            "Santa Eugenia",
+            "Vicálvaro",
+            "Coslada",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Soto del Henares",
+            "La Garena",
+            "Alcalá de Henares"
+          ]
+        },
+        {
+          "route": "10T0060C7",
+          "trips": 40,
+          "type": "2",
+          "codes": [
+            "70103",
+            "70111",
+            "70112",
+            "70102",
+            "70101",
+            "70108",
+            "70100",
+            "70109",
+            "70005",
+            "70003",
+            "70002",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Alcalá de Henares",
+            "La Garena",
+            "Soto del Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Coslada",
+            "Vicálvaro",
+            "Santa Eugenia",
+            "Vallecas",
+            "El Pozo",
+            "Asamblea de Madrid-Entrevías",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C8a",
+      "reference": "C8a",
+      "stops": [
+        "escorial",
+        "zorreras",
+        "yago",
+        "villalba",
+        "navata",
+        "torrelodones",
+        "matas",
+        "pinar",
+        "pitis",
+        "mirasierra",
+        "ramon",
+        "chamartin"
+      ],
+      "stopCodes": [
+        "10203",
+        "10202",
+        "10201",
+        "10200",
+        "10104",
+        "10103",
+        "10101",
+        "10100",
+        "97100",
+        "97200",
+        "97201",
+        "17000"
+      ],
+      "count": 12,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 537,
+      "reverseTrips": 576,
+      "relations": [
+        "10T0061C8a",
+        "10T0062C8a"
+      ],
+      "patterns": [
+        {
+          "route": "10T0027C8a",
+          "trips": 19,
+          "type": "2",
+          "codes": [
+            "10206",
+            "10205",
+            "10204",
+            "10203"
+          ],
+          "names": [
+            "Santa María de la Alameda-Peguerinos",
+            "Robledo de Chavela",
+            "Zarzalejo",
+            "El Escorial"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 79,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10204",
+            "10205",
+            "10206"
+          ],
+          "names": [
+            "El Escorial",
+            "Zarzalejo",
+            "Robledo de Chavela",
+            "Santa María de la Alameda-Peguerinos"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 537,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10202",
+            "10201",
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "El Escorial",
+            "Las Zorreras-Navalquejigo",
+            "San Yago",
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0062C8a",
+          "trips": 576,
+          "type": "2",
+          "codes": [
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200",
+            "10201",
+            "10202",
+            "10203"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama",
+            "San Yago",
+            "Las Zorreras-Navalquejigo",
+            "El Escorial"
+          ]
+        },
+        {
+          "route": "10T0085C8a",
+          "trips": 80,
+          "type": "2",
+          "codes": [
+            "10206",
+            "10205",
+            "10204",
+            "10203"
+          ],
+          "names": [
+            "Santa María de la Alameda-Peguerinos",
+            "Robledo de Chavela",
+            "Zarzalejo",
+            "El Escorial"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C8b",
+      "reference": "C8b",
+      "stops": [
+        "cercedilla",
+        "molinos",
+        "collado",
+        "alpedrete",
+        "negrales",
+        "villalba",
+        "navata",
+        "torrelodones",
+        "matas",
+        "pinar",
+        "pitis",
+        "mirasierra",
+        "ramon",
+        "chamartin"
+      ],
+      "stopCodes": [
+        "12006",
+        "12005",
+        "12004",
+        "12002",
+        "12001",
+        "10200",
+        "10104",
+        "10103",
+        "10101",
+        "10100",
+        "97100",
+        "97200",
+        "97201",
+        "17000"
+      ],
+      "count": 14,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 558,
+      "reverseTrips": 547,
+      "relations": [
+        "10T0087C8b",
+        "10T0088C8b"
+      ],
+      "patterns": [
+        {
+          "route": "10T0087C8b",
+          "trips": 547,
+          "type": "2",
+          "codes": [
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200",
+            "12001",
+            "12002",
+            "12004",
+            "12005",
+            "12006"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama",
+            "Los Negrales",
+            "Alpedrete",
+            "Collado Mediano",
+            "Los Molinos-Guadarrama",
+            "Cercedilla"
+          ]
+        },
+        {
+          "route": "10T0087C8b",
+          "trips": 1,
+          "type": "2",
+          "codes": [
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama"
+          ]
+        },
+        {
+          "route": "10T0087C8b",
+          "trips": 10,
+          "type": "2",
+          "codes": [
+            "17000",
+            "10200",
+            "12001",
+            "12002",
+            "12004",
+            "12005",
+            "12006"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Villalba de Guadarrama",
+            "Los Negrales",
+            "Alpedrete",
+            "Collado Mediano",
+            "Los Molinos-Guadarrama",
+            "Cercedilla"
+          ]
+        },
+        {
+          "route": "10T0088C8b",
+          "trips": 558,
+          "type": "2",
+          "codes": [
+            "12006",
+            "12005",
+            "12004",
+            "12002",
+            "12001",
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "Cercedilla",
+            "Los Molinos-Guadarrama",
+            "Collado Mediano",
+            "Alpedrete",
+            "Los Negrales",
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "C8s",
+      "reference": "C8a",
+      "stops": [
+        "santa",
+        "robledo",
+        "zarzalejo",
+        "escorial"
+      ],
+      "stopCodes": [
+        "10206",
+        "10205",
+        "10204",
+        "10203"
+      ],
+      "count": 4,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 99,
+      "reverseTrips": 79,
+      "relations": [
+        "10T0027C8a",
+        "10T0061C8a",
+        "10T0085C8a"
+      ],
+      "patterns": [
+        {
+          "route": "10T0027C8a",
+          "trips": 19,
+          "type": "2",
+          "codes": [
+            "10206",
+            "10205",
+            "10204",
+            "10203"
+          ],
+          "names": [
+            "Santa María de la Alameda-Peguerinos",
+            "Robledo de Chavela",
+            "Zarzalejo",
+            "El Escorial"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 79,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10204",
+            "10205",
+            "10206"
+          ],
+          "names": [
+            "El Escorial",
+            "Zarzalejo",
+            "Robledo de Chavela",
+            "Santa María de la Alameda-Peguerinos"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 537,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10202",
+            "10201",
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "El Escorial",
+            "Las Zorreras-Navalquejigo",
+            "San Yago",
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0061C8a",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "97100",
+            "97200",
+            "97201",
+            "17000"
+          ],
+          "names": [
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Pitis",
+            "Mirasierra-Paco de Lucía",
+            "Madrid-Ramón y Cajal",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0062C8a",
+          "trips": 576,
+          "type": "2",
+          "codes": [
+            "17000",
+            "97201",
+            "97200",
+            "97100",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200",
+            "10201",
+            "10202",
+            "10203"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Ramón y Cajal",
+            "Mirasierra-Paco de Lucía",
+            "Pitis",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama",
+            "San Yago",
+            "Las Zorreras-Navalquejigo",
+            "El Escorial"
+          ]
+        },
+        {
+          "route": "10T0085C8a",
+          "trips": 80,
+          "type": "2",
+          "codes": [
+            "10206",
+            "10205",
+            "10204",
+            "10203"
+          ],
+          "names": [
+            "Santa María de la Alameda-Peguerinos",
+            "Robledo de Chavela",
+            "Zarzalejo",
+            "El Escorial"
+          ]
+        }
+      ],
+      "note": "Lanzadera bajo la etiqueta C8a del GTFS."
+    },
+    {
+      "line": "C9",
+      "reference": "C9",
+      "stops": [
+        "cercedilla",
+        "navacerrada",
+        "cotos"
+      ],
+      "stopCodes": [
+        "12006",
+        "12020",
+        "12023"
+      ],
+      "count": 3,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 135,
+      "reverseTrips": 135,
+      "relations": [
+        "10T0109C9",
+        "10T0110C9"
+      ],
+      "patterns": [
+        {
+          "route": "10T0109C9",
+          "trips": 135,
+          "type": "3",
+          "codes": [
+            "12006",
+            "12020",
+            "12023"
+          ],
+          "names": [
+            "Cercedilla",
+            "Puerto de Navacerrada",
+            "Los Cotos"
+          ]
+        },
+        {
+          "route": "10T0110C9",
+          "trips": 135,
+          "type": "3",
+          "codes": [
+            "12023",
+            "12020",
+            "12006"
+          ],
+          "names": [
+            "Los Cotos",
+            "Puerto de Navacerrada",
+            "Cercedilla"
+          ]
+        }
+      ],
+      "note": "El recurso identifica C9 con route_type=3 (autobús); no certifica reapertura ferroviaria."
+    },
+    {
+      "line": "C10",
+      "reference": "C10",
+      "stops": [
+        "villalba",
+        "navata",
+        "torrelodones",
+        "matas",
+        "pinar",
+        "lasrozas",
+        "majadahonda",
+        "barrial",
+        "pozuelo",
+        "aravaca",
+        "ppio",
+        "piramides",
+        "delicias",
+        "mendez",
+        "atocha",
+        "recoletos",
+        "nm",
+        "chamartin"
+      ],
+      "stopCodes": [
+        "10200",
+        "10104",
+        "10103",
+        "10101",
+        "10100",
+        "10005",
+        "10007",
+        "10010",
+        "10002",
+        "10001",
+        "10000",
+        "18005",
+        "18004",
+        "18003",
+        "18000",
+        "18001",
+        "18002",
+        "17000"
+      ],
+      "count": 18,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 968,
+      "reverseTrips": 984,
+      "relations": [
+        "10T0003C10",
+        "10T0004C10"
+      ],
+      "patterns": [
+        {
+          "route": "10T0003C10",
+          "trips": 968,
+          "type": "2",
+          "codes": [
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0003C10",
+          "trips": 40,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10202",
+            "10201",
+            "10200",
+            "10100",
+            "10005",
+            "10002",
+            "10001",
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "El Escorial",
+            "Las Zorreras-Navalquejigo",
+            "San Yago",
+            "Villalba de Guadarrama",
+            "Pinar de las Rozas",
+            "Las Rozas",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0003C10",
+          "trips": 15,
+          "type": "2",
+          "codes": [
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002"
+          ],
+          "names": [
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios"
+          ]
+        },
+        {
+          "route": "10T0003C10",
+          "trips": 80,
+          "type": "2",
+          "codes": [
+            "10203",
+            "10202",
+            "10201",
+            "10200",
+            "10104",
+            "10103",
+            "10101",
+            "10100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "El Escorial",
+            "Las Zorreras-Navalquejigo",
+            "San Yago",
+            "Villalba de Guadarrama",
+            "Galapagar-La Navata",
+            "Torrelodones",
+            "Las Matas",
+            "Pinar de las Rozas",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0004C10",
+          "trips": 40,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10005",
+            "10100",
+            "10200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "Las Rozas",
+            "Pinar de las Rozas",
+            "Villalba de Guadarrama"
+          ]
+        },
+        {
+          "route": "10T0004C10",
+          "trips": 984,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama"
+          ]
+        },
+        {
+          "route": "10T0004C10",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "18002",
+            "18001",
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200"
+          ],
+          "names": [
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama"
+          ]
+        },
+        {
+          "route": "10T0004C10",
+          "trips": 9,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama"
+          ]
+        },
+        {
+          "route": "10T0064C10",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0064C10",
+          "trips": 20,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "10100",
+            "10101",
+            "10103",
+            "10104",
+            "10200",
+            "10201",
+            "10202",
+            "10203"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pinar de las Rozas",
+            "Las Matas",
+            "Torrelodones",
+            "Galapagar-La Navata",
+            "Villalba de Guadarrama",
+            "San Yago",
+            "Las Zorreras-Navalquejigo",
+            "El Escorial"
+          ]
+        },
+        {
+          "route": "10T0075C10",
+          "trips": 947,
+          "type": "2",
+          "codes": [
+            "10100",
+            "10005",
+            "10007",
+            "10010",
+            "10002",
+            "10001",
+            "10000",
+            "18005",
+            "18004",
+            "18003",
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Pinar de las Rozas",
+            "Las Rozas",
+            "Majadahonda",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Pozuelo",
+            "Aravaca",
+            "Madrid-Príncipe Pío",
+            "Pirámides",
+            "Delicias",
+            "Méndez Álvaro P.V.",
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0075C10",
+          "trips": 1,
+          "type": "2",
+          "codes": [
+            "18000",
+            "18001",
+            "18002",
+            "17000"
+          ],
+          "names": [
+            "Madrid-Atocha Cercanías",
+            "Madrid-Recoletos",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0076C10",
+          "trips": 952,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000",
+            "18003",
+            "18004",
+            "18005",
+            "10000",
+            "10001",
+            "10002",
+            "10010",
+            "10007",
+            "10005",
+            "10100"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías",
+            "Méndez Álvaro P.V.",
+            "Delicias",
+            "Pirámides",
+            "Madrid-Príncipe Pío",
+            "Aravaca",
+            "Pozuelo",
+            "El Barrial-Centro Comercial Pozuelo",
+            "Majadahonda",
+            "Las Rozas",
+            "Pinar de las Rozas"
+          ]
+        },
+        {
+          "route": "10T0076C10",
+          "trips": 29,
+          "type": "2",
+          "codes": [
+            "17000",
+            "18002",
+            "18001",
+            "18000"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Madrid-Nuevos Ministerios",
+            "Madrid-Recoletos",
+            "Madrid-Atocha Cercanías"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "line": "CIVIS",
+      "reference": "C2c",
+      "stops": [
+        "chamartin",
+        "mora",
+        "sanfer",
+        "torrejon",
+        "alcala",
+        "alcalau",
+        "meco",
+        "azuqueca",
+        "guadalajara"
+      ],
+      "stopCodes": [
+        "17000",
+        "98003",
+        "70101",
+        "70102",
+        "70103",
+        "70107",
+        "70104",
+        "70105",
+        "70200"
+      ],
+      "count": 9,
+      "status": "Coincide en ambos sentidos",
+      "forwardTrips": 22,
+      "reverseTrips": 22,
+      "relations": [
+        "10T0105C2c",
+        "10T0106C2c"
+      ],
+      "patterns": [
+        {
+          "route": "10T0105C2c",
+          "trips": 22,
+          "type": "2",
+          "codes": [
+            "70200",
+            "70105",
+            "70104",
+            "70107",
+            "70103",
+            "70102",
+            "70101",
+            "98003",
+            "17000"
+          ],
+          "names": [
+            "Guadalajara",
+            "Azuqueca",
+            "Meco",
+            "Alcalá de Henares-Universidad",
+            "Alcalá de Henares",
+            "Torrejón de Ardoz",
+            "San Fernando de Henares",
+            "Fuente de la Mora",
+            "Madrid-Chamartín-Clara Campoamor"
+          ]
+        },
+        {
+          "route": "10T0106C2c",
+          "trips": 22,
+          "type": "2",
+          "codes": [
+            "17000",
+            "98003",
+            "70101",
+            "70102",
+            "70103",
+            "70107",
+            "70104",
+            "70105",
+            "70200"
+          ],
+          "names": [
+            "Madrid-Chamartín-Clara Campoamor",
+            "Fuente de la Mora",
+            "San Fernando de Henares",
+            "Torrejón de Ardoz",
+            "Alcalá de Henares",
+            "Alcalá de Henares-Universidad",
+            "Meco",
+            "Azuqueca",
+            "Guadalajara"
+          ]
+        }
+      ],
+      "note": ""
+    }
+  ]
+}
