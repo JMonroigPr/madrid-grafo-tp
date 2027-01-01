@@ -42,3 +42,11 @@ Los mapas ocupan una fila completa; «Destinos e itinerarios» se puede plegar. 
 ## Datos
 
 La guía describe la procedencia de las geometrías y referencias de CRTM, IGN y SCNE. Los escenarios de propuesta son hipótesis de estudio; este editor no es un servicio oficial de información de transporte.
+
+## Revisión 62.1
+
+Selecciona un destino en Tiempos y accesibilidad para consultar una alternativa con menos transbordos (si añade como máximo 60 minutos), o desplegar la comparación de salidas ±15 minutos. La tabla y las áreas siguen usando el viaje más rápido.
+
+**Guardar copia del análisis** genera un JSON importable con el proyecto completo, resultados, condiciones, operación y versiones de fuentes. No sube el proyecto a ningún servidor. Los resultados archivados se conservan; al importar y abrir la vista se recalcula con la aplicación y datos disponibles. Consulta [el alcance y las comprobaciones](Mejoras_producto62.md).
+
+La compilación ejecuta `node --run test` antes de copiar los recursos. Para sincronizar el módulo de análisis tras editarlo: `node scripts/sync-accessibility62.mjs`.

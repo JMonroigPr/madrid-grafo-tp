@@ -1,7 +1,8 @@
 import { mkdir, copyFile, readFile } from 'node:fs/promises';
-import './check-product61.mjs';
+import {execFileSync} from 'node:child_process';
 
 const root = new URL('../', import.meta.url);
+execFileSync(process.execPath,['--run','test'],{cwd:root,stdio:'inherit'});
 const output = new URL('public/', root);
 const release=JSON.parse(await readFile(new URL('release61.json',root),'utf8'));
 const editor=await readFile(new URL('Madrid_v4.4.html',root),'utf8');

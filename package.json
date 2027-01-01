@@ -5,7 +5,7 @@
   "description": "Editor ferroviario y de transporte público de Madrid",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/check-geographic.mjs && node scripts/check-basemap.mjs && node scripts/check-workspace.mjs && node scripts/check-calculations.mjs && node scripts/check-accessibility.mjs && node scripts/check-pedestrian.mjs && node scripts/check-coverage52.mjs && node scripts/check-timetable53.mjs && node scripts/check-infill-times54.mjs && node scripts/check-service-clock54.mjs && node scripts/check-pedestrian-performance55.mjs && node scripts/check-display56.mjs && node scripts/check-rail-reference58.mjs && node scripts/check-civis59.mjs && node scripts/check-cercanias60.mjs && node scripts/check-product61.mjs",
+    "test": "node scripts/check-geographic.mjs && node scripts/check-basemap.mjs && node scripts/check-workspace.mjs && node scripts/check-calculations.mjs && node scripts/check-accessibility.mjs && node scripts/check-pedestrian.mjs && node scripts/check-coverage52.mjs && node scripts/check-timetable53.mjs && node scripts/check-infill-times54.mjs && node scripts/check-service-clock54.mjs && node scripts/check-pedestrian-performance55.mjs && node scripts/check-display56.mjs && node scripts/check-rail-reference58.mjs && node scripts/check-civis59.mjs && node scripts/check-cercanias60.mjs && node scripts/check-product61.mjs && node scripts/check-accessibility62.mjs",
     "test:network-times": "node scripts/check-network-times54.mjs",
     "benchmark:isochrones": "node scripts/benchmark-pedestrian55.mjs"
   },
