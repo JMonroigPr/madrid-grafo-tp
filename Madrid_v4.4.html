@@ -4231,7 +4231,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='61.2';
+const RELEASE61='61.3';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;
@@ -4250,7 +4250,7 @@ function initializeRelease61(){
  const label=document.createElement('label');label.className='panel-size61';label.textContent=title;const input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=10;input.setAttribute('aria-label','Ancho de '+title);let saved=initial;try{saved=Number(localStorage.getItem('madrid-panel61-'+key))||initial}catch{}input.value=Math.max(min,Math.min(max,saved));
  const apply=()=>document.documentElement.style.setProperty('--'+key+'61',input.value+'px');apply();input.oninput=apply;input.onchange=()=>{try{localStorage.setItem('madrid-panel61-'+key,input.value)}catch{}};label.append(input);fold.content.append(label);
  }
- const note=document.createElement('p');note.textContent='F: ocultar o mostrar paneles. Los anchos se guardan en este navegador.';fold.content.append(note);$('leftPanel').querySelector('.bottom-section').prepend(fold.details);
+ const note=document.createElement('p');note.textContent='F: ocultar o mostrar paneles. Los anchos se guardan en este navegador.';fold.content.append(note);$('layers-panel45').append(fold.details);
 }
 initializeRelease61();
 

@@ -31,13 +31,13 @@ Con Node.js 22 o superior: `node --run test`. Para revisar de forma exhaustiva l
 
 Los scripts `Pruebas_*.py` existentes verifican el editor con Python 3, Playwright y Chromium. Consulta sus cabeceras para los requisitos.
 
-## Tiempos y accesibilidad · revisión 61.2
+## Tiempos y accesibilidad · revisión 61.3
 
 La **Base del proyecto** deriva del escenario seleccionado excluyendo las propuestas. Conserva sus ediciones manuales y operación; no representa una instantánea oficial inmutable. «Referencia y método» enumera las omisiones y cambios de parada compartidos respecto al catálogo. Los tiempos se estiman con distancias, velocidades e intervalos; consultar GTFS es una herramienta independiente.
 
 La comparación inicial es provisional hasta preparar las conexiones a pie, incluso con las áreas desactivadas. El CSV se habilita tras esa preparación y registra revisión y estado; una cobertura incompleta se indica como parcial. Las áreas tienen su propio estado de dibujo. Los informes de trazados de la fase 58 son históricos, anteriores a las correcciones de paradas de las fases 59/60.
 
-Los mapas ocupan una fila completa; «Destinos e itinerarios» se puede plegar. Los anchos de red e inspector se ajustan en «Espacio de trabajo», al pie del panel izquierdo, y se guardan por navegador. El botón de revisión avisa de nuevas versiones; antes de recargar exige terminar el borrador y guardar correctamente el proyecto.
+Los mapas ocupan una fila completa; «Destinos e itinerarios» se puede plegar. Los anchos de red e inspector se ajustan en «Espacio de trabajo», en Capas, y se guardan por navegador. El botón de revisión avisa de nuevas versiones; antes de recargar exige terminar el borrador y guardar correctamente el proyecto.
 
 ## Datos
 

@@ -31,5 +31,6 @@ assert.ok(h.includes("if(geoEdit44||picking)return showToast('Guarda o cancela l
 const release=JSON.parse(fs.readFileSync(new URL('../release61.json',import.meta.url),'utf8'));
 assert.ok(h.includes("const RELEASE61='"+release.revision+"'"));
 assert.ok(h.indexOf('/* PRODUCT61:')>h.indexOf('function initializeAccessibility49(){'),'Los ajustes de disposición siguen al estilo original de accesibilidad');
+assert.ok(h.includes("$('layers-panel45').append(fold.details)"),'Los ajustes de ancho se sitúan en Capas, fuera del pie oculto');
 for(const m of h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 console.log('OK: referencia explícita, omisiones, no mutación, estados provisionales/parciales, desglose aditivo y revisión segura');
