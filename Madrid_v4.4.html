@@ -688,7 +688,9 @@ function validReferences63(store){
  if(!Array.isArray(m.walk41)||!m.walk41.every(w=>Array.isArray(w)&&w.length===3&&typeof w[0]==='string'&&typeof w[1]==='string'&&m.nodes[w[0]]&&m.nodes[w[1]]&&w[0]!==w[1]&&Number.isFinite(w[2])&&w[2]>=1&&w[2]<=90))return false;
  const pedestrian=v.pedestrian;if(!record(pedestrian?.source)||typeof pedestrian.source.version!=='string'||!/^\w{16}$/.test(pedestrian.source.version)||typeof pedestrian.source.timestamp!=='string'||!Array.isArray(pedestrian.transfers))return false;
  const transferIds=new Set();for(const t of pedestrian.transfers){if(!Array.isArray(t)||t.length!==2||typeof t[0]!=='string'||!m.nodes[t[0]]||transferIds.has(t[0])||!Array.isArray(t[1])||!t[1].every(w=>Array.isArray(w)&&w.length===2&&typeof w[0]==='string'&&m.nodes[w[0]]&&Number.isFinite(w[1])&&w[1]>=0&&w[1]<=180))return false;transferIds.add(t[0])}
- for(const n of Object.values(m.nodes))if(n.frozenGraphVersion63!==pedestrian.source.version||!Array.isArray(n.frozenAccess63)||n.frozenAccess63.length>64||!n.frozenAccess63.every(a=>a&&typeof a.osm==='string'&&/^\d+$/.test(a.osm)&&Number.isFinite(a.delay)&&a.delay>=0&&a.delay<=180&&typeof a.kind==='string'&&a.kind.length<=80&&typeof a.source==='string'&&a.source.length<=300)||n.ll44&&!ll(n.ll44))return false;
+ // Negative identifiers are the existing virtual connectors associated with
+ // official CRTM entrances, not malformed OSM identifiers.
+ for(const n of Object.values(m.nodes))if(n.frozenGraphVersion63!==pedestrian.source.version||!Array.isArray(n.frozenAccess63)||n.frozenAccess63.length>64||!n.frozenAccess63.every(a=>a&&typeof a.osm==='string'&&/^-?\d+$/.test(a.osm)&&Number.isSafeInteger(Number(a.osm))&&Number.isFinite(a.delay)&&a.delay>=0&&a.delay<=180&&typeof a.kind==='string'&&a.kind.length<=80&&typeof a.source==='string'&&a.source.length<=300)||n.ll44&&!ll(n.ll44))return false;
  for(const [key,p] of Object.entries(m.referencePaths63))if(!record(p)||!m.routes.some(r=>key===r.id+'|'+keyOf(p.a,p.b))||!m.nodes[p.a]||!m.nodes[p.b]||!['recta','OSM','CRTM','importado'].includes(p.type)||!Array.isArray(p.path)||p.path.length<2||p.path.length>100000||!p.path.every(t=>Array.isArray(t)&&t.length===2&&t.every(x=>Number.isFinite(x)&&x>=-5000&&x<=10000)))return false;
  }
  return true;
@@ -4389,7 +4391,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='63.1';
+const RELEASE61='63.2';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;

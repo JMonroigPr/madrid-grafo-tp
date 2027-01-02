@@ -1,4 +1,4 @@
-# Revisión 63.1 · referencia base congelada y versionada
+# Revisión 63.2 · referencia base congelada y versionada
 
 ## Uso
 

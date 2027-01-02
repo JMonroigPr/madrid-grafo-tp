@@ -51,7 +51,7 @@ Selecciona un destino en Tiempos y accesibilidad para consultar una alternativa 
 
 La compilación ejecuta `node --run test` antes de copiar los recursos. Para sincronizar el módulo de análisis tras editarlo: `node scripts/sync-accessibility62.mjs`.
 
-## Referencias congeladas · revisión 63.1
+## Referencias congeladas · revisión 63.2
 
 En **Tiempos y accesibilidad → Referencia y método**, pulsa **Fijar nueva versión** después de preparar las conexiones a pie. El selector recupera versiones anteriores o vuelve a la base derivada. La captura guarda la base del escenario sin propuestas; editar después la red, sus coordenadas, operación o trazados no modifica esa versión.
 
