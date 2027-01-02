@@ -1,4 +1,4 @@
-# Calidad de geometría y rendimiento · 64.1
+# Calidad de geometría y rendimiento · 64.2
 
 En el inspector de una línea, abre Geometría. Puedes buscar por estación y filtrar los tramos aproximados, sin ubicar, personalizados, CRTM u OSM. La lista muestra doce tramos por página y conserva el índice original al editar. La búsqueda rápida permite «Revisar trazados aproximados y sus fuentes». Los filtros no modifican el proyecto, la visibilidad ni los cálculos. Las referencias OSM corresponden al contraste histórico de 2026-12-31; esta fase no añade verificaciones cartográficas.
 

@@ -59,6 +59,6 @@ Las versiones se guardan en el proyecto y se conservan en JSON y copias del aná
 
 El módulo se sincroniza con `node scripts/sync-reference63.mjs`. Los cambios peatonales se incorporan al HTML y al trabajador con `node scripts/sync-display56.mjs`.
 
-## Calidad y rendimiento · revisión 64.1
+## Calidad y rendimiento · revisión 64.2
 
 El inspector de Geometría incorpora búsqueda, filtros de procedencia y paginación. Tiempos y accesibilidad añade «Rendimiento del cálculo» y procedencia de los accesos preparados. Las vistas idénticas comparten trabajo peatonal; cualquier diferencia mantiene cálculos independientes. Consulta [alcance y validación](Mejoras_calidad64.md).

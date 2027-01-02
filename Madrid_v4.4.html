@@ -4076,7 +4076,7 @@ function organizeInspector45(){
   else summary.append(part);
  }
  if(!geoMode44){geometry.innerHTML='<section class="section"><p>En el esquema, selecciona un tramo para editar sus vértices.</p><button id="openGeo45">Editar geometría geográfica</button></section>';geometry.querySelector('button').onclick=()=>{inspectorTab45='Geometría';mode44(true)}}
- else {const input=document.createElement('input');input.className='search';input.placeholder='Buscar tramo por estación…';input.setAttribute('aria-label','Buscar tramo por estación');input.oninput=()=>{const q=input.value.toLocaleLowerCase('es');geometry.querySelectorAll('[data-geoedit44]').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('es').includes(q))};geometry.prepend(input)}
+ else if(!geometry.querySelector('#geometryReview64')){const input=document.createElement('input');input.className='search';input.placeholder='Buscar tramo por estación…';input.setAttribute('aria-label','Buscar tramo por estación');input.oninput=()=>{const q=input.value.toLocaleLowerCase('es');geometry.querySelectorAll('[data-geoedit44]').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('es').includes(q))};geometry.prepend(input)}
  summary.id='inspector-summary45';stops.id='inspector-stops45';geometry.id='inspector-geometry45';
  host.replaceChildren(summary,stops,geometry);tabs45(host,[['Resumen',summary],['Paradas',stops],['Geometría',geometry]],inspectorTab45,n=>inspectorTab45=n);
 }
@@ -4430,7 +4430,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='64.1';
+const RELEASE61='64.2';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;
