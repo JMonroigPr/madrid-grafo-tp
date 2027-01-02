@@ -50,6 +50,7 @@ function analysisBundle62(comparison,scene,settings,projectData,metadata){
  copy.planning.analysisArchive62.parameters={distanceFactor:1.15,operations:{actual:(comparison.actual.lines||[]).map(({r,op})=>({line:r.id,...op})),proposed:(comparison.proposed.lines||[]).map(({r,op})=>({line:r.id,...op}))},finalWalk:{maxMinutes:15,speedKmh:4.5,stairsKmh:3,accessMinutes:2},alternativesMaxExtraMinutes:60};
  const reference=typeof referenceMetadata63==='function'?referenceMetadata63(scene.model):null;
  copy.planning.analysisArchive62.referenceVersion63=reference;
+ copy.planning.analysisArchive62.runtime64=metadata.runtime64?JSON.parse(JSON.stringify(metadata.runtime64)):null;
  if(reference)copy.planning.analysisArchive62.reference='Referencia congelada v'+reference.version+' · '+reference.name+' · '+reference.createdAt;
  return copy;
 }

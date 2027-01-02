@@ -1,6 +1,6 @@
 {
-  "revision": "63.2",
-  "description": "Referencias base congeladas y versionadas, con geometría y conexiones peatonales independientes",
+  "revision": "64.1",
+  "description": "Revisión de trazados, procedencia de accesos y diagnóstico de rendimiento; reutilización de áreas idénticas",
   "pedestrian": "2026-12-31",
   "population": "GHSL 2020"
 }
