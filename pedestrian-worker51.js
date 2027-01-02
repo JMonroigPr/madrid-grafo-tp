@@ -11,6 +11,11 @@ function pedestrianGraph51(data){
 }
 function pedestrianDegree55(graph,node){return Number.isInteger(node)&&node>=0&&node+1<graph.offsets.length?graph.offsets[node+1]-graph.offsets[node]:0}
 function pedestrianAccess51(graph,id,node,ll){
+ // Frozen references never silently rematch an entrance after an update.
+ if(Array.isArray(node?.frozenAccess63)){
+ if(node.frozenGraphVersion63!==graph.version63)return [];
+ return node.frozenAccess63.flatMap(a=>{const index=graph.byId.get(a.osm);return index!==undefined&&pedestrianDegree55(graph,index)&&Number.isFinite(a.delay)&&a.delay>=0?[{node:index,delay:a.delay,kind:a.kind,source:a.source}]:[]});
+ }
  const explicit=node?.walkAccess51;
  if(Array.isArray(explicit))return explicit.slice(0,32).flatMap(a=>{const index=graph.byId.get(String(a?.osm)),p=index!==undefined?graph.data.nodes[index]:null;return p&&Array.isArray(a.station)&&a.station.length===2&&a.station.every(Number.isFinite)&&ll&&Math.hypot((a.station[0]-ll[0])*111.195,(a.station[1]-ll[1])*84.68)<.04&&Math.hypot(p[1]-(ll[1]+3.7)*846.8,p[2]-(40.42-ll[0])*1111.95)<=20?[{node:index,delay:2,kind:'manual'}]:[]});
  const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -136,7 +141,7 @@ async function load55(){
  if(done!==manifest.bytes)throw Error('Descarga peatonal incompleta');
  const stream=new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip')),buffer=await new Response(stream).arrayBuffer();
  if(buffer.byteLength!==manifest.unpackedBytes)throw Error('Datos peatonales incompletos');
- postMessage({type:'progress55',phase:'load',text:'Preparando calles y accesos…'});const data=pedestrianDecode55(buffer);graph51=pedestrianGraph51(data);postMessage({type:'loaded',timestamp:data.timestamp,coverage:data.coverageSummary52});
+ postMessage({type:'progress55',phase:'load',text:'Preparando calles y accesos…'});const data=pedestrianDecode55(buffer);graph51=pedestrianGraph51(data);graph51.version63=manifest.version;postMessage({type:'loaded',timestamp:data.timestamp,version63:manifest.version,coverage:data.coverageSummary52});
 }
 onmessage=async({data:message})=>{
  try{
@@ -149,9 +154,14 @@ onmessage=async({data:message})=>{
  }
  if(message.type==='prepare'){
  latest51=message.request;renderGeneration55++;
- const access={},accessInfo={};for(const[id,node]of Object.entries(message.model.nodes)){const a=pedestrianAccess51(graph51,id,node,coords51(id,message.model));access[id]=a.length;accessInfo[id]={provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]}}
- const links=new Set(message.links.flatMap(([a,b])=>[a,b])),transfers=[...links].map(id=>[id,pedestrianTransfers51(graph51,message.model,id,coords51,message.links)]);
- postMessage({type:'prepared',key:message.key,access,accessInfo,transfers});return;
+ const views63={};for(const view of ['actual','proposed']){
+ const model=message.models63?.[view]||message.model,walkLinks=message.links63?.[view]||message.links,access={},accessInfo={},resolvedAccess={};
+ for(const[id,node]of Object.entries(model.nodes)){const a=pedestrianAccess51(graph51,id,node,coords51(id,model));access[id]=a.length;accessInfo[id]={provisional:a.some(a=>a.kind==='provisional'),provisionalAvailable:!!graph51.data.stations[id]?.access.some(a=>a.kind==='provisional'),sources:[...new Set(a.map(a=>a.source||'OSM'))]};resolvedAccess[id]=a.map(a=>({osm:String(graph51.data.nodes[a.node][0]),delay:a.delay,kind:a.kind,source:a.source||'OSM'}))}
+ const links=new Set(walkLinks.flatMap(([a,b])=>[a,b])),transfers=[...links].map(id=>[id,pedestrianTransfers51(graph51,model,id,coords51,walkLinks)]);
+ views63[view]={access,accessInfo,resolvedAccess,transfers};
+ if(!message.models63){views63.proposed=views63.actual;break}
+ }
+ postMessage({type:'prepared',request:message.request,key:message.key,...views63.proposed,views63});return;
  }
  if(message.type==='streets'){
  const p=[(message.ll[1]+3.7)*846.8,(40.42-message.ll[0])*1111.95],near=new Set(),paths=[];
@@ -163,10 +173,10 @@ onmessage=async({data:message})=>{
  const request=message.request;latest51=request;renderGeneration55++;let actual=null,proposed=null;const aStops=new Set(message.actualStops),pStops=new Set(message.proposedStops),current=()=>latest51===request;
  // Process both alternatives for each station while its bounded catchment is hot.
  for(let i=0;i<message.rows.length;i++){
- if(!current())return;const row=[message.rows[i]];actual=pedestrianAreas55(graph51,row,'actual',aStops,message.origin,message.model,coords51,actual);proposed=pedestrianAreas55(graph51,row,'proposed',pStops,message.origin,message.model,coords51,proposed);
+ if(!current())return;const row=[message.rows[i]];actual=pedestrianAreas55(graph51,row,'actual',aStops,message.origin,message.models63?.actual||message.model,coords51,actual);proposed=pedestrianAreas55(graph51,row,'proposed',pStops,message.origin,message.models63?.proposed||message.model,coords51,proposed);
  if(i%4===0){postMessage({type:'progress55',request,phase:'areas',text:'Calculando áreas: '+Math.round((i+1)/message.rows.length*100)+' %'});await pause55()}
  }
- if(!actual)actual=pedestrianAreas55(graph51,[],'actual',aStops,message.origin,message.model,coords51);if(!proposed)proposed=pedestrianAreas55(graph51,[],'proposed',pStops,message.origin,message.model,coords51);
+ if(!actual)actual=pedestrianAreas55(graph51,[],'actual',aStops,message.origin,message.models63?.actual||message.model,coords51);if(!proposed)proposed=pedestrianAreas55(graph51,[],'proposed',pStops,message.origin,message.models63?.proposed||message.model,coords51);
  const output={},snapshot={request};for(const[view,result]of[['actual',actual],['proposed',proposed]]){snapshot[view]=compactAreas55(result);output[view]={missing:result.missing,used:result.used,provisional:result.provisional,box:message.box};result.areas=null}
  actual=proposed=null;if(!current())return;
  for(const view of['actual','proposed']){output[view].image=await paint51(snapshot[view],message.box,message.size,current);if(!output[view].image)return}

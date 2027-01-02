@@ -1,6 +1,6 @@
 {
-  "revision": "62.1",
-  "description": "Alternativas con menos transbordos, sensibilidad y copias reproducibles",
+  "revision": "63.1",
+  "description": "Referencias base congeladas y versionadas, con geometría y conexiones peatonales independientes",
   "pedestrian": "2026-12-31",
   "population": "GHSL 2020"
 }

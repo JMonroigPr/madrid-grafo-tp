@@ -48,6 +48,9 @@ function analysisBundle62(comparison,scene,settings,projectData,metadata){
  delete copy.planning.analysisArchive62;
  copy.planning.analysisArchive62={format:'madrid-accessibility-analysis',schema:1,createdAt:new Date().toISOString(),application:{revision:metadata.revision},method:'Estimación por distancia, velocidad e intervalos; no horarios reales GTFS',reference:'Base del proyecto sin propuestas; conserva ediciones y operación del escenario',scenario:scene.name,settings:JSON.parse(JSON.stringify(settings)),sources:metadata.sources,readiness:metadata.readiness,sensitivity:metadata.sensitivity||null,rows:comparison.rows.map(r=>({...r})),itineraries:{actual:itineraries(comparison.actual),proposed:itineraries(comparison.proposed)},rounding:{clock:'Minuto mostrado por truncamiento; cálculos en segundos',departureSeconds:start},limitations:['Alternativas: menos transbordos y hasta 60 minutos adicionales; mismas condiciones del modelo. Solo se archiva la alternativa del destino seleccionado','La red peatonal utilizada debe coincidir con la versión indicada al reproducir; el paquete no incluye las teselas de fondo ni el grafo peatonal','Las áreas son corredores conectados y no certifican accesibilidad universal ni apertura de accesos']};
  copy.planning.analysisArchive62.parameters={distanceFactor:1.15,operations:{actual:(comparison.actual.lines||[]).map(({r,op})=>({line:r.id,...op})),proposed:(comparison.proposed.lines||[]).map(({r,op})=>({line:r.id,...op}))},finalWalk:{maxMinutes:15,speedKmh:4.5,stairsKmh:3,accessMinutes:2},alternativesMaxExtraMinutes:60};
+ const reference=typeof referenceMetadata63==='function'?referenceMetadata63(scene.model):null;
+ copy.planning.analysisArchive62.referenceVersion63=reference;
+ if(reference)copy.planning.analysisArchive62.reference='Referencia congelada v'+reference.version+' · '+reference.name+' · '+reference.createdAt;
  return copy;
 }
 function departureSensitivity62(scene,settings,engine,destination){

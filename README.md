@@ -50,3 +50,11 @@ Selecciona un destino en Tiempos y accesibilidad para consultar una alternativa 
 **Guardar copia del análisis** genera un JSON importable con el proyecto completo, resultados, condiciones, operación y versiones de fuentes. No sube el proyecto a ningún servidor. Los resultados archivados se conservan; al importar y abrir la vista se recalcula con la aplicación y datos disponibles. Consulta [el alcance y las comprobaciones](Mejoras_producto62.md).
 
 La compilación ejecuta `node --run test` antes de copiar los recursos. Para sincronizar el módulo de análisis tras editarlo: `node scripts/sync-accessibility62.mjs`.
+
+## Referencias congeladas · revisión 63.1
+
+En **Tiempos y accesibilidad → Referencia y método**, pulsa **Fijar nueva versión** después de preparar las conexiones a pie. El selector recupera versiones anteriores o vuelve a la base derivada. La captura guarda la base del escenario sin propuestas; editar después la red, sus coordenadas, operación o trazados no modifica esa versión.
+
+Las versiones se guardan en el proyecto y se conservan en JSON y copias del análisis. Los proyectos anteriores permanecen en modo derivado hasta que decidas fijar una referencia. Consulta [el alcance y la validación](Mejoras_referencia63.md), especialmente la conservación de los recursos peatonales externos para reproducir áreas antiguas.
+
+El módulo se sincroniza con `node scripts/sync-reference63.mjs`. Los cambios peatonales se incorporan al HTML y al trabajador con `node scripts/sync-display56.mjs`.

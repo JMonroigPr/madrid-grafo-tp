@@ -11,6 +11,11 @@ function pedestrianGraph51(data){
 }
 function pedestrianDegree55(graph,node){return Number.isInteger(node)&&node>=0&&node+1<graph.offsets.length?graph.offsets[node+1]-graph.offsets[node]:0}
 function pedestrianAccess51(graph,id,node,ll){
+ // Frozen references never silently rematch an entrance after an update.
+ if(Array.isArray(node?.frozenAccess63)){
+ if(node.frozenGraphVersion63!==graph.version63)return [];
+ return node.frozenAccess63.flatMap(a=>{const index=graph.byId.get(a.osm);return index!==undefined&&pedestrianDegree55(graph,index)&&Number.isFinite(a.delay)&&a.delay>=0?[{node:index,delay:a.delay,kind:a.kind,source:a.source}]:[]});
+ }
  const explicit=node?.walkAccess51;
  if(Array.isArray(explicit))return explicit.slice(0,32).flatMap(a=>{const index=graph.byId.get(String(a?.osm)),p=index!==undefined?graph.data.nodes[index]:null;return p&&Array.isArray(a.station)&&a.station.length===2&&a.station.every(Number.isFinite)&&ll&&Math.hypot((a.station[0]-ll[0])*111.195,(a.station[1]-ll[1])*84.68)<.04&&Math.hypot(p[1]-(ll[1]+3.7)*846.8,p[2]-(40.42-ll[0])*1111.95)<=20?[{node:index,delay:2,kind:'manual'}]:[]});
  const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
