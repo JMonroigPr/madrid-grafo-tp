@@ -1,6 +1,6 @@
 {
-  "revision": "65.1",
-  "description": "Exportación geográfica con fondos incorporados y encuadre completo adaptado al formato",
+  "revision": "65.2",
+  "description": "Opacidad del fondo exportado configurable y conservada por encuadre",
   "pedestrian": "2026-12-31",
   "population": "GHSL 2020"
 }

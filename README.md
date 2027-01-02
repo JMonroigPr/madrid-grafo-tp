@@ -66,3 +66,5 @@ El inspector de Geometría incorpora búsqueda, filtros de procedencia y paginac
 ## Exportación geográfica · revisión 65.1
 
 En Exportar plano → Geográfico puedes elegir el mapa de fondo. La exportación adapta el campo visible a la proporción de salida, incorpora las imágenes y su atribución y avisa si el fondo no está listo. Consulta [alcance y validación](Mejoras_exportacion65.md).
+
+La revisión **65.2** añade «Opacidad del fondo» en la exportación geográfica. Se conserva en cada encuadre guardado y se aplica también a los archivos descargados. Los encuadres anteriores mantienen el 100 % original.

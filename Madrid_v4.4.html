@@ -106,7 +106,7 @@
 <fieldset><legend>Mapa</legend>
 <select id="projection42" aria-label="Tipo de plano"><option value="scheme">Esquema de red</option><option value="geo">Geográfico · norte arriba</option></select>
 <div id="geoNote42" hidden><small>Coordenadas del escenario y de Planificar · Datos. Los tramos sin geometría se representan con rectas.</small>
-<label>Mapa de fondo<select id="background65" aria-label="Mapa de fondo de la exportación"><option value="none">Sin fondo</option><option value="pnoa">Ortofoto IGN · PNOA</option><option value="streets">OpenStreetMap · calles</option><option value="gray">OpenStreetMap · gris</option><option value="density">Densidad de población · 2020</option></select></label><small id="backgroundStatus65" role="status"></small><button id="backgroundRetry65" type="button" hidden>Reintentar fondo</button><label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
+<label>Mapa de fondo<select id="background65" aria-label="Mapa de fondo de la exportación"><option value="none">Sin fondo</option><option value="pnoa">Ortofoto IGN · PNOA</option><option value="streets">OpenStreetMap · calles</option><option value="gray">OpenStreetMap · gris</option><option value="density">Densidad de población · 2020</option></select></label><label>Opacidad del fondo<input id="backgroundOpacity65" aria-label="Opacidad del mapa de fondo" type="range" min="0" max="100" step="5" value="100"><output for="backgroundOpacity65">100%</output></label><small id="backgroundStatus65" role="status"></small><button id="backgroundRetry65" type="button" hidden>Reintentar fondo</button><label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
 <label><input type="checkbox" id="compare">Comparar dos escenarios</label>
 <label>A <select id="sceneA"></select></label><label id="rowB">B <select id="sceneB"></select></label>
 <select id="net" aria-label="Red"><option value="visible">Capas visibles del editor</option><option value="both">Metro y Cercanías</option><option value="train">Cercanías</option><option value="metro">Metro y Metro Ligero</option></select>
@@ -1836,7 +1836,7 @@ function choose(){
  $('projection42').value='geo';bounds={...view44};$('net').value='visible';start={...bounds};setCrop(false);return
  }
  if(!idx){if(geographic())$('area').value=1;bounds=viewport();$('net').value='visible'}
- else if(saved){labels42=saved.labels42&&typeof saved.labels42==='object'?clone(saved.labels42):{};bounds={...saved.rect};restore(saved.style);if(saved.style?.net==='visible')savedView=saved;shifts=Object.fromEntries(Object.entries(saved.shifts||{}).filter(([k,a])=>Array.isArray(a)&&a.length===2&&a.every(finite)))}
+ else if(saved){labels42=saved.labels42&&typeof saved.labels42==='object'?clone(saved.labels42):{};bounds={...saved.rect};$('backgroundOpacity65').value='100';restore(saved.style);if(saved.style?.net==='visible')savedView=saved;shifts=Object.fromEntries(Object.entries(saved.shifts||{}).filter(([k,a])=>Array.isArray(a)&&a.length===2&&a.every(finite)))}
  else if(idx<=Object.keys(presets).length){bounds={...Object.values(presets)[idx-1]};if(idx>1){$('net').value='both';$('ratio').value='auto'}}
  else if(idx===firstSaved-2){
  const ns=[...selected].map(i=>model.nodes[i])
@@ -2091,7 +2091,7 @@ function draw(){
  out+='<g transform="translate(34 '+(h-22-(credit65?30:0))+')"><path d="M0 -7V0H'+len+'v-7" fill="none" stroke="#26495c" stroke-width="3"/><text x="'+(len+14)+'" y="1" font-size="19">≈ '+(km<1?km*1000+' m':km+' km')+'</text></g>'
  }
  out+='<g clip-path="url(#window'+i+')">';
- if(backgroundJob65){const image=publicationImages65.get(backgroundJob65.key)?.data;if(image){const b=backgroundJob65.request.box,[x,y]=xy([b.x,b.y]);out+='<image data-background65="'+provider65+'" href="'+image+'" x="'+x+'" y="'+y+'" width="'+b.w*scale+'" height="'+b.h*scale+'" preserveAspectRatio="none"/>'}}
+ if(backgroundJob65){const image=publicationImages65.get(backgroundJob65.key)?.data;if(image){const b=backgroundJob65.request.box,[x,y]=xy([b.x,b.y]);out+='<image data-background65="'+provider65+'" href="'+image+'" x="'+x+'" y="'+y+'" width="'+b.w*scale+'" height="'+b.h*scale+'" opacity="'+(clamp(Number(val('backgroundOpacity65')??100),0,100)/100)+'" preserveAspectRatio="none"/>'}}
  if(geographic())out+=background44(xy,1.3,on('base44'),on('water44'))
  if(!geographic()&&on('zones')&&!combined)for(const z of s.m.zones)out+='<polygon points="'+z.points.map(p=>pt(xy(p))).join(' ')+'" fill="'+z.fill+'" opacity=".65"/>'
  out+='<g fill="none">'+s.lines.sort((a,b)=>Number(b.common)-Number(a.common)||(+!!a.r.proposal)-(+!!b.r.proposal)).map(l=>l.html).join('')+'</g>'
@@ -2141,6 +2141,7 @@ function render(){
  $('downloadPair').textContent=val('kind')==='PDF'?'PDF · 2 páginas':'Ambas en ZIP'
  $('removeArea').disabled=valNum('area')<firstSaved
  $('caption').hidden=!on('heading')
+ $('backgroundOpacity65').disabled=!geographic()||val('background65')==='none';
  $('fixed').disabled=geographic();$('zones').disabled=geographic()||(val('net')==='visible'?model.combined:val('net')!=='train')
  $('pubControls').querySelectorAll('input[type=range]').forEach(r=>r.nextElementSibling.textContent=r.value+'%')
  try{pages=draw();showPage();loadBackground65()}catch(e){pages=[];sheet.innerHTML='';$('report').textContent=e.message}
@@ -4466,7 +4467,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='65.1';
+const RELEASE61='65.2';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;
