@@ -62,3 +62,7 @@ El módulo se sincroniza con `node scripts/sync-reference63.mjs`. Los cambios pe
 ## Calidad y rendimiento · revisión 64.2
 
 El inspector de Geometría incorpora búsqueda, filtros de procedencia y paginación. Tiempos y accesibilidad añade «Rendimiento del cálculo» y procedencia de los accesos preparados. Las vistas idénticas comparten trabajo peatonal; cualquier diferencia mantiene cálculos independientes. Consulta [alcance y validación](Mejoras_calidad64.md).
+
+## Exportación geográfica · revisión 65.1
+
+En Exportar plano → Geográfico puedes elegir el mapa de fondo. La exportación adapta el campo visible a la proporción de salida, incorpora las imágenes y su atribución y avisa si el fondo no está listo. Consulta [alcance y validación](Mejoras_exportacion65.md).

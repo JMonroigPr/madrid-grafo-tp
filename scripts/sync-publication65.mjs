@@ -1,0 +1,2 @@
+import fs from 'node:fs';
+const file='Madrid_v4.4.html',module=fs.readFileSync('scripts/publication65.js','utf8').trim();let html=fs.readFileSync(file,'utf8');const start=html.indexOf('/* PUBLICATION65_START */'),end=html.indexOf('/* PUBLICATION65_END */');html=start<0?html.replace('function validImport(m){',module+'\nfunction validImport(m){'):html.slice(0,start)+module+html.slice(end+'/* PUBLICATION65_END */'.length);fs.writeFileSync(file,html);

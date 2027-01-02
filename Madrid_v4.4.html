@@ -106,7 +106,7 @@
 <fieldset><legend>Mapa</legend>
 <select id="projection42" aria-label="Tipo de plano"><option value="scheme">Esquema de red</option><option value="geo">Geográfico · norte arriba</option></select>
 <div id="geoNote42" hidden><small>Coordenadas del escenario y de Planificar · Datos. Los tramos sin geometría se representan con rectas.</small>
-<label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
+<label>Mapa de fondo<select id="background65" aria-label="Mapa de fondo de la exportación"><option value="none">Sin fondo</option><option value="pnoa">Ortofoto IGN · PNOA</option><option value="streets">OpenStreetMap · calles</option><option value="gray">OpenStreetMap · gris</option><option value="density">Densidad de población · 2020</option></select></label><small id="backgroundStatus65" role="status"></small><button id="backgroundRetry65" type="button" hidden>Reintentar fondo</button><label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
 <label><input type="checkbox" id="compare">Comparar dos escenarios</label>
 <label>A <select id="sceneA"></select></label><label id="rowB">B <select id="sceneB"></select></label>
 <select id="net" aria-label="Red"><option value="visible">Capas visibles del editor</option><option value="both">Metro y Cercanías</option><option value="train">Cercanías</option><option value="metro">Metro y Metro Ligero</option></select>
@@ -859,6 +859,27 @@ function runtimeRows64(metrics){
  if(m.prepare)rows.push(['Preparación compartida',m.prepare.reused?'Sí · modelos idénticos':'No · modelos independientes']);if(m.areas)rows.push(['Áreas compartidas',m.areas.reused?'Sí · mismos modelos, paradas y tiempos':'No · comparación independiente']);if(m.load)rows.push(['Calles / conexiones',(m.load.nodes??0).toLocaleString('es-ES')+' / '+(m.load.edges??0).toLocaleString('es-ES')]);return rows;
 }
 /* QUALITY64_END */
+/* PUBLICATION65_START */
+function publicationFrame65(bounds,width,height){
+ if(!bounds||![bounds.x,bounds.y,bounds.w,bounds.h,width,height].every(Number.isFinite)||Math.min(bounds.w,bounds.h,width,height)<=0)throw Error('Encuadre no válido');
+ const scale=Math.min(width/bounds.w,height/bounds.h),w=width/scale,h=height/scale;return{x:bounds.x+(bounds.w-w)/2,y:bounds.y+(bounds.h-h)/2,w,h,scale};
+}
+const publicationImages65=new Map();
+function publicationCredit65(provider){return({pnoa:'Ortofoto PNOA · IGN / CNIG · CC BY 4.0',streets:'© OpenStreetMap contributors · openstreetmap.org/copyright',gray:'© OpenStreetMap contributors · openstreetmap.org/copyright',density:'Población 2020 · GHSL R2023A · JRC / CIESIN · CC BY 4.0'})[provider]||''}
+function publicationRequest65(provider,frame,width,height){
+ if(provider==='none')return null;const request=backgroundRequest56(provider,frame,width,height);if(!request)throw Error('No se puede cargar el fondo para este encuadre');return {provider,request,key:JSON.stringify([provider,request])};
+}
+function preparePublication65(job){
+ if(!job)return Promise.resolve(null);const old=publicationImages65.get(job.key);if(old)return old.promise;
+ const entry={data:null,error:null,promise:null};entry.promise=(async()=>{let temporary=null;try{
+ const url=['streets','gray'].includes(job.provider)?temporary=await streetImage56(job.request):job.request.url;
+ const response=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error('HTTP '+response.status);let blob=await response.blob();
+ if(job.provider==='gray'){const object=URL.createObjectURL(blob);try{const image=new Image();image.src=object;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const ctx=canvas.getContext('2d');ctx.filter='grayscale(1)';ctx.drawImage(image,0,0);blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('No se pudo preparar el fondo gris')),'image/png'))}finally{URL.revokeObjectURL(object)}}
+ entry.data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('No se pudo incorporar la imagen'));reader.readAsDataURL(blob)});return entry.data;
+ }catch(error){entry.error=error.message;throw error}finally{if(temporary)URL.revokeObjectURL(temporary)}})();
+ publicationImages65.set(job.key,entry);while(publicationImages65.size>6)publicationImages65.delete(publicationImages65.keys().next().value);return entry.promise;
+}
+/* PUBLICATION65_END */
 function validImport(m){
  if(m?.references63!=null&&!validReferences63(m.references63))return false
  if(m?.routes?.some(r=>r.calculation46!=null&&(!r.calculation46||typeof r.calculation46!=='object'||Array.isArray(r.calculation46)||Object.keys(r.calculation46).length>1000||Object.keys(r.calculation46).some(k=>k.length>10000)||Object.values(r.calculation46).some(v=>typeof v!=='boolean'))))return false
@@ -1758,7 +1779,7 @@ const panel=$('pub'),sheet=$('sheet'),val=k=>$(k).value,on=k=>$(k).checked,
 $('sliders').innerHTML=range('cOpacity','Cercanías',0,100,75)+range('mOpacity','Metro',0,100,50)+range('l12','MetroSur',0,100,80)+range('proOpacity','Propuestas',0,100,100)+range('widthBase','Grosor base',40,200,100)+range('widthPro','Grosor nuevo',40,240,145)+range('gap42','Separación',75,180,100)+range('node42','Símbolos',60,145,100)
 $('fontRange').innerHTML=range('fontPct','Tamaño',60,170,100)
 const presets={'Red completa':BASE_VIEW,'Sur de Madrid':{x:118,y:847,w:590,h:390},'Centro de Madrid':{x:434,y:470,w:316,h:322},'Corredor del Henares':{x:726,y:259,w:606,h:420},'Chamartín y Nuevos Ministerios':{x:475,y:353,w:282,h:228}}
-let labels42={},fit42=false,wipe=false,stats42=[]
+let labels42={},fit42=false,wipe=false,stats42=[],backgroundJob65=null,backgroundSerial65=0
 const geographic=()=>val('projection42')==='geo'
 function edit42(){
  const v=labels42[val('station42')]
@@ -1832,7 +1853,7 @@ function open(){
  $('sceneA').value=active;$('sceneB').value=active===0?1:0
  $('compare').checked=false;$('compare').disabled=scenarios.length<2
  clearTimeout(timer);restore(defaults431);$('frameName').value='';$('split42').value=50;moving=null
- panel.dataset.generation=String(generation431);areaOptions();restore(publication.style);if(geoMode44){$('area').value=0;$('projection42').value='geo';$('base44').checked=$('towns44').checked;$('water44').checked=$('river44').checked;$('routes44').checked=$('shapes44').checked;$('ratio').value='auto'}choose();panel.showModal();render()
+ panel.dataset.generation=String(generation431);areaOptions();restore(publication.style);if(geoMode44){$('area').value=0;$('projection42').value='geo';$('base44').checked=$('towns44').checked;$('water44').checked=$('river44').checked;$('routes44').checked=$('shapes44').checked;$('ratio').value='auto';if(!Object.hasOwn(publication.style||{},'background65'))$('background65').value=$('satelliteProvider44').value}choose();panel.showModal();render()
 }
 $('publish').onclick=open
 $('leave').onclick=()=>panel.close()
@@ -1860,6 +1881,8 @@ $('pubControls').oninput=e=>{
  bounds={...BASE_VIEW};start={...bounds};$('area').value=1
  }
  if(id==='look')style()
+ if(id==='background65'&&val('background65')!=='none')$('clearBg').checked=false;
+ if(id==='clearBg'&&on('clearBg'))$('background65').value='none';
  if(id==='compare'){
  const pair=on('compare')
  if(pair){$('sceneA').value=active===0?1:0;$('sceneB').value=active;$('net').value=model.combined?'both':'train'}
@@ -1946,9 +1969,9 @@ function draw(){
  const pts=geographic()?(on('routes44')?seg44(s.m,[...groups.values()][0],e.a,e.b).path:[pos(s.nodes[e.a]),pos(s.nodes[e.b])]):geometry(e,[pos(s.nodes[e.a]),...e.handles,pos(s.nodes[e.b])])
  if(pts.length<2)continue
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
- if(Math.min(...xs)>bounds.x+bounds.w||Math.max(...xs)<bounds.x||Math.min(...ys)>bounds.y+bounds.h||Math.max(...ys)<bounds.y)continue
+ // Full route geometry remains available when the output aspect expands the frame.
  const g=[...groups.values()];segments.push({pts,g,e})
- for(const r of g){used.add(r.group);hits.set(r.group,r)}
+ for(const r of g){if(Math.min(...xs)<=bounds.x+bounds.w&&Math.max(...xs)>=bounds.x&&Math.min(...ys)<=bounds.y+bounds.h&&Math.max(...ys)>=bounds.y){used.add(r.group);hits.set(r.group,r)}}
  }
  layers.push({...s,stops,segments,used})
  }
@@ -1962,11 +1985,13 @@ function draw(){
  if(lx+len>w-10){lx=32;ly+=38}
  legend.push({x:lx,y:ly,r,name});lx+=len
  }
- const ruler=geographic()&&on("scale42"),bottom=(legend.length?ly+69:0)+(ruler?52:0),available=h-top-bottom
+ const provider65=geographic()?val('background65'):'none',credit65=publicationCredit65(provider65);
+ const ruler=geographic()&&on("scale42"),bottom=(legend.length?ly+69:0)+(ruler?52:0)+(credit65?30:0),available=h-top-bottom
  if(available<145)throw Error('Aumenta la altura o desactiva la leyenda y el título.')
- const scale=Math.min(w/bounds.w,available/bounds.h),mw=bounds.w*scale,mh=bounds.h*scale,ox=(w-mw)/2,oy=top+(available-mh)/2
- const xy=([x,y])=>[ox+(x-bounds.x)*scale,oy+(y-bounds.y)*scale]
- rendered={scale,ox,oy,mw,mh}
+ const frame65=publicationFrame65(bounds,w,available),scale=frame65.scale,mw=w,mh=available,ox=0,oy=top;
+ const xy=([x,y])=>[ox+(x-frame65.x)*scale,oy+(y-frame65.y)*scale];
+ backgroundJob65=publicationRequest65(provider65,frame65,W,H*available/h);
+ rendered={scale,ox,oy,mw,mh,frame65}
  const unit=clamp(scale*.67,.7,1.9),base=unit*3.1*valNum('widthBase')/100,pro=unit*3.1*valNum('widthPro')/100
  const font=clamp(10+scale*4.6,13,28)*valNum('fontPct')/100
  for(const [index,s] of layers.entries()){
@@ -2059,12 +2084,14 @@ function draw(){
  let out='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial,sans-serif" fill="#163847" stroke-linecap="round" stroke-linejoin="round">'
  if(!on('clearBg'))out+='<rect width="100%" height="100%" fill="white"/>'
  if(top)out+='<text x="32" y="53" font-size="38" font-weight="700">'+xml(s.name)+'</text><text x="33" y="90" font-size="23">'+xml(val('caption'))+'</text>'
- out+='<defs><clipPath id="window'+i+'"><rect x="'+ox+'" y="'+oy+'" width="'+mw+'" height="'+mh+'"/></clipPath></defs><g clip-path="url(#window'+i+')">'
+ out+='<defs><clipPath id="window'+i+'"><rect x="'+ox+'" y="'+oy+'" width="'+mw+'" height="'+mh+'"/></clipPath></defs>'
  if(ruler){
  const km=[.05,.1,.2,.5,1,2,5,10,20,50,100].filter(n=>n*10*scale<w*.22).at(-1)||.01
  const len=km*scale*10
- out+='<g transform="translate(34 '+(h-22)+')"><path d="M0 -7V0H'+len+'v-7" fill="none" stroke="#26495c" stroke-width="3"/><text x="'+(len+14)+'" y="1" font-size="19">≈ '+(km<1?km*1000+' m':km+' km')+'</text></g>'
+ out+='<g transform="translate(34 '+(h-22-(credit65?30:0))+')"><path d="M0 -7V0H'+len+'v-7" fill="none" stroke="#26495c" stroke-width="3"/><text x="'+(len+14)+'" y="1" font-size="19">≈ '+(km<1?km*1000+' m':km+' km')+'</text></g>'
  }
+ out+='<g clip-path="url(#window'+i+')">';
+ if(backgroundJob65){const image=publicationImages65.get(backgroundJob65.key)?.data;if(image){const b=backgroundJob65.request.box,[x,y]=xy([b.x,b.y]);out+='<image data-background65="'+provider65+'" href="'+image+'" x="'+x+'" y="'+y+'" width="'+b.w*scale+'" height="'+b.h*scale+'" preserveAspectRatio="none"/>'}}
  if(geographic())out+=background44(xy,1.3,on('base44'),on('water44'))
  if(!geographic()&&on('zones')&&!combined)for(const z of s.m.zones)out+='<polygon points="'+z.points.map(p=>pt(xy(p))).join(' ')+'" fill="'+z.fill+'" opacity=".65"/>'
  out+='<g fill="none">'+s.lines.sort((a,b)=>Number(b.common)-Number(a.common)||(+!!a.r.proposal)-(+!!b.r.proposal)).map(l=>l.html).join('')+'</g>'
@@ -2072,6 +2099,7 @@ function draw(){
  out+=s.leaders.join('')+s.marks.join('')+s.texts.join('')
  if(geographic()&&on('water44'))out+=riverLabel44(xy,1.3,boxes,{x:ox,y:oy,w:mw,h:mh},'river-label-export'+i)
  out+='</g>'
+ if(credit65)out+='<text x="32" y="'+(h-8)+'" font-size="14" fill="#415c6b">'+xml(credit65)+'</text>';
  if(bottom)out+='<path d="M32 '+(h-bottom+5)+'h1536" stroke="#cad9dc" stroke-width="1.5"/>'
  for(const {r,x,y,name} of legend)if(s.used.has(r.group)){
  const y0=h-bottom+y+39
@@ -2115,9 +2143,16 @@ function render(){
  $('caption').hidden=!on('heading')
  $('fixed').disabled=geographic();$('zones').disabled=geographic()||(val('net')==='visible'?model.combined:val('net')!=='train')
  $('pubControls').querySelectorAll('input[type=range]').forEach(r=>r.nextElementSibling.textContent=r.value+'%')
- try{pages=draw();showPage()}catch(e){pages=[];sheet.innerHTML='';$('report').textContent=e.message}
+ try{pages=draw();showPage();loadBackground65()}catch(e){pages=[];sheet.innerHTML='';$('report').textContent=e.message}
 }
-$('kind').onchange=render
+function loadBackground65(){
+ const job=backgroundJob65,serial=++backgroundSerial65,entry=job&&publicationImages65.get(job.key),status=$('backgroundStatus65');$('backgroundRetry65').hidden=true;
+ const pending=!!job&&!entry?.data; $('downloadOne').disabled=pending||wipe;$('downloadPair').disabled=pending;
+ if(!job){status.textContent='';return}if(entry?.data){status.textContent='Fondo incorporado · '+publicationCredit65(job.provider);return}if(entry?.error){status.textContent='No se pudo incorporar el fondo: '+entry.error+'. Reintenta o elige Sin fondo.';$('backgroundRetry65').hidden=false;return}
+ status.textContent='Cargando fondo para el encuadre…';preparePublication65(job).then(()=>{if(serial===backgroundSerial65&&panel.open)render()}).catch(()=>{if(serial===backgroundSerial65&&panel.open)loadBackground65()});
+}
+ $('backgroundRetry65').onclick=()=>{if(backgroundJob65)publicationImages65.delete(backgroundJob65.key);render()};
+ $('kind').onchange=render
 $('sideA').onclick=()=>{wipe=false;side=0;render()}
 $('sideB').onclick=()=>{wipe=false;side=1;render()}
 function setCrop(b){crop=b;sheet.classList.toggle('cropping',b);$('crop').classList.toggle('on',b);$('crop').textContent=b?'Cancelar recorte':'Recortar'}
@@ -2135,7 +2170,7 @@ function loc(e){
 sheet.onwheel=e=>{
  e.preventDefault();if(!pages.length||dragging||moving)return
  const [x,y]=loc(e),{ox,oy,scale}=rendered
- zoomPage(e.deltaY>0?1.12:.89,bounds.x+(x-ox)/scale,bounds.y+(y-oy)/scale)
+ zoomPage(e.deltaY>0?1.12:.89,rendered.frame65.x+(x-ox)/scale,rendered.frame65.y+(y-oy)/scale)
 }
 $('resetLabels').onclick=()=>{shifts={};render()}
 sheet.ondblclick=e=>{
@@ -2181,7 +2216,7 @@ sheet.onpointerup=e=>{
  }
  if(crop){
  const w=Math.abs(x-p[0])/scale,h=Math.abs(y-p[1])/scale
- if(Math.min(w,h)>10){bounds={x:old.x+(Math.min(x,p[0])-ox)/scale,y:old.y+(Math.min(y,p[1])-oy)/scale,w,h};$('ratio').value='auto'}
+ if(Math.min(w,h)>10){bounds={x:rendered.frame65.x+(Math.min(x,p[0])-ox)/scale,y:rendered.frame65.y+(Math.min(y,p[1])-oy)/scale,w,h};$('ratio').value='auto'}
  setCrop(false)
  }else bounds={...old,x:old.x-(x-p[0])/scale,y:old.y-(y-p[1])/scale}
  dragging=null;custom();render()
@@ -2239,7 +2274,8 @@ async function pdfFile(codes){
  return new Blob(chunks,{type:'application/pdf'})
 }
 async function save(pair){
- render();if(!pages.length)return
+ render();if(!pages.length)return;
+ if(backgroundJob65&&!publicationImages65.get(backgroundJob65.key)?.data){$('report').textContent='Espera a que se incorpore el fondo o selecciona Sin fondo.';return}
  const kind=val('kind'),codes=(pair?pages:[pages[side]]).map(code=>code.replace(/ data-(?:key|stop42|x|y)="[^"]*"/g,''))
  const names=codes.map((_,i)=>((pair?i:side)?'B-':'A-')+scenarios[valNum((pair?i:side)?'sceneB':'sceneA')].name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g,'-').slice(0,60))
  $('downloadPair').disabled=$('downloadOne').disabled=true
@@ -4430,7 +4466,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='64.2';
+const RELEASE61='65.1';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;
