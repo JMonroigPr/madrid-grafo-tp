@@ -18,4 +18,19 @@ function preparePublication65(job){
  }catch(error){entry.error=error.message;throw error}finally{if(temporary)URL.revokeObjectURL(temporary)}})();
  publicationImages65.set(job.key,entry);while(publicationImages65.size>6)publicationImages65.delete(publicationImages65.keys().next().value);return entry.promise;
 }
+
+const publicationRoads66={data:null,promise:null,error:null};
+function preparePublicationRoads66(){
+ if(publicationRoads66.data)return Promise.resolve(publicationRoads66.data);
+ if(publicationRoads66.promise)return publicationRoads66.promise;
+ publicationRoads66.promise=(async()=>{try{const response=await fetch('roads56.json',{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(data.schema!==1||!data.routes||!Object.values(data.routes).every(paths=>Array.isArray(paths)&&paths.every(path=>Array.isArray(path)&&path.length>=2&&path.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))))throw Error('Capa de carreteras no compatible');publicationRoads66.data=data;return data}catch(error){publicationRoads66.error=error.message;throw error}})();return publicationRoads66.promise;
+}
+function publicationRoadMarkup66(data,xy,frame,boxes,width,opacity){
+ if(!data)return '';const placed=[...boxes],inside=p=>p[0]>=frame.x+24&&p[0]<=frame.x+frame.w-24&&p[1]>=frame.y+10&&p[1]<=frame.y+frame.h-10,escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let out='<g data-roads66="true" opacity="'+Math.max(0,Math.min(1,Number(opacity)))+'" fill="none" stroke-linecap="round" stroke-linejoin="round">',labels='';
+ for(const[ref,paths]of Object.entries(data.routes)){
+ out+='<path d="'+paths.map(path=>'M'+path.map(p=>xy(p).join(',')).join('L')).join('')+'" stroke="#8e979d" stroke-width="'+width*1.6+'"><title>'+escape(ref)+' · carretera · OpenStreetMap</title></path>';
+ for(const path of [...paths].sort((a,b)=>b.length-a.length)){const p=xy(path[Math.floor(path.length/2)]),[x,y]=p,b=[x-24,y-10,x+24,y+10];if(!inside(p)||placed.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]))continue;placed.push(b);labels+='<g><rect x="'+b[0]+'" y="'+b[1]+'" width="48" height="20" rx="3" fill="white" stroke="#8e979d" stroke-width="1"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" fill="#52616a">'+escape(ref)+'</text></g>';break}
+ }return out+labels+'</g>';
+}
 /* PUBLICATION65_END */

@@ -68,3 +68,7 @@ El inspector de Geometría incorpora búsqueda, filtros de procedencia y paginac
 En Exportar plano → Geográfico puedes elegir el mapa de fondo. La exportación adapta el campo visible a la proporción de salida, incorpora las imágenes y su atribución y avisa si el fondo no está listo. Consulta [alcance y validación](Mejoras_exportacion65.md).
 
 La revisión **65.2** añade «Opacidad del fondo» en la exportación geográfica. Se conserva en cada encuadre guardado y se aplica también a los archivos descargados. Los encuadres anteriores mantienen el 100 % original.
+
+## Carreteras y tamaño de estaciones · revisión 66.1
+
+Exportar plano incorpora autovías y autopistas con opacidad independiente. «Tamaño de las estaciones» queda a la vista en Estilo y permite reducir también los intercambiadores. Los controles se conservan por encuadre y se aplican a las descargas. Consulta [alcance y validación](Mejoras_exportacion66.md).

@@ -106,7 +106,7 @@
 <fieldset><legend>Mapa</legend>
 <select id="projection42" aria-label="Tipo de plano"><option value="scheme">Esquema de red</option><option value="geo">Geográfico · norte arriba</option></select>
 <div id="geoNote42" hidden><small>Coordenadas del escenario y de Planificar · Datos. Los tramos sin geometría se representan con rectas.</small>
-<label>Mapa de fondo<select id="background65" aria-label="Mapa de fondo de la exportación"><option value="none">Sin fondo</option><option value="pnoa">Ortofoto IGN · PNOA</option><option value="streets">OpenStreetMap · calles</option><option value="gray">OpenStreetMap · gris</option><option value="density">Densidad de población · 2020</option></select></label><label>Opacidad del fondo<input id="backgroundOpacity65" aria-label="Opacidad del mapa de fondo" type="range" min="0" max="100" step="5" value="100"><output for="backgroundOpacity65">100%</output></label><small id="backgroundStatus65" role="status"></small><button id="backgroundRetry65" type="button" hidden>Reintentar fondo</button><label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
+<label>Mapa de fondo<select id="background65" aria-label="Mapa de fondo de la exportación"><option value="none">Sin fondo</option><option value="pnoa">Ortofoto IGN · PNOA</option><option value="streets">OpenStreetMap · calles</option><option value="gray">OpenStreetMap · gris</option><option value="density">Densidad de población · 2020</option></select></label><label>Opacidad del fondo<input id="backgroundOpacity65" aria-label="Opacidad del mapa de fondo" type="range" min="0" max="100" step="5" value="100"><output for="backgroundOpacity65">100%</output></label><small id="backgroundStatus65" role="status"></small><button id="backgroundRetry65" type="button" hidden>Reintentar fondo</button><label><input id="roadsExport66" type="checkbox">Autovías y autopistas</label><label>Opacidad de las carreteras<input id="roadsOpacity66" aria-label="Opacidad de las autovías y autopistas" type="range" min="0" max="100" step="5" value="60"><output for="roadsOpacity66">60%</output></label><small>M-30 · M-40 · M-50 · M-607 · A-1 a A-6 · A-42 · R-5</small><small id="roadsExportStatus66" role="status"></small><button id="roadsExportRetry66" type="button" hidden>Reintentar carreteras</button><label><input type="checkbox" checked id="routes44">Trazados de referencia</label><label><input type="checkbox" id="base44">Municipios</label><label><input type="checkbox" id="water44">Manzanares</label><label><input type="checkbox" checked id="scale42">Escala aproximada</label><small id="missing42"></small></div>
 <label><input type="checkbox" id="compare">Comparar dos escenarios</label>
 <label>A <select id="sceneA"></select></label><label id="rowB">B <select id="sceneB"></select></label>
 <select id="net" aria-label="Red"><option value="visible">Capas visibles del editor</option><option value="both">Metro y Cercanías</option><option value="train">Cercanías</option><option value="metro">Metro y Metro Ligero</option></select>
@@ -120,7 +120,7 @@
 </fieldset>
 <fieldset><legend>Estilo</legend>
 <select id="look" aria-label="Estilo"><option value="social">Divulgación</option><option value="plain">Esquemático</option><option value="mini">Minimalista</option><option value="change">Destacar propuestas</option></select>
-<details><summary>Intensidad y grosor</summary><div id="sliders"></div></details>
+<div id="stationSymbols66"></div><small>Reduce los círculos para dejar más visible el trazado; 100 % conserva el tamaño habitual.</small><details><summary>Intensidad y grosor</summary><div id="sliders"></div></details>
 <label><input id="bridges42" type="checkbox" checked>Separar cruces con un halo</label>
 <label><input id="foot42" type="checkbox" checked>Enlaces a pie</label>
 <label><input type="checkbox" id="hubs" checked>Destacar intercambiadores</label>
@@ -878,6 +878,21 @@ function preparePublication65(job){
  entry.data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('No se pudo incorporar la imagen'));reader.readAsDataURL(blob)});return entry.data;
  }catch(error){entry.error=error.message;throw error}finally{if(temporary)URL.revokeObjectURL(temporary)}})();
  publicationImages65.set(job.key,entry);while(publicationImages65.size>6)publicationImages65.delete(publicationImages65.keys().next().value);return entry.promise;
+}
+
+const publicationRoads66={data:null,promise:null,error:null};
+function preparePublicationRoads66(){
+ if(publicationRoads66.data)return Promise.resolve(publicationRoads66.data);
+ if(publicationRoads66.promise)return publicationRoads66.promise;
+ publicationRoads66.promise=(async()=>{try{const response=await fetch('roads56.json',{signal:AbortSignal.timeout(30000)});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(data.schema!==1||!data.routes||!Object.values(data.routes).every(paths=>Array.isArray(paths)&&paths.every(path=>Array.isArray(path)&&path.length>=2&&path.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))))throw Error('Capa de carreteras no compatible');publicationRoads66.data=data;return data}catch(error){publicationRoads66.error=error.message;throw error}})();return publicationRoads66.promise;
+}
+function publicationRoadMarkup66(data,xy,frame,boxes,width,opacity){
+ if(!data)return '';const placed=[...boxes],inside=p=>p[0]>=frame.x+24&&p[0]<=frame.x+frame.w-24&&p[1]>=frame.y+10&&p[1]<=frame.y+frame.h-10,escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let out='<g data-roads66="true" opacity="'+Math.max(0,Math.min(1,Number(opacity)))+'" fill="none" stroke-linecap="round" stroke-linejoin="round">',labels='';
+ for(const[ref,paths]of Object.entries(data.routes)){
+ out+='<path d="'+paths.map(path=>'M'+path.map(p=>xy(p).join(',')).join('L')).join('')+'" stroke="#8e979d" stroke-width="'+width*1.6+'"><title>'+escape(ref)+' · carretera · OpenStreetMap</title></path>';
+ for(const path of [...paths].sort((a,b)=>b.length-a.length)){const p=xy(path[Math.floor(path.length/2)]),[x,y]=p,b=[x-24,y-10,x+24,y+10];if(!inside(p)||placed.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]))continue;placed.push(b);labels+='<g><rect x="'+b[0]+'" y="'+b[1]+'" width="48" height="20" rx="3" fill="white" stroke="#8e979d" stroke-width="1"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" fill="#52616a">'+escape(ref)+'</text></g>';break}
+ }return out+labels+'</g>';
 }
 /* PUBLICATION65_END */
 function validImport(m){
@@ -1776,10 +1791,11 @@ document.addEventListener('keydown',e=>{if(document.querySelector('.hub43[open]'
 ;(()=>{
 const panel=$('pub'),sheet=$('sheet'),val=k=>$(k).value,on=k=>$(k).checked,
  valNum=k=>+val(k),range=(id,label,min,max,v)=>'<label>'+label+'<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"><output></output></label>'
-$('sliders').innerHTML=range('cOpacity','Cercanías',0,100,75)+range('mOpacity','Metro',0,100,50)+range('l12','MetroSur',0,100,80)+range('proOpacity','Propuestas',0,100,100)+range('widthBase','Grosor base',40,200,100)+range('widthPro','Grosor nuevo',40,240,145)+range('gap42','Separación',75,180,100)+range('node42','Símbolos',60,145,100)
+$('sliders').innerHTML=range('cOpacity','Cercanías',0,100,75)+range('mOpacity','Metro',0,100,50)+range('l12','MetroSur',0,100,80)+range('proOpacity','Propuestas',0,100,100)+range('widthBase','Grosor base',40,200,100)+range('widthPro','Grosor nuevo',40,240,145)+range('gap42','Separación',75,180,100)
+$('stationSymbols66').innerHTML=range('node42','Tamaño de las estaciones',25,200,100)
 $('fontRange').innerHTML=range('fontPct','Tamaño',60,170,100)
 const presets={'Red completa':BASE_VIEW,'Sur de Madrid':{x:118,y:847,w:590,h:390},'Centro de Madrid':{x:434,y:470,w:316,h:322},'Corredor del Henares':{x:726,y:259,w:606,h:420},'Chamartín y Nuevos Ministerios':{x:475,y:353,w:282,h:228}}
-let labels42={},fit42=false,wipe=false,stats42=[],backgroundJob65=null,backgroundSerial65=0
+let labels42={},fit42=false,wipe=false,stats42=[],backgroundJob65=null,backgroundSerial65=0,roadsSerial66=0
 const geographic=()=>val('projection42')==='geo'
 function edit42(){
  const v=labels42[val('station42')]
@@ -1836,7 +1852,7 @@ function choose(){
  $('projection42').value='geo';bounds={...view44};$('net').value='visible';start={...bounds};setCrop(false);return
  }
  if(!idx){if(geographic())$('area').value=1;bounds=viewport();$('net').value='visible'}
- else if(saved){labels42=saved.labels42&&typeof saved.labels42==='object'?clone(saved.labels42):{};bounds={...saved.rect};$('backgroundOpacity65').value='100';restore(saved.style);if(saved.style?.net==='visible')savedView=saved;shifts=Object.fromEntries(Object.entries(saved.shifts||{}).filter(([k,a])=>Array.isArray(a)&&a.length===2&&a.every(finite)))}
+ else if(saved){labels42=saved.labels42&&typeof saved.labels42==='object'?clone(saved.labels42):{};bounds={...saved.rect};$('backgroundOpacity65').value='100';restore(saved.style);$('roadsExport66').checked=saved.style?.roadsExport66===true;$('roadsOpacity66').value=saved.style?.roadsOpacity66??'60';$('node42').value=saved.style?.node42??'100';if(saved.style?.net==='visible')savedView=saved;shifts=Object.fromEntries(Object.entries(saved.shifts||{}).filter(([k,a])=>Array.isArray(a)&&a.length===2&&a.every(finite)))}
  else if(idx<=Object.keys(presets).length){bounds={...Object.values(presets)[idx-1]};if(idx>1){$('net').value='both';$('ratio').value='auto'}}
  else if(idx===firstSaved-2){
  const ns=[...selected].map(i=>model.nodes[i])
@@ -1853,7 +1869,7 @@ function open(){
  $('sceneA').value=active;$('sceneB').value=active===0?1:0
  $('compare').checked=false;$('compare').disabled=scenarios.length<2
  clearTimeout(timer);restore(defaults431);$('frameName').value='';$('split42').value=50;moving=null
- panel.dataset.generation=String(generation431);areaOptions();restore(publication.style);if(geoMode44){$('area').value=0;$('projection42').value='geo';$('base44').checked=$('towns44').checked;$('water44').checked=$('river44').checked;$('routes44').checked=$('shapes44').checked;$('ratio').value='auto';if(!Object.hasOwn(publication.style||{},'background65'))$('background65').value=$('satelliteProvider44').value}choose();panel.showModal();render()
+ panel.dataset.generation=String(generation431);areaOptions();restore(publication.style);if(geoMode44){$('area').value=0;$('projection42').value='geo';$('base44').checked=$('towns44').checked;$('water44').checked=$('river44').checked;$('routes44').checked=$('shapes44').checked;$('ratio').value='auto';if(!Object.hasOwn(publication.style||{},'background65'))$('background65').value=$('satelliteProvider44').value;if(!Object.hasOwn(publication.style||{},'roadsExport66'))$('roadsExport66').checked=$('roads56').checked}choose();panel.showModal();render()
 }
 $('publish').onclick=open
 $('leave').onclick=()=>panel.close()
@@ -1985,7 +2001,7 @@ function draw(){
  if(lx+len>w-10){lx=32;ly+=38}
  legend.push({x:lx,y:ly,r,name});lx+=len
  }
- const provider65=geographic()?val('background65'):'none',credit65=publicationCredit65(provider65);
+ const provider65=geographic()?val('background65'):'none',credit65=[publicationCredit65(provider65),geographic()&&on('roadsExport66')?'Carreteras: © OpenStreetMap contributors · ODbL':'' ].filter(Boolean).join(' · ');
  const ruler=geographic()&&on("scale42"),bottom=(legend.length?ly+69:0)+(ruler?52:0)+(credit65?30:0),available=h-top-bottom
  if(available<145)throw Error('Aumenta la altura o desactiva la leyenda y el título.')
  const frame65=publicationFrame65(bounds,w,available),scale=frame65.scale,mw=w,mh=available,ox=0,oy=top;
@@ -2018,15 +2034,15 @@ function draw(){
  const group=new Set(rs.map(r=>r.group)),hub=isHub41(rs,id),term=rs.some(r=>r.nodeIds[0]!==r.nodeIds.at(-1)&&(r.stops[0]===id||r.stops.at(-1)===id))
  const before=index?layers[0].stops.get(id)||[]:[],changed=pair?index&&rs.some(r=>!before.some(t=>t.id===r.id)):rs.some(r=>r.proposal)
  const highlight=hub&&changed&&on('hubs'),fresh=highlight&&(index?!isHub41(before,id):!isHub41(rs.filter(r=>!r.proposal),id))
- const rad=Math.max((hub?5:3)*unit*valNum('node42')/100,(s.groups.get(id)||0)+2*unit)
- const circle=(r,fill,stroke,sw)=>'<circle data-stop42="'+xml(id)+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'
- if(highlight)s.marks.push(circle(rad+unit*4,'#bbebe6',fresh?'#00837d':'none',unit*1.45))
+ const symbolScale66=clamp(valNum('node42')/100,.25,2),rad=Math.max((hub?5:3)*unit,(s.groups.get(id)||0)+2*unit)*symbolScale66
+ const circle=(r,fill,stroke,sw)=>'<circle data-stop42="'+xml(id)+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw*Math.sqrt(symbolScale66)+'"/>'
+ if(highlight)s.marks.push(circle(rad+unit*4*symbolScale66,'#bbebe6',fresh?'#00837d':'none',unit*1.45))
  if(hub||term||on('dots'))s.marks.push(circle(rad,'white',hub?'#153b50':rs[0].color,unit*(hub?2.45:1.9)))
  const key=(locked||!pair)?id:index+'_'+id,txt=String(labels42[id]?.text||(combined&&n.alias)||n.name)
  s.names.set(id,n.name)
  if(!candidates.has(key))candidates.set(key,{key,id,x,y,rad,n,priority:0,refs:[],len:0})
  const c=candidates.get(key)
- c.priority=Math.max(c.priority,labels42[id]?.mode==='pin'?5:highlight?4:hub?3:term?2:0);c.rad=Math.max(c.rad,rad+(highlight?unit*4:0));c.refs.push({s,txt})
+ c.priority=Math.max(c.priority,labels42[id]?.mode==='pin'?5:highlight?4:hub?3:term?2:0);c.rad=Math.max(c.rad,rad+(highlight?unit*4*symbolScale66:0));c.refs.push({s,txt})
  }
  }
  if(locked){
@@ -2092,7 +2108,8 @@ function draw(){
  }
  out+='<g clip-path="url(#window'+i+')">';
  if(backgroundJob65){const image=publicationImages65.get(backgroundJob65.key)?.data;if(image){const b=backgroundJob65.request.box,[x,y]=xy([b.x,b.y]);out+='<image data-background65="'+provider65+'" href="'+image+'" x="'+x+'" y="'+y+'" width="'+b.w*scale+'" height="'+b.h*scale+'" opacity="'+(clamp(Number(val('backgroundOpacity65')??100),0,100)/100)+'" preserveAspectRatio="none"/>'}}
- if(geographic())out+=background44(xy,1.3,on('base44'),on('water44'))
+ if(geographic())out+=background44(xy,1.3,on('base44'),on('water44'),false)
+ if(geographic()&&on('roadsExport66'))out+=publicationRoadMarkup66(publicationRoads66.data,xy,{x:ox,y:oy,w:mw,h:mh},boxes,unit,clamp(valNum('roadsOpacity66')/100,0,1))
  if(!geographic()&&on('zones')&&!combined)for(const z of s.m.zones)out+='<polygon points="'+z.points.map(p=>pt(xy(p))).join(' ')+'" fill="'+z.fill+'" opacity=".65"/>'
  out+='<g fill="none">'+s.lines.sort((a,b)=>Number(b.common)-Number(a.common)||(+!!a.r.proposal)-(+!!b.r.proposal)).map(l=>l.html).join('')+'</g>'
  for(const [a,b] of walkLinks(s.m))if(on('foot42')&&(combined||geographic())&&s.stops.has(a)&&s.stops.has(b))out+='<path d="M'+pt(xy(pos(s.nodes[a])))+' L'+pt(xy(pos(s.nodes[b])))+'" stroke="#436073" stroke-dasharray="4 4" stroke-width="2"/>'
@@ -2141,18 +2158,22 @@ function render(){
  $('downloadPair').textContent=val('kind')==='PDF'?'PDF · 2 páginas':'Ambas en ZIP'
  $('removeArea').disabled=valNum('area')<firstSaved
  $('caption').hidden=!on('heading')
+ $('roadsOpacity66').disabled=!geographic()||!on('roadsExport66');
  $('backgroundOpacity65').disabled=!geographic()||val('background65')==='none';
  $('fixed').disabled=geographic();$('zones').disabled=geographic()||(val('net')==='visible'?model.combined:val('net')!=='train')
  $('pubControls').querySelectorAll('input[type=range]').forEach(r=>r.nextElementSibling.textContent=r.value+'%')
- try{pages=draw();showPage();loadBackground65()}catch(e){pages=[];sheet.innerHTML='';$('report').textContent=e.message}
+ try{pages=draw();showPage();loadBackground65();loadRoadsExport66();updateDownloads66()}catch(e){pages=[];sheet.innerHTML='';$('report').textContent=e.message}
 }
 function loadBackground65(){
  const job=backgroundJob65,serial=++backgroundSerial65,entry=job&&publicationImages65.get(job.key),status=$('backgroundStatus65');$('backgroundRetry65').hidden=true;
- const pending=!!job&&!entry?.data; $('downloadOne').disabled=pending||wipe;$('downloadPair').disabled=pending;
+ updateDownloads66();
  if(!job){status.textContent='';return}if(entry?.data){status.textContent='Fondo incorporado · '+publicationCredit65(job.provider);return}if(entry?.error){status.textContent='No se pudo incorporar el fondo: '+entry.error+'. Reintenta o elige Sin fondo.';$('backgroundRetry65').hidden=false;return}
  status.textContent='Cargando fondo para el encuadre…';preparePublication65(job).then(()=>{if(serial===backgroundSerial65&&panel.open)render()}).catch(()=>{if(serial===backgroundSerial65&&panel.open)loadBackground65()});
 }
  $('backgroundRetry65').onclick=()=>{if(backgroundJob65)publicationImages65.delete(backgroundJob65.key);render()};
+ function updateDownloads66(){const pending=!!backgroundJob65&&!publicationImages65.get(backgroundJob65.key)?.data||geographic()&&on('roadsExport66')&&!publicationRoads66.data;$('downloadOne').disabled=pending||wipe;$('downloadPair').disabled=!!pending}
+ function loadRoadsExport66(){const serial=++roadsSerial66,status=$('roadsExportStatus66');$('roadsExportRetry66').hidden=true;if(!geographic()||!on('roadsExport66')){status.textContent='';return}if(publicationRoads66.data){status.textContent='Carreteras incorporadas · OpenStreetMap';return}if(publicationRoads66.error){status.textContent='No se pudieron cargar las carreteras: '+publicationRoads66.error+'. Reintenta o desactiva la capa.';$('roadsExportRetry66').hidden=false;return}status.textContent='Cargando carreteras…';preparePublicationRoads66().then(()=>{if(serial===roadsSerial66&&panel.open)render()}).catch(()=>{if(serial===roadsSerial66&&panel.open){loadRoadsExport66();updateDownloads66()}})}
+ $('roadsExportRetry66').onclick=()=>{publicationRoads66.promise=null;publicationRoads66.error=null;render()};
  $('kind').onchange=render
 $('sideA').onclick=()=>{wipe=false;side=0;render()}
 $('sideB').onclick=()=>{wipe=false;side=1;render()}
@@ -2277,6 +2298,7 @@ async function pdfFile(codes){
 async function save(pair){
  render();if(!pages.length)return;
  if(backgroundJob65&&!publicationImages65.get(backgroundJob65.key)?.data){$('report').textContent='Espera a que se incorpore el fondo o selecciona Sin fondo.';return}
+ if(geographic()&&on('roadsExport66')&&!publicationRoads66.data){$('report').textContent='Espera a que se incorporen las carreteras o desactiva la capa.';return}
  const kind=val('kind'),codes=(pair?pages:[pages[side]]).map(code=>code.replace(/ data-(?:key|stop42|x|y)="[^"]*"/g,''))
  const names=codes.map((_,i)=>((pair?i:side)?'B-':'A-')+scenarios[valNum((pair?i:side)?'sceneB':'sceneA')].name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g,'-').slice(0,60))
  $('downloadPair').disabled=$('downloadOne').disabled=true
@@ -2290,7 +2312,7 @@ async function save(pair){
  }
  publication.style=settings();autosave()
  }catch(err){$('report').textContent='Error de exportación. Reduce la resolución o elige SVG.'}
- finally{$('downloadPair').disabled=$('downloadOne').disabled=false}
+ finally{updateDownloads66()}
 }
 $('downloadOne').onclick=()=>save(false);$('downloadPair').onclick=()=>save(true)
 })()
@@ -3689,7 +3711,7 @@ function mode44(enable){
  last44={scene:model,ids:ids.join(),sel:[...selected].join(),target:JSON.stringify(enable?view44:view),origin:{...old}}
  refresh()
 }
-function background44(fn,w,muni,river){
+function background44(fn,w,muni,river,roads=true){
  let out='<g stroke-linejoin="round" fill="none">'
  if(muni)out+='<path d="'+layers44.towns.map(([n,pts])=>line44(pts.map(fn))+'Z').join('')+'" stroke="#b8c5c6" stroke-width="'+w+'" stroke-dasharray="'+w*5+' '+w*3+'"/>'
  if(river){
@@ -3697,7 +3719,7 @@ function background44(fn,w,muni,river){
   out+='<g class="river44" pointer-events="none"><title>Río Manzanares · Hidrografía</title><path d="'+layers44.river.map(pts=>line44(pts.map(fn))).join('')+'" stroke="#b9dbe3" stroke-opacity=".7" stroke-width="'+w*6+'" stroke-linecap="round"/>'
   out+='</g>'
  }
- return out+roadPaths56(fn,w)+'</g>'
+ return out+(roads?roadPaths56(fn,w):'')+'</g>'
 }
 function riverLabel44(fn,w,boxes,v,id='river-label44'){
  // Buscar espacio después de situar las estaciones; si no cabe, omitir el rótulo.
@@ -4467,7 +4489,7 @@ function initializeAccessibility49(){
 initializeAccessibility49();
 
 
-const RELEASE61='65.2';
+const RELEASE61='66.1';
 function initializeRelease61(){
  const badge=document.createElement('button');badge.id='release61';badge.textContent='Rev. '+RELEASE61;badge.title='Revisión cargada · Cercanías: contraste GTFS Renfe fase 60 · Calles OSM: 31/12/2026';document.querySelector('.head-actions').append(badge);
  let available=null;

@@ -1,6 +1,6 @@
 {
-  "revision": "65.2",
-  "description": "Opacidad del fondo exportado configurable y conservada por encuadre",
+  "revision": "66.1",
+  "description": "Carreteras con opacidad independiente y tamaño visible de estaciones en exportación, guardados por encuadre",
   "pedestrian": "2026-12-31",
   "population": "GHSL 2020"
 }
